@@ -179,34 +179,31 @@
   <div class="flex-1 flex flex-col min-w-0 overflow-hidden bg-slate-50">
 
     <!-- GLOBAL HEADER BAR -->
-    <header class="h-16 bg-white border-b border-slate-200 px-6 lg:px-8 flex items-center justify-between flex-shrink-0 z-20">
-      <div class="flex items-center gap-2.5 whitespace-nowrap">
-        <span class="font-bold text-slate-900 text-base tracking-tight">Business Overview</span>
-        <span class="text-sm text-slate-300">/</span>
-        <span class="text-xs font-medium text-slate-500">Cross-Module Intelligence</span>
+    <header class="h-14 bg-white border-b border-slate-200 px-6 flex items-center justify-between gap-4 flex-shrink-0 z-20">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="font-bold text-slate-900 text-base tracking-tight truncate">Business Overview</span>
       </div>
 
-      <div class="flex items-center gap-3 text-xs whitespace-nowrap">
-        <!-- Global Filters (Section 15) -->
-        <select id="filterPeriod" onchange="applyDashboardFilters()" class="hidden md:block h-9 bg-slate-50 border border-slate-200 rounded-lg px-3 text-xs font-medium text-slate-700 cursor-pointer focus:outline-none focus:border-slate-400">
-          <option value="month">This Month vs Last Month</option>
-          <option value="week">This Week vs Last Week</option>
-          <option value="today">Today vs Yesterday</option>
-          <option value="quarter">This Quarter vs Prior</option>
+      <div class="flex items-center gap-2 text-xs flex-shrink-0">
+        <!-- Global Filters -->
+        <select id="filterPeriod" onchange="applyDashboardFilters()" class="hidden sm:block h-8 bg-slate-50 border border-slate-200 rounded-md px-2.5 text-xs font-medium text-slate-700 cursor-pointer focus:outline-none focus:border-slate-400">
+          <option value="month">This Month</option>
+          <option value="week">This Week</option>
+          <option value="today">Today</option>
+          <option value="quarter">This Quarter</option>
         </select>
 
-        <select id="filterChannel" onchange="applyDashboardFilters()" class="hidden lg:block h-9 bg-slate-50 border border-slate-200 rounded-lg px-3 text-xs font-medium text-slate-700 cursor-pointer focus:outline-none focus:border-slate-400">
+        <select id="filterChannel" onchange="applyDashboardFilters()" class="hidden md:block h-8 bg-slate-50 border border-slate-200 rounded-md px-2.5 text-xs font-medium text-slate-700 cursor-pointer focus:outline-none focus:border-slate-400">
           <option value="all">All Channels</option>
           <option value="shopify">Shopify</option>
           <option value="amazon">Amazon</option>
           <option value="flipkart">Flipkart</option>
-          <option value="pos">Physical Stores</option>
+          <option value="pos">POS Stores</option>
         </select>
 
         <!-- Role Switcher -->
-        <div class="h-9 flex items-center bg-slate-50 border border-slate-300 rounded-lg px-3 text-xs">
-          <i data-lucide="shield" class="w-3.5 h-3.5 text-slate-500 mr-1.5"></i>
-          <span class="text-slate-500 font-medium mr-1.5">Role:</span>
+        <div class="h-8 flex items-center bg-slate-50 border border-slate-300 rounded-md px-2.5 text-xs">
+          <i data-lucide="shield" class="w-3.5 h-3.5 text-slate-500 mr-1.5 flex-shrink-0"></i>
           <select id="roleSelect" onchange="switchRole(this.value)" class="bg-transparent font-semibold text-slate-900 focus:outline-none cursor-pointer">
             <option value="owner">Business Owner</option>
             <option value="manager">E-commerce Manager</option>
@@ -215,22 +212,20 @@
           </select>
         </div>
 
-        <button onclick="focusAssistant()" class="h-9 flex items-center gap-1.5 px-3.5 bg-slate-900 hover:bg-slate-800 text-white font-medium rounded-lg transition">
+        <button onclick="focusAssistant()" class="h-8 flex items-center gap-1.5 px-3 bg-slate-900 hover:bg-slate-800 text-white font-medium rounded-md transition whitespace-nowrap">
           <i data-lucide="terminal" class="w-3.5 h-3.5"></i>
           <span>Ask AI</span>
-          <kbd class="text-[11px] font-mono text-slate-300 bg-slate-800 px-1.5 py-0.5 rounded border border-slate-700">Ctrl+K</kbd>
         </button>
       </div>
     </header>
 
     <!-- ROLE POLICY & DATA FRESHNESS STRIP -->
-    <div class="bg-slate-100 border-b border-slate-200 px-6 lg:px-8 py-2.5 flex items-center justify-between text-xs text-slate-600 flex-shrink-0">
-      <div class="flex items-center gap-2">
+    <div class="bg-slate-100 border-b border-slate-200 px-6 py-2 flex items-center justify-between gap-4 text-xs text-slate-600 flex-shrink-0">
+      <div class="flex items-center gap-2 min-w-0">
         <i data-lucide="info" class="w-3.5 h-3.5 text-slate-500 flex-shrink-0"></i>
-        <span id="roleContextText">Viewing as <strong>Business Owner</strong>: Full profitability, capital lockup, targets, simulations, and cross-module attention center.</span>
+        <span id="roleContextText" class="truncate">Viewing as <strong>Business Owner</strong>: Full profitability, capital lockup, targets, simulations, and cross-module attention center.</span>
       </div>
-      <div class="flex items-center gap-2.5 whitespace-nowrap">
-        <span class="text-[11px] text-slate-500">Last updated: 2m ago</span>
+      <div class="flex items-center gap-2 flex-shrink-0 whitespace-nowrap">
         <button onclick="openVisibilityModal()" class="text-[11px] font-medium text-sky-700 hover:text-sky-900 bg-sky-50 hover:bg-sky-100 px-2.5 py-0.5 rounded border border-sky-200 transition">
           Edit Visibility
         </button>
