@@ -3,12 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OmniCommerce ERP - Business Overview Command Center</title>
-  <!-- Tailwind CSS CDN -->
+  <title>OmniCommerce ERP - Business Overview Dashboard</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
-  <!-- Inter & JetBrains Mono Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -51,7 +48,7 @@
             <span class="block text-[10px] text-slate-400 font-medium">ERP Solution</span>
           </div>
         </div>
-        <button onclick="openChangeFeed()" title="Since You Last Looked" class="w-6 h-6 rounded border border-slate-200 flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-50 transition">
+        <button onclick="openBriefModal()" title="Daily Business Briefing" class="w-6 h-6 rounded border border-slate-200 flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-50 transition">
           <i data-lucide="panel-left-close" class="w-3.5 h-3.5"></i>
         </button>
       </div>
@@ -71,8 +68,10 @@
             <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-white"></i>
           </a>
           <div class="mt-1 ml-5 pl-3 border-l border-slate-200 space-y-0.5 text-xs">
-            <a href="#" class="block px-2.5 py-1.5 rounded-md font-semibold text-sky-600 bg-sky-50/70">Command Center</a>
-            <button onclick="openHealthDrilldown()" class="w-full text-left px-2.5 py-1.5 rounded-md font-medium text-slate-500 hover:text-slate-900 hover:bg-slate-50 transition">Health Index</button>
+            <a href="#sec-health" class="block px-2.5 py-1.5 rounded-md font-semibold text-sky-600 bg-sky-50/70">Executive Summary</a>
+            <a href="#sec-attention" class="block px-2.5 py-1.5 rounded-md font-medium text-slate-500 hover:text-slate-900 hover:bg-slate-50 transition">Attention Center</a>
+            <a href="#sec-commerce" class="block px-2.5 py-1.5 rounded-md font-medium text-slate-500 hover:text-slate-900 hover:bg-slate-50 transition">Commerce &amp; Ops</a>
+            <a href="#sec-assistant" class="block px-2.5 py-1.5 rounded-md font-medium text-slate-500 hover:text-slate-900 hover:bg-slate-50 transition">Daily Brief &amp; AI</a>
           </div>
         </div>
 
@@ -109,7 +108,7 @@
             <i data-lucide="file-spreadsheet" class="w-4 h-4 text-slate-400"></i>
             <span>Finance &amp; Accounts</span>
           </div>
-          <span id="navFinanceBadge" class="text-[10px] text-slate-400 font-mono">T+2</span>
+          <span id="navFinanceBadge" class="text-[10px] text-slate-400 font-mono">Full</span>
         </a>
 
         <!-- 6. Store / POS -->
@@ -126,21 +125,26 @@
       <div class="px-3 pt-2 pb-4 space-y-1.5 border-t border-slate-100">
         <div class="px-3 pt-2 pb-1 text-[10px] uppercase font-semibold text-slate-400 tracking-wider">Others</div>
 
-        <div class="px-3 py-1">
-          <label class="block text-[10px] font-medium text-slate-400 mb-1">Active Store Scope</label>
-          <select id="storeSelector" class="w-full bg-slate-50 border border-slate-200 text-xs text-slate-700 rounded-md px-2.5 py-1.5 focus:outline-none focus:border-sky-500 cursor-pointer">
-            <option value="all">Global Omnichannel (All)</option>
-            <option value="shopify_us">Shopify US Online Store</option>
-            <option value="amazon_na">Amazon NA Seller Central</option>
-            <option value="retail_flagship">NYC Flagship POS</option>
-            <option value="b2b_portal">B2B Wholesale Portal</option>
-          </select>
-        </div>
-
-        <button onclick="openChangeFeed()" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50 hover:text-slate-900 text-xs font-medium transition">
+        <button onclick="openBriefModal()" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50 hover:text-slate-900 text-xs font-medium transition">
           <div class="flex items-center gap-2.5">
-            <i data-lucide="history" class="w-4 h-4 text-slate-400"></i>
-            <span>Change Feed</span>
+            <i data-lucide="newspaper" class="w-4 h-4 text-slate-400"></i>
+            <span>Daily Briefing</span>
+          </div>
+          <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-400"></i>
+        </button>
+
+        <button onclick="focusAssistant()" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50 hover:text-slate-900 text-xs font-medium transition">
+          <div class="flex items-center gap-2.5">
+            <i data-lucide="terminal" class="w-4 h-4 text-slate-400"></i>
+            <span>AI Business Assistant</span>
+          </div>
+          <kbd class="text-[10px] font-mono text-slate-400">Ctrl+K</kbd>
+        </button>
+
+        <button onclick="openVisibilityModal()" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50 hover:text-slate-900 text-xs font-medium transition">
+          <div class="flex items-center gap-2.5">
+            <i data-lucide="sliders-horizontal" class="w-4 h-4 text-slate-400"></i>
+            <span>Role Visibility Settings</span>
           </div>
           <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-400"></i>
         </button>
@@ -149,9 +153,9 @@
 
     <!-- User Profile Footer -->
     <div class="p-3 border-t border-slate-100">
-      <div class="flex items-center justify-between px-2 py-1.5 rounded-lg hover:bg-slate-50 transition cursor-pointer" onclick="document.getElementById('roleLensSelect').focus()">
+      <div class="flex items-center justify-between px-2 py-1.5 rounded-lg hover:bg-slate-50 transition cursor-pointer" onclick="document.getElementById('roleSelect').focus()">
         <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-8 h-8 rounded-full bg-slate-900 text-white flex items-center justify-center font-semibold text-xs flex-shrink-0">
+          <div id="sidebarAvatar" class="w-8 h-8 rounded-full bg-slate-900 text-white flex items-center justify-center font-semibold text-xs flex-shrink-0">
             AR
           </div>
           <div class="min-w-0">
@@ -160,7 +164,7 @@
               <i data-lucide="badge-check" class="w-3.5 h-3.5 text-sky-500 flex-shrink-0"></i>
             </div>
             <div class="text-[10px] text-slate-400 truncate">
-              <span id="sidebarUserRole">Business Owner</span> &bull; <span id="sidebarScopeTag">Global (Full)</span>
+              <span id="sidebarUserRole">Business Owner</span> &bull; <span id="sidebarScopeTag">Full BI</span>
             </div>
           </div>
         </div>
@@ -175,587 +179,459 @@
   <div class="flex-1 flex flex-col min-w-0 overflow-hidden bg-slate-50">
 
     <!-- GLOBAL HEADER BAR -->
-    <header class="h-14 bg-white border-b border-slate-200 px-6 flex items-center justify-between flex-shrink-0 z-20">
-      <div class="flex items-center gap-3">
-        <span class="font-bold text-slate-900 text-sm tracking-tight">Business Overview</span>
-        <span class="text-xs text-slate-400 font-mono">/</span>
-        <span class="text-xs text-slate-500">Command Center</span>
+    <header class="h-16 bg-white border-b border-slate-200 px-6 lg:px-8 flex items-center justify-between flex-shrink-0 z-20">
+      <div class="flex items-center gap-2.5 whitespace-nowrap">
+        <span class="font-bold text-slate-900 text-base tracking-tight">Business Overview</span>
+        <span class="text-sm text-slate-300">/</span>
+        <span class="text-xs font-medium text-slate-500">Cross-Module Intelligence</span>
       </div>
 
-      <div class="flex items-center gap-3 text-xs">
-        <!-- Interactive Role Lens Selector -->
-        <div class="flex items-center bg-slate-50 border border-slate-300 rounded px-2.5 py-1 text-xs">
+      <div class="flex items-center gap-3 text-xs whitespace-nowrap">
+        <!-- Global Filters (Section 15) -->
+        <select id="filterPeriod" onchange="applyDashboardFilters()" class="hidden md:block h-9 bg-slate-50 border border-slate-200 rounded-lg px-3 text-xs font-medium text-slate-700 cursor-pointer focus:outline-none focus:border-slate-400">
+          <option value="month">This Month vs Last Month</option>
+          <option value="week">This Week vs Last Week</option>
+          <option value="today">Today vs Yesterday</option>
+          <option value="quarter">This Quarter vs Prior</option>
+        </select>
+
+        <select id="filterChannel" onchange="applyDashboardFilters()" class="hidden lg:block h-9 bg-slate-50 border border-slate-200 rounded-lg px-3 text-xs font-medium text-slate-700 cursor-pointer focus:outline-none focus:border-slate-400">
+          <option value="all">All Channels</option>
+          <option value="shopify">Shopify</option>
+          <option value="amazon">Amazon</option>
+          <option value="flipkart">Flipkart</option>
+          <option value="pos">Physical Stores</option>
+        </select>
+
+        <!-- Role Switcher -->
+        <div class="h-9 flex items-center bg-slate-50 border border-slate-300 rounded-lg px-3 text-xs">
           <i data-lucide="shield" class="w-3.5 h-3.5 text-slate-500 mr-1.5"></i>
-          <span class="text-slate-500 font-medium mr-1.5">Role Lens:</span>
-          <select id="roleLensSelect" onchange="switchRoleLens(this.value)" class="bg-transparent font-semibold text-slate-900 focus:outline-none cursor-pointer">
-            <option value="owner">Business Owner (Profit & Cash Risk)</option>
-            <option value="manager">E-Commerce Manager (Pace & Stock)</option>
-            <option value="admin">Commerce Admin (Sync & Tokens)</option>
-            <option value="viewer">Commerce Viewer (Read-Only Brief)</option>
+          <span class="text-slate-500 font-medium mr-1.5">Role:</span>
+          <select id="roleSelect" onchange="switchRole(this.value)" class="bg-transparent font-semibold text-slate-900 focus:outline-none cursor-pointer">
+            <option value="owner">Business Owner</option>
+            <option value="manager">E-commerce Manager</option>
+            <option value="admin">Commerce Admin</option>
+            <option value="viewer">Commerce Viewer</option>
           </select>
         </div>
 
-        <!-- Since You Last Looked -->
-        <button onclick="openChangeFeed()" class="flex items-center gap-1.5 px-3 py-1.5 bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-medium rounded transition">
-          <i data-lucide="history" class="w-3.5 h-3.5 text-slate-500"></i>
-          <span>Since You Last Looked</span>
-        </button>
-
-        <!-- Ask Palette Trigger -->
-        <button onclick="focusAskBar()" class="flex items-center gap-1.5 px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-white font-medium rounded transition">
+        <button onclick="focusAssistant()" class="h-9 flex items-center gap-1.5 px-3.5 bg-slate-900 hover:bg-slate-800 text-white font-medium rounded-lg transition">
           <i data-lucide="terminal" class="w-3.5 h-3.5"></i>
-          <span>Ask Bar</span>
-          <kbd class="text-[10px] font-mono text-slate-300 bg-slate-800 px-1 py-0.2 rounded border border-slate-700">Ctrl+K</kbd>
+          <span>Ask AI</span>
+          <kbd class="text-[11px] font-mono text-slate-300 bg-slate-800 px-1.5 py-0.5 rounded border border-slate-700">Ctrl+K</kbd>
         </button>
       </div>
     </header>
 
-    <!-- ROLE SPECIFIC CONTEXT STRIP -->
-    <div id="roleContextStrip" class="bg-slate-100 border-b border-slate-200 px-6 py-2 flex items-center justify-between text-xs text-slate-600">
+    <!-- ROLE POLICY & DATA FRESHNESS STRIP -->
+    <div class="bg-slate-100 border-b border-slate-200 px-6 lg:px-8 py-2.5 flex items-center justify-between text-xs text-slate-600 flex-shrink-0">
       <div class="flex items-center gap-2">
-        <i data-lucide="info" class="w-3.5 h-3.5 text-slate-500"></i>
-        <span id="roleContextText">Viewing as <strong>Business Owner</strong>: Prioritizing net contribution margins, cashflow settlement, and capital allocation.</span>
+        <i data-lucide="info" class="w-3.5 h-3.5 text-slate-500 flex-shrink-0"></i>
+        <span id="roleContextText">Viewing as <strong>Business Owner</strong>: Full profitability, capital lockup, targets, simulations, and cross-module attention center.</span>
       </div>
-      <span id="roleSecurityTag" class="text-[10px] font-mono font-semibold text-slate-500 bg-white px-2 py-0.5 rounded border border-slate-200">
-        POLICY: FULL EXECUTIVE CLEARANCE
-      </span>
+      <div class="flex items-center gap-2.5 whitespace-nowrap">
+        <span class="text-[11px] text-slate-500">Last updated: 2m ago</span>
+        <button onclick="openVisibilityModal()" class="text-[11px] font-medium text-sky-700 hover:text-sky-900 bg-sky-50 hover:bg-sky-100 px-2.5 py-0.5 rounded border border-sky-200 transition">
+          Edit Visibility
+        </button>
+        <span id="roleSecurityTag" class="text-[11px] font-mono font-semibold text-slate-600 bg-white px-2 py-0.5 rounded border border-slate-200">
+          RBAC: FULL EXECUTIVE ACCESS
+        </span>
+      </div>
     </div>
 
-    <!-- MAIN SCROLLABLE CONTENT BODY (VERTICAL FLOW) -->
-    <main class="flex-1 overflow-y-auto px-6 py-5 space-y-5 max-w-5xl mx-auto w-full">
+    <!-- MAIN SCROLLABLE DASHBOARD -->
+    <main id="dashboardMain" class="flex-1 overflow-y-auto px-6 lg:px-8 py-6 space-y-6 max-w-7xl mx-auto w-full">
 
       <!-- ======================================================= -->
-      <!-- 1. THE VERDICT (ONE PLAIN-LANGUAGE SENTENCE + STATUS BADGE) -->
+      <!-- 1. BUSINESS HEALTH INTELLIGENCE (Section 5) -->
       <!-- ======================================================= -->
-      <section id="verdictSection" class="bg-white border border-slate-200 rounded-lg p-4 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div class="flex items-center gap-3.5">
-          <span id="verdictBadge" class="px-2.5 py-1 rounded text-xs font-bold uppercase tracking-wider bg-slate-100 text-slate-900 border border-slate-300 flex-shrink-0">
-            Action Required
-          </span>
-
-          <div>
-            <h2 id="verdictSentence" class="text-sm font-semibold text-slate-900 leading-snug">
-              Sales pace is ahead by ₹42,000; Amazon channel token expired and SKU-8841 needs a purchase order today.
-            </h2>
-            <p class="text-[11px] text-slate-500 mt-0.5">
-              Refreshed from ERP operational collections &bull; 2m ago
-            </p>
-          </div>
-        </div>
-
-        <button onclick="openHealthDrilldown()" class="px-3 py-1.5 border border-slate-300 hover:bg-slate-50 text-slate-800 rounded text-xs font-medium flex items-center gap-1.5 flex-shrink-0 transition">
-          <span class="font-mono font-bold text-slate-900">84/100</span>
-          <span class="text-slate-500">Health Index &rarr;</span>
-        </button>
-      </section>
-
-      <!-- ======================================================= -->
-      <!-- ROLE-SPECIFIC SPECIALIZED SECTIONS -->
-      <!-- ======================================================= -->
-
-      <!-- [ROLE 1 SPECIALIZATION]: BUSINESS OWNER FINANCIAL & CAPITAL PULSE -->
-      <section id="ownerSpecializedSection" class="bg-white border border-slate-200 rounded-lg p-5 shadow-xs space-y-3">
-        <div class="flex items-center justify-between text-xs">
-          <div>
-            <h3 class="font-semibold text-slate-900 uppercase tracking-wider text-[11px]">Executive Financial Intelligence & Capital Position</h3>
-            <p class="text-xs text-slate-500 mt-0.5">Confidential general ledger metrics, FIFO landed cost, and cashflow settlement</p>
-          </div>
-          <span class="text-[10px] font-mono font-semibold text-slate-600 bg-slate-100 px-2 py-0.5 rounded border border-slate-200">
-            SOX-404 GOVERNED
-          </span>
-        </div>
-
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-          <div class="p-3 bg-slate-50 border border-slate-200 rounded">
-            <span class="text-[11px] text-slate-500">Net Contribution Profit</span>
-            <div class="text-lg font-bold font-mono text-slate-900 mt-0.5">₹1,60,320.00</div>
-            <span class="text-[11px] text-slate-600 font-semibold">41.2% True Margin</span>
-          </div>
-
-          <div class="p-3 bg-slate-50 border border-slate-200 rounded">
-            <span class="text-[11px] text-slate-500">Landed FIFO COGS</span>
-            <div class="text-lg font-bold font-mono text-slate-900 mt-0.5">₹2,28,800.00</div>
-            <span class="text-[11px] text-slate-500">Direct unit costs</span>
-          </div>
-
-          <div class="p-3 bg-slate-50 border border-slate-200 rounded">
-            <span class="text-[11px] text-slate-500">Cash Received / Settled</span>
-            <div class="text-lg font-bold font-mono text-slate-900 mt-0.5">₹3,72,400.00</div>
-            <span class="text-[11px] text-slate-600">T+2 Stripe & Adyen</span>
-          </div>
-
-          <div class="p-3 bg-slate-50 border border-slate-200 rounded">
-            <span class="text-[11px] text-slate-500">Capital Locked in Dead Stock</span>
-            <div class="text-lg font-bold font-mono text-slate-900 mt-0.5">₹48,200.00</div>
-            <span class="text-[11px] text-slate-600">&gt;90d zero velocity</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- [ROLE 2 SPECIALIZATION]: E-COMMERCE MANAGER MARKETING & STOCK RUNWAYS -->
-      <section id="managerSpecializedSection" class="hidden bg-white border border-slate-200 rounded-lg p-5 shadow-xs space-y-3">
-        <div class="flex items-center justify-between text-xs">
-          <div>
-            <h3 class="font-semibold text-slate-900 uppercase tracking-wider text-[11px]">Operations & Marketing Conversion Signals</h3>
-            <p class="text-xs text-slate-500 mt-0.5">Customer retention, basket units, and return rate anomalies</p>
-          </div>
-          <span class="text-xs text-slate-500">Operational Scope</span>
-        </div>
-
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-          <div class="p-3 bg-slate-50 border border-slate-200 rounded">
-            <span class="text-[11px] text-slate-500">Order Velocity</span>
-            <div class="text-lg font-bold font-mono text-slate-900 mt-0.5">137 orders/day</div>
-            <span class="text-[11px] text-slate-600">+9.6% vs monthly target</span>
-          </div>
-
-          <div class="p-3 bg-slate-50 border border-slate-200 rounded">
-            <span class="text-[11px] text-slate-500">Average Order Value (AOV)</span>
-            <div class="text-lg font-bold font-mono text-slate-900 mt-0.5">₹94.26</div>
-            <span class="text-[11px] text-slate-600">2.4 units per basket</span>
-          </div>
-
-          <div class="p-3 bg-slate-50 border border-slate-200 rounded">
-            <span class="text-[11px] text-slate-500">Return Rate Anomaly</span>
-            <div class="text-lg font-bold font-mono text-slate-900 mt-0.5">14.8% (Footwear)</div>
-            <span class="text-[11px] text-slate-600">Sizing mismatch reported</span>
-          </div>
-
-          <div class="p-3 bg-slate-50 border border-slate-200 rounded">
-            <span class="text-[11px] text-slate-500">Repeat Customer Rate</span>
-            <div class="text-lg font-bold font-mono text-slate-900 mt-0.5">34.8%</div>
-            <span class="text-[11px] text-slate-600">+2.4% MoM retention</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- [ROLE 3 SPECIALIZATION]: COMMERCE ADMIN DATA TRUST & INTEGRATION CONSOLE -->
-      <section id="adminSpecializedSection" class="hidden bg-white border border-slate-200 rounded-lg p-5 shadow-xs space-y-3">
-        <div class="flex items-center justify-between text-xs">
-          <div>
-            <h3 class="font-semibold text-slate-900 uppercase tracking-wider text-[11px]">System Integrations & API Data Trust Console</h3>
-            <p class="text-xs text-slate-500 mt-0.5">Webhook latency, token validity, rate limits, and ingestion health</p>
-          </div>
-          <span class="text-[10px] font-mono text-slate-600 bg-slate-100 px-2 py-0.5 rounded border border-slate-200">
-            ADMINISTRATIVE CONSOLE
-          </span>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
-          <div class="p-3 bg-slate-50 border border-slate-200 rounded">
-            <div class="flex items-center justify-between">
-              <span class="font-semibold text-slate-900">Shopify Webhooks</span>
-              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+      <section id="sec-health" class="bg-white border border-slate-200 rounded-xl p-6 shadow-xs space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+          <div class="flex items-center gap-4">
+            <div class="px-4 py-3 bg-slate-900 text-white rounded-xl text-center flex-shrink-0 min-w-[88px]">
+              <div class="text-2xl font-bold tabular-nums leading-none"><span id="healthScoreVal">82</span><span class="text-xs font-medium text-slate-400">/100</span></div>
+              <div id="healthStatusText" class="text-[11px] uppercase tracking-wider font-semibold text-emerald-400 mt-1.5">Healthy</div>
             </div>
-            <div class="text-[11px] text-slate-500 mt-1">Latency: <strong>112ms</strong> &bull; 0 errors</div>
-            <span class="text-[10px] text-slate-400 font-mono block mt-0.5">REST/GraphQL v2024.10</span>
-          </div>
-
-          <div class="p-3 bg-slate-50 border border-slate-300 rounded">
-            <div class="flex items-center justify-between">
-              <span class="font-semibold text-slate-900">Amazon SP-API</span>
-              <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+            <div>
+              <h2 class="text-base font-semibold text-slate-900">Business Health Intelligence</h2>
+              <p class="text-xs text-slate-500 mt-1">Weighted composite across Sales (20%), Financial (20%), Order (15%), Inventory (15%), Fulfillment (15%), Customer (15%).</p>
             </div>
-            <div class="text-[11px] text-slate-700 font-medium mt-1">Auth Token Expired (18m)</div>
-            <span class="text-[10px] text-slate-500 font-mono block mt-0.5">142 pending ingest events</span>
           </div>
 
-          <div class="p-3 bg-slate-50 border border-slate-200 rounded">
-            <div class="flex items-center justify-between">
-              <span class="font-semibold text-slate-900">NYC POS Terminals</span>
-              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-            </div>
-            <div class="text-[11px] text-slate-500 mt-1">All 4 registers online</div>
-            <span class="text-[10px] text-slate-400 font-mono block mt-0.5">Heartbeat: 4s ago</span>
-          </div>
-
-          <div class="p-3 bg-slate-50 border border-slate-200 rounded">
-            <div class="flex items-center justify-between">
-              <span class="font-semibold text-slate-900">B2B EDI Batch Pipeline</span>
-              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-            </div>
-            <div class="text-[11px] text-slate-500 mt-1">Batch #849 Success</div>
-            <span class="text-[10px] text-slate-400 font-mono block mt-0.5">06:00 AM Cron Run</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- ======================================================= -->
-      <!-- 2. THE PACE LINE -->
-      <!-- ======================================================= -->
-      <section class="bg-white border border-slate-200 rounded-lg p-5 shadow-xs space-y-4">
-        <div class="flex items-center justify-between text-xs">
-          <div class="flex items-center gap-2">
-            <span class="font-semibold text-slate-900 uppercase tracking-wider text-[11px]">The Pace Line</span>
-            <span class="text-slate-300">|</span>
-            <span class="text-slate-500">Month-to-Date Net Sales Horizon (Nov 01 - Nov 24)</span>
-          </div>
-
-          <button onclick="togglePaceDrivers()" class="text-slate-800 hover:underline font-medium flex items-center gap-1 text-[11px]">
-            <span id="paceToggleText">Explain Gap (3 Drivers)</span>
-            <i id="paceToggleIcon" data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-500"></i>
-          </button>
-        </div>
-
-        <!-- 3 Professional Neutral Metric Blocks -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div class="p-3 bg-slate-50 border border-slate-200 rounded">
-            <span class="text-[11px] text-slate-500 block">Realized Net Sales</span>
-            <span id="paceRealizedVal" class="text-lg font-bold text-slate-900 font-mono mt-0.5 block">₹3,89,120.00</span>
-            <span class="text-[11px] text-slate-600 font-medium">+12.4% vs Prior Period</span>
-          </div>
-
-          <div class="p-3 bg-slate-50 border border-slate-200 rounded">
-            <span class="text-[11px] text-slate-500 block">Pacing Variance</span>
-            <span class="text-lg font-bold text-slate-900 font-mono mt-0.5 block">+₹42,000.00</span>
-            <span class="text-[11px] text-slate-600 font-medium">Ahead of Target (₹3,47,120.00)</span>
-          </div>
-
-          <div class="p-3 bg-slate-50 border border-slate-200 rounded">
-            <span class="text-[11px] text-slate-500 block">Projected Period Landing</span>
-            <span class="text-lg font-bold text-slate-900 font-mono mt-0.5 block">₹4,28,000.00</span>
-            <span class="text-[11px] text-slate-600 font-medium">107.0% of Monthly Target</span>
-          </div>
-        </div>
-
-        <!-- Single Monochromatic Progress Bar -->
-        <div class="space-y-1.5 pt-1">
-          <div class="h-2 w-full bg-slate-200 rounded-full overflow-hidden relative">
-            <div class="h-full bg-slate-900 rounded-full" style="width: 91.5%;"></div>
-          </div>
-          <div class="flex justify-between text-[10px] text-slate-500 font-mono">
-            <span>Day 1 (₹0)</span>
-            <span>Target Pace: ₹3.47L</span>
-            <span class="font-bold text-slate-900">Current: ₹3.89L</span>
-            <span>Month Goal: ₹4.00L</span>
-          </div>
-        </div>
-
-        <!-- Explanatory Drivers Panel -->
-        <div id="paceDriversPanel" class="hidden pt-3 border-t border-slate-100 grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-          <div class="p-3 rounded bg-slate-50 border border-slate-200">
-            <span class="text-[11px] font-semibold text-slate-900 block">1. Channel Mix Variance</span>
-            <div class="text-slate-700 mt-1">Shopify (58%) &bull; Amazon (25%)</div>
-            <p class="text-[11px] text-slate-500 mt-0.5">Amazon volume ran +18% above monthly projection.</p>
-          </div>
-
-          <div class="p-3 rounded bg-slate-50 border border-slate-200">
-            <span class="text-[11px] font-semibold text-slate-900 block">2. Promotional Discount Drag</span>
-            <div class="text-slate-700 mt-1">5.6% Realized (Target &le; 5.0%)</div>
-            <p class="text-[11px] text-slate-500 mt-0.5">Early promotion induced a 0.6% margin deduction.</p>
-          </div>
-
-          <div class="p-3 rounded bg-slate-50 border border-slate-200">
-            <span class="text-[11px] font-semibold text-slate-900 block">3. Order Volume</span>
-            <div class="text-slate-700 mt-1">137 orders/day (Baseline: 125/day)</div>
-            <p class="text-[11px] text-slate-500 mt-0.5">Driven by higher units per basket (2.4 items/order).</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- ======================================================= -->
-      <!-- 3. CHANNEL BREAKDOWN ON SALES (HIGH-SIGNAL TABLE) -->
-      <!-- ======================================================= -->
-      <section class="bg-white border border-slate-200 rounded-lg p-5 shadow-xs space-y-3">
-        <div class="flex items-center justify-between text-xs">
-          <div>
-            <h3 class="font-semibold text-slate-900 uppercase tracking-wider text-[11px]">Channel Breakdown on Sales</h3>
-            <p class="text-xs text-slate-500 mt-0.5">Realized net revenue, order volume, and channel health across all endpoints</p>
-          </div>
-          <span class="text-xs text-slate-400 font-mono">4 Connected Channels</span>
-        </div>
-
-        <div class="overflow-x-auto">
-          <table class="w-full text-left text-xs border border-slate-200">
-            <thead class="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200">
-              <tr>
-                <th class="py-2.5 px-3">Channel</th>
-                <th class="py-2.5 px-3 text-right">Net Sales</th>
-                <th class="py-2.5 px-3 text-right">Share (%)</th>
-                <th class="py-2.5 px-3 text-right">Orders</th>
-                <th class="py-2.5 px-3 text-right">AOV</th>
-                <th class="py-2.5 px-3">Take Rate / Fees</th>
-                <th class="py-2.5 px-3 text-right">Status</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-slate-100 text-slate-800">
-              <!-- Shopify -->
-              <tr class="hover:bg-slate-50 transition">
-                <td class="py-2.5 px-3 font-semibold text-slate-900 flex items-center gap-2">
-                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                  <span>Shopify US Online Store</span>
-                </td>
-                <td class="py-2.5 px-3 text-right font-mono font-medium">₹2,25,600.00</td>
-                <td class="py-2.5 px-3 text-right font-mono text-slate-600">58.0%</td>
-                <td class="py-2.5 px-3 text-right font-mono">2,610</td>
-                <td class="py-2.5 px-3 text-right font-mono">₹86.43</td>
-                <td class="py-2.5 px-3 text-slate-600">2.9% + ₹25 Gateway</td>
-                <td class="py-2.5 px-3 text-right">
-                  <span class="text-[11px] text-slate-600 font-medium">Real-time (0m)</span>
-                </td>
-              </tr>
-
-              <!-- Amazon -->
-              <tr class="hover:bg-slate-50 transition">
-                <td class="py-2.5 px-3 font-semibold text-slate-900 flex items-center gap-2">
-                  <span class="w-2 h-2 rounded-full bg-rose-500"></span>
-                  <span>Amazon Marketplace (NA)</span>
-                </td>
-                <td class="py-2.5 px-3 text-right font-mono font-medium">₹97,200.00</td>
-                <td class="py-2.5 px-3 text-right font-mono text-slate-600">25.0%</td>
-                <td class="py-2.5 px-3 text-right font-mono">1,120</td>
-                <td class="py-2.5 px-3 text-right font-mono">₹86.78</td>
-                <td class="py-2.5 px-3 text-slate-600">15.0% FBA & Referral</td>
-                <td class="py-2.5 px-3 text-right">
-                  <button onclick="toggleChannelAnomaly()" class="text-[11px] text-slate-900 font-semibold underline hover:text-slate-700">
-                    Token Expired &darr;
-                  </button>
-                </td>
-              </tr>
-
-              <!-- Retail POS -->
-              <tr class="hover:bg-slate-50 transition">
-                <td class="py-2.5 px-3 font-semibold text-slate-900 flex items-center gap-2">
-                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                  <span>Retail Flagship Store (NYC)</span>
-                </td>
-                <td class="py-2.5 px-3 text-right font-mono font-medium">₹46,600.00</td>
-                <td class="py-2.5 px-3 text-right font-mono text-slate-600">12.0%</td>
-                <td class="py-2.5 px-3 text-right font-mono">334</td>
-                <td class="py-2.5 px-3 text-right font-mono">₹139.52</td>
-                <td class="py-2.5 px-3 text-slate-600">1.8% POS Interchange</td>
-                <td class="py-2.5 px-3 text-right">
-                  <span class="text-[11px] text-slate-600 font-medium">Terminal Online</span>
-                </td>
-              </tr>
-
-              <!-- Wholesale B2B -->
-              <tr class="hover:bg-slate-50 transition">
-                <td class="py-2.5 px-3 font-semibold text-slate-900 flex items-center gap-2">
-                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                  <span>Wholesale B2B Portal</span>
-                </td>
-                <td class="py-2.5 px-3 text-right font-mono font-medium">₹19,720.00</td>
-                <td class="py-2.5 px-3 text-right font-mono text-slate-600">5.0%</td>
-                <td class="py-2.5 px-3 text-right font-mono">64</td>
-                <td class="py-2.5 px-3 text-right font-mono">₹308.12</td>
-                <td class="py-2.5 px-3 text-slate-600">0.8% ACH Invoiced</td>
-                <td class="py-2.5 px-3 text-right">
-                  <span class="text-[11px] text-slate-600 font-medium">Batch Synced</span>
-                </td>
-              </tr>
-            </tbody>
-            <tfoot class="bg-slate-50 font-semibold text-slate-900 border-t border-slate-200">
-              <tr>
-                <td class="py-2 px-3">Omnichannel Total</td>
-                <td class="py-2 px-3 text-right font-mono">₹3,89,120.00</td>
-                <td class="py-2 px-3 text-right font-mono">100.0%</td>
-                <td class="py-2 px-3 text-right font-mono">4,128</td>
-                <td class="py-2 px-3 text-right font-mono">₹94.26</td>
-                <td colspan="2"></td>
-              </tr>
-            </tfoot>
-          </table>
-        </div>
-
-        <!-- Anomaly Explanation Drawer -->
-        <div id="channelAnomalyBox" class="hidden p-3 bg-slate-50 border border-slate-300 rounded text-xs space-y-2">
-          <div class="flex justify-between items-start">
-            <span class="font-bold text-slate-900">Amazon Marketplace Sync Issue</span>
-            <button onclick="toggleChannelAnomaly()" class="text-slate-500 hover:text-slate-700 text-[11px]">Close</button>
-          </div>
-          <p class="text-slate-600 leading-snug">
-            SP-API token expired at 11:42 AM. 142 orders pending sync. Re-authentication required to resume automated fulfillment feeds.
-          </p>
-          <div class="pt-1 flex items-center gap-2">
-            <button onclick="resolveInPlace('queueItem1', 'Amazon Token Re-authenticated.'); toggleChannelAnomaly();" class="px-3 py-1 bg-slate-900 text-white font-medium rounded text-[11px] hover:bg-slate-800">
-              Re-authenticate Channel Now
+          <div class="flex items-center gap-2 text-xs">
+            <button onclick="openBriefModal()" class="px-3.5 py-2 border border-slate-300 hover:bg-slate-50 text-slate-800 rounded-lg font-medium transition">
+              Daily Business Brief
             </button>
-            <a href="../dashboard/store-pos.md" class="text-slate-700 hover:underline text-[11px]">Open Channel Settings &rarr;</a>
+          </div>
+        </div>
+
+        <!-- 6 Health Component Bars -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5 text-xs">
+          <div class="p-3 bg-slate-50 border border-slate-200 rounded-lg">
+            <div class="flex justify-between items-center"><span class="text-slate-600 font-medium">Sales (20%)</span><span class="font-semibold tabular-nums text-slate-900">88</span></div>
+            <div class="h-1.5 bg-slate-200 rounded-full mt-2 overflow-hidden"><div class="h-full bg-slate-900 rounded-full" style="width:88%"></div></div>
+          </div>
+          <div class="p-3 bg-slate-50 border border-slate-200 rounded-lg">
+            <div class="flex justify-between items-center"><span class="text-slate-600 font-medium">Financial (20%)</span><span class="font-semibold tabular-nums text-slate-900" id="healthFinScore">84</span></div>
+            <div class="h-1.5 bg-slate-200 rounded-full mt-2 overflow-hidden"><div class="h-full bg-slate-900 rounded-full" style="width:84%"></div></div>
+          </div>
+          <div class="p-3 bg-slate-50 border border-slate-200 rounded-lg">
+            <div class="flex justify-between items-center"><span class="text-slate-600 font-medium">Order (15%)</span><span class="font-semibold tabular-nums text-slate-900">74</span></div>
+            <div class="h-1.5 bg-slate-200 rounded-full mt-2 overflow-hidden"><div class="h-full bg-slate-700 rounded-full" style="width:74%"></div></div>
+          </div>
+          <div class="p-3 bg-slate-50 border border-slate-200 rounded-lg">
+            <div class="flex justify-between items-center"><span class="text-slate-600 font-medium">Inventory (15%)</span><span class="font-semibold tabular-nums text-slate-900">79</span></div>
+            <div class="h-1.5 bg-slate-200 rounded-full mt-2 overflow-hidden"><div class="h-full bg-slate-700 rounded-full" style="width:79%"></div></div>
+          </div>
+          <div class="p-3 bg-slate-50 border border-slate-200 rounded-lg">
+            <div class="flex justify-between items-center"><span class="text-slate-600 font-medium">Fulfillment (15%)</span><span class="font-semibold tabular-nums text-slate-900">86</span></div>
+            <div class="h-1.5 bg-slate-200 rounded-full mt-2 overflow-hidden"><div class="h-full bg-slate-900 rounded-full" style="width:86%"></div></div>
+          </div>
+          <div class="p-3 bg-slate-50 border border-slate-200 rounded-lg">
+            <div class="flex justify-between items-center"><span class="text-slate-600 font-medium">Customer (15%)</span><span class="font-semibold tabular-nums text-slate-900">81</span></div>
+            <div class="h-1.5 bg-slate-200 rounded-full mt-2 overflow-hidden"><div class="h-full bg-slate-900 rounded-full" style="width:81%"></div></div>
+          </div>
+        </div>
+
+        <!-- Explain the Score + Performance Targets -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 pt-1 text-xs">
+          <div class="p-4 bg-slate-50 border border-slate-200 rounded-lg space-y-2">
+            <div class="font-semibold text-slate-900">Positive Drivers</div>
+            <ul class="text-slate-600 space-y-1 leading-relaxed">
+              <li>&bull; Revenue increased by <strong class="text-slate-900">+12%</strong> vs prior period</li>
+              <li>&bull; Order fulfillment improved by <strong class="text-slate-900">+8%</strong></li>
+              <li>&bull; Inventory availability improved across Hub-1 &amp; Hub-2</li>
+            </ul>
+          </div>
+
+          <div class="p-4 bg-slate-50 border border-slate-200 rounded-lg space-y-2">
+            <div class="font-semibold text-slate-900">Negative Drivers</div>
+            <ul class="text-slate-600 space-y-1 leading-relaxed">
+              <li>&bull; Return rate increased by <strong class="text-slate-900">+3%</strong> (now 7%)</li>
+              <li>&bull; Payment collections slower (₹50,000 pending)</li>
+              <li>&bull; 3 high-demand products at stockout risk</li>
+            </ul>
+          </div>
+
+          <div class="p-4 bg-slate-50 border border-slate-200 rounded-lg space-y-2">
+            <div class="font-semibold text-slate-900">Business Targets</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5 tabular-nums">
+              <div class="flex justify-between"><span class="text-slate-500">Revenue:</span><span class="font-semibold text-slate-900" id="targetRevVal">₹12.5L / ₹15L (83%)</span></div>
+              <div class="flex justify-between"><span class="text-slate-500">Orders:</span><span class="font-semibold text-slate-900" id="targetOrdersVal">850 / 1,000 (85%)</span></div>
+              <div class="flex justify-between"><span class="text-slate-500">Margin:</span><span class="font-semibold text-slate-900" id="targetMarginVal">32% / 35%</span></div>
+              <div class="flex justify-between"><span class="text-slate-500">Returns:</span><span class="font-semibold text-rose-700" id="targetReturnsVal">7% (&lt;5% goal)</span></div>
+            </div>
           </div>
         </div>
       </section>
 
       <!-- ======================================================= -->
-      <!-- 4. THE DECISION QUEUE -->
+      <!-- 2. EXECUTIVE BUSINESS SUMMARY (KPI CARDS WITH RBAC, Section 4) -->
       <!-- ======================================================= -->
-      <section class="space-y-3">
+      <section id="sec-kpi" class="bg-white border border-slate-200 rounded-xl p-6 shadow-xs space-y-4">
         <div class="flex items-center justify-between">
           <div>
-            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-900">Decision Queue</h3>
-            <p class="text-xs text-slate-500 mt-0.5">Ranked by Value at Risk &times; Urgency &divide; Effort. Act in place or delegate.</p>
+            <h3 class="text-sm font-semibold text-slate-900">Executive Business Summary</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Contextual KPIs with period comparison, target achievement, and role-based visibility</p>
           </div>
-          <span id="queueCountLabel" class="text-xs font-mono font-medium text-slate-600 bg-white px-2 py-1 rounded border border-slate-200">
-            2 Decisions Required
-          </span>
+          <span id="kpiPeriodBadge" class="text-[11px] font-mono font-medium text-slate-600 bg-slate-100 px-2.5 py-1 rounded-md border border-slate-200">MONTH-TO-DATE</span>
         </div>
 
-        <div id="decisionQueueContainer" class="space-y-3">
-
-          <!-- QUEUE ITEM 1: CRITICAL (AMAZON TOKEN EXPIRED) -->
-          <div id="queueItem1" class="bg-white border-l-4 border-l-slate-900 border border-slate-200 rounded-r-lg p-4 shadow-xs space-y-3 transition">
-            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-              <div>
-                <div class="flex items-center gap-2">
-                  <span class="font-mono font-bold text-slate-900 text-xs">#1</span>
-                  <span class="font-semibold text-slate-900 text-xs">Amazon SP-API Authorization Token Expired</span>
-                  <span class="px-1.5 py-0.2 rounded text-[10px] bg-slate-100 text-slate-800 border border-slate-300 font-bold uppercase">Critical</span>
-                  <button onclick="explainRank('#1: Amazon Token', 'Value: ₹68,000 | Urgency: Immediate (<45m) | Effort: 1-click token renewal')" class="text-slate-400 hover:text-slate-600 text-[10px] underline">
-                    Why #1?
-                  </button>
-                </div>
-                <p class="text-xs text-slate-600 mt-1">
-                  142 marketplace orders awaiting ingestion. Amazon SLA breach penalty triggers in <strong>45 minutes</strong>.
-                </p>
-              </div>
-
-              <!-- Cost of Inaction -->
-              <div class="text-right flex-shrink-0">
-                <span class="text-[10px] uppercase font-semibold text-slate-400 block">Cost of Inaction</span>
-                <span class="text-xs font-bold font-mono text-slate-900">₹68,000.00 SLA Penalty</span>
-              </div>
-            </div>
-
-            <!-- Action Controls -->
-            <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs">
-              <div class="text-[11px] text-slate-500">
-                <span>Suggested Action: </span>
-                <strong class="text-slate-800">Re-authenticate Amazon Seller Central credentials in-place</strong>
-              </div>
-              <div class="flex items-center gap-2">
-                <button id="btnResolveToken" onclick="resolveInPlace('queueItem1', 'Amazon Token Re-authenticated. 142 orders queued for ingest.')" class="px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-white font-medium rounded text-xs transition">
-                  Resolve in Place
-                </button>
-                <button onclick="snoozeItem('queueItem1')" class="px-2.5 py-1.5 border border-slate-300 hover:bg-slate-50 text-slate-700 rounded text-xs font-medium">
-                  Snooze
-                </button>
-                <button onclick="delegateItem('queueItem1')" class="px-2.5 py-1.5 border border-slate-300 hover:bg-slate-50 text-slate-700 rounded text-xs font-medium">
-                  Delegate
-                </button>
-                <button onclick="dismissItem('queueItem1')" class="px-2 py-1.5 text-slate-400 hover:text-slate-600 text-xs">
-                  Dismiss
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- QUEUE ITEM 2: ATTENTION (COLLISION COURSE - STOCKOUT RISK) -->
-          <div id="queueItem2" class="bg-white border-l-4 border-l-slate-400 border border-slate-200 rounded-r-lg p-4 shadow-xs space-y-3 transition">
-            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-              <div>
-                <div class="flex items-center gap-2">
-                  <span class="font-mono font-bold text-slate-900 text-xs">#2</span>
-                  <span class="font-semibold text-slate-900 text-xs">Collision Course: Classic Runner 10 (SKU-8841)</span>
-                  <span class="px-1.5 py-0.2 rounded text-[10px] bg-slate-100 text-slate-700 border border-slate-300 font-bold uppercase">Attention</span>
-                  <button onclick="explainRank('#2: SKU-8841 Stockout', 'Value: ₹86,400 revenue | Urgency: 36h runway | Effort: Generate Draft PO')" class="text-slate-400 hover:text-slate-600 text-[10px] underline">
-                    Why #2?
-                  </button>
-                </div>
-                <p class="text-xs text-slate-600 mt-1">
-                  Available stock (24 units) will exhaust in <strong>1.3 days</strong> at 18 units/day burn. Supplier lead time is 14 days.
-                </p>
-              </div>
-
-              <!-- Cost of Inaction -->
-              <div class="text-right flex-shrink-0">
-                <span class="text-[10px] uppercase font-semibold text-slate-400 block">Cost of Inaction</span>
-                <span class="text-xs font-bold font-mono text-slate-900">₹86,400.00 Lost Revenue</span>
-              </div>
-            </div>
-
-            <!-- Action Controls -->
-            <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs">
-              <div class="text-[11px] text-slate-500">
-                <span>Suggested Action: </span>
-                <strong class="text-slate-800">Raise Draft PO for 350 units from Apex Manufacturing</strong>
-              </div>
-              <div class="flex items-center gap-2">
-                <button id="btnRaisePo" onclick="openDraftPoModal('SKU-8841', 'Classic Runner 10', 350, 'Apex Mfg')" class="px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-white font-medium rounded text-xs transition">
-                  Raise Draft PO
-                </button>
-                <button onclick="snoozeItem('queueItem2')" class="px-2.5 py-1.5 border border-slate-300 hover:bg-slate-50 text-slate-700 rounded text-xs font-medium">
-                  Snooze
-                </button>
-                <button onclick="delegateItem('queueItem2')" class="px-2.5 py-1.5 border border-slate-300 hover:bg-slate-50 text-slate-700 rounded text-xs font-medium">
-                  Delegate
-                </button>
-                <button onclick="dismissItem('queueItem2')" class="px-2 py-1.5 text-slate-400 hover:text-slate-600 text-xs">
-                  Dismiss
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- SUCCESS STATE (WHEN QUEUE IS CLEARED) -->
-          <div id="queueEmptySuccess" class="hidden bg-white border border-slate-200 rounded-lg p-8 text-center space-y-2">
-            <div class="w-10 h-10 rounded-full bg-slate-100 text-slate-700 flex items-center justify-center mx-auto">
-              <i data-lucide="check" class="w-5 h-5"></i>
-            </div>
-            <h4 class="font-bold text-slate-900 text-sm">Decision Queue Clear</h4>
-            <p class="text-xs text-slate-500 max-w-sm mx-auto">
-              All operational bottlenecks and threshold exceptions have been acted on or snoozed.
-            </p>
-          </div>
-
+        <div id="executiveKpiGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <!-- Populated dynamically by JS based on Role & Period -->
         </div>
       </section>
 
       <!-- ======================================================= -->
-      <!-- 5. THE ASK BAR (ON-DEMAND GOVERNED KPI RETRIEVAL) -->
+      <!-- 3. COMMERCE ADMIN: SYSTEM HEALTH & DATA CONSISTENCY (Section 12) -->
       <!-- ======================================================= -->
-      <section class="bg-white border border-slate-200 rounded-lg p-5 shadow-xs space-y-3">
+      <section id="sec-admin-health" class="hidden bg-white border border-slate-300 rounded-xl p-6 shadow-xs space-y-4">
         <div class="flex items-center justify-between">
-          <span class="font-semibold text-slate-900 uppercase tracking-wider text-[11px] flex items-center gap-1.5">
-            <i data-lucide="terminal" class="w-3.5 h-3.5 text-slate-600"></i>
-            Ask Bar & Command Palette (Governed KPI Query)
-          </span>
-          <span class="text-[11px] text-slate-400 font-mono">Ctrl + K</span>
+          <div>
+            <h3 class="text-sm font-semibold text-slate-900">Commerce System Health &amp; Data Consistency</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Platform integrations, sync jobs, API health, and multi-channel inventory parity</p>
+          </div>
+          <span class="text-[11px] font-mono font-semibold bg-slate-900 text-white px-2.5 py-0.5 rounded-md">COMMERCE ADMIN</span>
         </div>
 
-        <form onsubmit="handleAskSubmit(event)" class="relative">
-          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
-          <input 
-            id="askBarInput"
-            type="text" 
-            placeholder="Ask a question (e.g., 'What is our Gross Margin?', 'What did Amazon returns cost us?', 'Show Rupee Walk breakdown')..." 
-            class="w-full bg-slate-50 border border-slate-300 text-xs text-slate-900 rounded pl-9 pr-24 py-2 focus:bg-white focus:outline-none focus:border-slate-600"
-          >
-          <button type="submit" class="absolute right-1.5 top-1.5 px-3 py-1 bg-slate-900 text-white text-[11px] font-medium rounded hover:bg-slate-800 transition">
-            Query
-          </button>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
+          <!-- Integration Monitoring -->
+          <div class="border border-slate-200 rounded overflow-hidden">
+            <div class="bg-slate-50 px-3 py-2 font-semibold text-slate-700 border-b border-slate-200">Integration Monitoring</div>
+            <table class="w-full text-left">
+              <tbody class="divide-y divide-slate-100">
+                <tr><td class="py-2 px-3 font-medium">Shopify</td><td class="py-2 px-3"><span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Connected</span></td><td class="py-2 px-3 text-right font-mono text-slate-500">2 mins ago</td></tr>
+                <tr><td class="py-2 px-3 font-medium">Amazon</td><td class="py-2 px-3"><span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Connected</span></td><td class="py-2 px-3 text-right font-mono text-slate-500">5 mins ago</td></tr>
+                <tr><td class="py-2 px-3 font-medium">Flipkart</td><td class="py-2 px-3"><span class="inline-flex items-center gap-1.5 font-semibold text-amber-700"><span class="w-2 h-2 rounded-full bg-amber-500"></span>Warning</span></td><td class="py-2 px-3 text-right font-mono text-amber-700">45 mins ago</td></tr>
+                <tr><td class="py-2 px-3 font-medium">Payment Gateway</td><td class="py-2 px-3"><span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Connected</span></td><td class="py-2 px-3 text-right font-mono text-slate-500">1 min ago</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Data Consistency Monitor -->
+          <div class="border border-slate-200 rounded overflow-hidden">
+            <div class="bg-slate-50 px-3 py-2 font-semibold text-slate-700 border-b border-slate-200 flex justify-between">
+              <span>Data Consistency Monitor (Stock Parity)</span>
+              <span class="text-[10px] font-mono text-slate-500">Source-of-Truth Rules</span>
+            </div>
+            <table class="w-full text-left font-mono">
+              <thead class="bg-slate-50/50 text-slate-500 text-[10px] border-b border-slate-200">
+                <tr><th class="py-1.5 px-3">Product</th><th class="py-1.5 px-3 text-right">ERP</th><th class="py-1.5 px-3 text-right">Shopify</th><th class="py-1.5 px-3 text-right">Amazon</th></tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr><td class="py-2 px-3 font-sans font-medium">SKU-101</td><td class="py-2 px-3 text-right">100</td><td class="py-2 px-3 text-right">100</td><td class="py-2 px-3 text-right text-amber-700">95</td></tr>
+                <tr><td class="py-2 px-3 font-sans font-medium">SKU-102</td><td class="py-2 px-3 text-right">50</td><td class="py-2 px-3 text-right">50</td><td class="py-2 px-3 text-right">50</td></tr>
+                <tr class="bg-rose-50/50"><td class="py-2 px-3 font-sans font-semibold text-rose-800">SKU-103 (Mismatch)</td><td class="py-2 px-3 text-right font-bold">75</td><td class="py-2 px-3 text-right text-rose-700 font-bold">60</td><td class="py-2 px-3 text-right">75</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================= -->
+      <!-- 4. BUSINESS ATTENTION CENTER (Section 9) -->
+      <!-- ======================================================= -->
+      <section id="sec-attention" class="bg-white border border-slate-200 rounded-xl p-6 shadow-xs space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-sm font-semibold text-slate-900">Business Attention Center</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Centralized cross-module alerts &amp; anomalies. Resolution routes directly to the owning ERP module.</p>
+          </div>
+          <span class="text-xs font-medium text-slate-500">4 Active Alerts</span>
+        </div>
+
+        <div id="attentionAlertsList" class="space-y-2.5 text-xs">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- ======================================================= -->
+      <!-- 5. COMMERCE PERFORMANCE (Section 7) -->
+      <!-- ======================================================= -->
+      <section id="sec-commerce" class="bg-white border border-slate-200 rounded-xl p-6 shadow-xs space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-sm font-semibold text-slate-900">Commerce Performance</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Sales channel intelligence, order bottleneck snapshot, and customer concentration</p>
+          </div>
+          <a href="order-operations.html" class="text-xs font-semibold text-slate-900 underline">Open Order Operations &rarr;</a>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs">
+          <!-- Sales Channel Table -->
+          <div class="lg:col-span-2 border border-slate-200 rounded overflow-hidden">
+            <table class="w-full text-left">
+              <thead class="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200">
+                <tr>
+                  <th class="py-2 px-3">Sales Channel</th>
+                  <th class="py-2 px-3 text-right">Orders</th>
+                  <th class="py-2 px-3 text-right">Revenue</th>
+                  <th class="py-2 px-3 text-right">Growth</th>
+                </tr>
+              </thead>
+              <tbody id="channelSalesBody" class="divide-y divide-slate-100">
+                <tr><td class="py-2 px-3 font-medium">Shopify (D2C)</td><td class="py-2 px-3 text-right font-mono">500</td><td class="py-2 px-3 text-right font-mono" data-rev="₹5,00,000">₹5,00,000</td><td class="py-2 px-3 text-right font-mono font-semibold text-emerald-700">+15%</td></tr>
+                <tr><td class="py-2 px-3 font-medium">Amazon</td><td class="py-2 px-3 text-right font-mono">300</td><td class="py-2 px-3 text-right font-mono" data-rev="₹3,00,000">₹3,00,000</td><td class="py-2 px-3 text-right font-mono font-semibold text-emerald-700">+8%</td></tr>
+                <tr><td class="py-2 px-3 font-medium">Flipkart</td><td class="py-2 px-3 text-right font-mono">200</td><td class="py-2 px-3 text-right font-mono" data-rev="₹2,00,000">₹2,00,000</td><td class="py-2 px-3 text-right font-mono font-semibold text-rose-700">-5%</td></tr>
+                <tr><td class="py-2 px-3 font-medium">Physical Stores (POS)</td><td class="py-2 px-3 text-right font-mono">150</td><td class="py-2 px-3 text-right font-mono" data-rev="₹1,50,000">₹1,50,000</td><td class="py-2 px-3 text-right font-mono font-semibold text-emerald-700">+12%</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Order Bottleneck & Customer Dependency -->
+          <div class="space-y-3">
+            <div class="p-3 bg-slate-50 border border-slate-200 rounded space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-slate-900">Order Bottleneck Indicator</span>
+                <span class="px-1.5 py-0.5 rounded bg-slate-900 text-white text-[10px] font-mono">Alert</span>
+              </div>
+              <p id="bottleneckSummary" class="text-[11px] text-slate-600"><strong>100</strong> awaiting processing &bull; <strong>35</strong> pending &gt;24h &bull; <strong>15</strong> delayed.</p>
+              <a href="order-operations.html" class="inline-block text-[11px] font-semibold text-slate-900 underline">Investigate in Order Operations &rarr;</a>
+            </div>
+
+            <div class="p-3 bg-slate-50 border border-slate-200 rounded space-y-1">
+              <div class="font-bold text-slate-900">Channel &amp; Customer Concentration</div>
+              <p class="text-[11px] text-slate-600">Shopify drives <strong>43.5%</strong> of total revenue; weekend sales average <strong>+28%</strong> above weekdays.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================= -->
+      <!-- 6. OPERATIONAL HEALTH: WAREHOUSE & INVENTORY (Section 8) -->
+      <!-- ======================================================= -->
+      <section id="sec-ops" class="bg-white border border-slate-200 rounded-xl p-6 shadow-xs space-y-4">
+        <div>
+          <h3 class="text-sm font-semibold text-slate-900">Operational Health (Warehouse &amp; Inventory)</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Monitoring bottlenecks and stockout risk; execution remains in Warehouse &amp; Inventory modules</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
+          <!-- Warehouse Bottleneck Detection -->
+          <div class="border border-slate-200 rounded overflow-hidden">
+            <div class="bg-slate-50 px-3 py-2 font-semibold text-slate-700 border-b border-slate-200 flex justify-between">
+              <span>Warehouse Bottleneck Detection</span>
+              <span class="text-[10px] font-mono text-slate-500">On-Time Dispatch: 94.2%</span>
+            </div>
+            <table class="w-full text-left">
+              <thead class="bg-slate-50/50 text-slate-500 text-[10px] border-b border-slate-200">
+                <tr><th class="py-1.5 px-3">Stage</th><th class="py-1.5 px-3 text-right">Warehouse A</th><th class="py-1.5 px-3 text-right">Warehouse B</th></tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 font-mono">
+                <tr><td class="py-2 px-3 font-sans font-medium">Awaiting Picking</td><td class="py-2 px-3 text-right font-bold text-rose-700">100</td><td class="py-2 px-3 text-right">10</td></tr>
+                <tr><td class="py-2 px-3 font-sans font-medium">Awaiting Packing</td><td class="py-2 px-3 text-right">20</td><td class="py-2 px-3 text-right">15</td></tr>
+                <tr><td class="py-2 px-3 font-sans font-medium">Awaiting Dispatch</td><td class="py-2 px-3 text-right">5</td><td class="py-2 px-3 text-right font-bold text-amber-700">40</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Inventory Health & Stockout Risk -->
+          <div class="space-y-3">
+            <div class="p-3 bg-slate-50 border border-slate-200 rounded space-y-1">
+              <div class="flex justify-between font-bold text-slate-900">
+                <span>Stockout Risk Alert</span>
+                <span class="text-[10px] font-mono bg-slate-900 text-white px-1.5 py-0.5 rounded">CRITICAL</span>
+              </div>
+              <p class="text-[11px] text-slate-600">Available: <strong>40 units</strong> &bull; Daily demand: <strong>8/day</strong> &bull; Stockout in <strong>5 days</strong> vs <strong>12-day</strong> supplier lead time.</p>
+            </div>
+
+            <div class="p-3 bg-slate-50 border border-slate-200 rounded space-y-1">
+              <div class="font-bold text-slate-900">Working Capital Lockup</div>
+              <p class="text-[11px] text-slate-600"><strong>₹3,00,000</strong> currently tied up in unsold inventory (out of ₹10,00,000 total inventory investment).</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================= -->
+      <!-- 7. FINANCIAL PERFORMANCE SNAPSHOT (OWNER / MANAGER, Section 6) -->
+      <!-- ======================================================= -->
+      <section id="sec-financial" class="bg-white border border-slate-200 rounded-xl p-6 shadow-xs space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-sm font-semibold text-slate-900">Financial Performance Snapshot</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Profitability intelligence and revenue leakage (Reconciliation remains in Finance &amp; Accounts)</p>
+          </div>
+          <span class="text-[11px] font-mono text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-md border border-slate-200">CONFIDENTIAL</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
+          <!-- Profitability Table -->
+          <div class="border border-slate-200 rounded overflow-hidden">
+            <div class="bg-slate-50 px-3 py-2 font-semibold text-slate-700 border-b border-slate-200">Top Profitable Products</div>
+            <table class="w-full text-left">
+              <thead class="bg-slate-50/50 text-slate-500 text-[10px] border-b border-slate-200">
+                <tr><th class="py-1.5 px-3">Product</th><th class="py-1.5 px-3 text-right">Revenue</th><th class="py-1.5 px-3 text-right">Gross Profit</th></tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 font-mono">
+                <tr><td class="py-2 px-3 font-sans font-medium">Product A</td><td class="py-2 px-3 text-right">₹2,00,000</td><td class="py-2 px-3 text-right font-bold">₹80,000</td></tr>
+                <tr><td class="py-2 px-3 font-sans font-medium">Product B</td><td class="py-2 px-3 text-right">₹1,50,000</td><td class="py-2 px-3 text-right font-bold">₹65,000</td></tr>
+                <tr><td class="py-2 px-3 font-sans font-medium">Product C</td><td class="py-2 px-3 text-right">₹1,20,000</td><td class="py-2 px-3 text-right font-bold">₹45,000</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Revenue Leakage Intelligence -->
+          <div class="p-3.5 bg-slate-50 border border-slate-200 rounded space-y-2">
+            <div class="font-bold text-slate-900">Revenue Leakage Intelligence</div>
+            <ul class="space-y-1.5 text-[11px] text-slate-700">
+              <li class="flex justify-between"><span>Uncollected Pending Payments</span><span class="font-mono font-semibold">₹50,000</span></li>
+              <li class="flex justify-between"><span>Return &amp; RTO Logistics Cost (+8% MoM)</span><span class="font-mono font-semibold">₹34,200</span></li>
+              <li class="flex justify-between"><span>Excess Discount Expenditure (&gt;5% target)</span><span class="font-mono font-semibold">₹18,500</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================= -->
+      <!-- 8. GROWTH OPPORTUNITIES & WHAT-IF SIMULATION (OWNER / MANAGER, Section 10) -->
+      <!-- ======================================================= -->
+      <section id="sec-growth" class="bg-white border border-slate-200 rounded-xl p-6 shadow-xs space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-sm font-semibold text-slate-900">Growth Opportunities &amp; What-If Simulation</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Product performance quadrants and deterministic scenario estimates</p>
+          </div>
+          <span class="text-xs text-slate-500">Deterministic Estimate</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
+          <!-- Product Performance Quadrant -->
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="p-3 bg-slate-50 border border-slate-200 rounded">
+              <div class="text-[10px] font-bold uppercase text-slate-500">Business Champions</div>
+              <div class="font-semibold text-slate-900 mt-0.5">High Rev + High Profit</div>
+              <div class="text-[11px] text-slate-600 mt-0.5">14 SKUs (e.g., Product A)</div>
+            </div>
+            <div class="p-3 bg-slate-50 border border-slate-200 rounded">
+              <div class="text-[10px] font-bold uppercase text-slate-500">Margin Risk</div>
+              <div class="font-semibold text-slate-900 mt-0.5">High Rev + Low Profit</div>
+              <div class="text-[11px] text-slate-600 mt-0.5">6 SKUs (Discount heavy)</div>
+            </div>
+            <div class="p-3 bg-slate-50 border border-slate-200 rounded">
+              <div class="text-[10px] font-bold uppercase text-slate-500">Growth Potential</div>
+              <div class="font-semibold text-slate-900 mt-0.5">Low Rev + High Profit</div>
+              <div class="text-[11px] text-slate-600 mt-0.5">9 SKUs (Scale ads/stock)</div>
+            </div>
+            <div class="p-3 bg-slate-50 border border-slate-200 rounded">
+              <div class="text-[10px] font-bold uppercase text-slate-500">Performance Risk</div>
+              <div class="font-semibold text-slate-900 mt-0.5">Low Rev + Low Profit</div>
+              <div class="text-[11px] text-slate-600 mt-0.5">11 SKUs (Bundle/liquidate)</div>
+            </div>
+          </div>
+
+          <!-- What-If Simulator -->
+          <div class="p-4 bg-slate-50 border border-slate-200 rounded space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-slate-900">What-If Business Simulation</span>
+              <span class="text-[10px] font-mono text-slate-400">Not a guarantee</span>
+            </div>
+            <select id="simScenario" onchange="runSimulation(this.value)" class="w-full bg-white border border-slate-300 rounded px-2.5 py-1.5 text-xs">
+              <option value="price10">Scenario: Increase prices by +10% on Champions</option>
+              <option value="disc15">Scenario: Offer 15% discount on Slow-Moving Stock</option>
+              <option value="stock">Scenario: Replenish +300 units for top stockout SKUs</option>
+            </select>
+            <div id="simOutput" class="grid grid-cols-3 gap-2 text-center bg-white p-2.5 rounded border border-slate-200 font-mono">
+              <div><div class="text-[10px] text-slate-500 font-sans">Est. Revenue</div><div class="font-bold text-slate-900">+₹1,12,000</div></div>
+              <div><div class="text-[10px] text-slate-500 font-sans">Est. Margin</div><div class="font-bold text-emerald-700">+3.1%</div></div>
+              <div><div class="text-[10px] text-slate-500 font-sans">Break-Even</div><div class="font-bold text-slate-900">680 units</div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================= -->
+      <!-- 9. AI BUSINESS ASSISTANT (RBAC ENFORCED, Section 11.2) -->
+      <!-- ======================================================= -->
+      <section id="sec-assistant" class="bg-white border border-slate-200 rounded-xl p-6 shadow-xs space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-sm font-semibold text-slate-900">AI Business Assistant</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Cross-module Q&amp;A grounded in ERP data. Enforces the exact same RBAC permissions as the dashboard.</p>
+          </div>
+          <kbd class="text-[11px] font-mono text-slate-500 bg-slate-100 px-2 py-0.5 rounded border border-slate-200">Ctrl + K</kbd>
+        </div>
+
+        <form onsubmit="handleAssistantQuery(event)" class="flex gap-2">
+          <input id="aiInput" type="text" placeholder="Ask e.g. 'Which products generate the highest profit?' or 'How much capital is tied up in dead stock?'..." class="flex-1 border border-slate-300 rounded px-3.5 py-2 text-xs focus:outline-none focus:border-slate-600">
+          <button type="submit" class="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium rounded transition">Ask</button>
         </form>
 
-        <div class="flex flex-wrap gap-2 text-xs">
-          <span class="text-slate-400 text-[11px] self-center">Frequent Queries:</span>
-          <button onclick="askPreset('What is our Gross Margin for the last 30 days?')" class="px-2.5 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] transition">
-            Gross Margin
-          </button>
-          <button onclick="askPreset('What did Amazon returns cost us this week?')" class="px-2.5 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] transition">
-            Amazon Returns Cost
-          </button>
-          <button onclick="askPreset('Show Rupee Walk breakdown of gross sales')" class="px-2.5 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] transition">
-            The Rupee Walk (Waterfall)
-          </button>
+        <div class="flex flex-wrap gap-2 text-[11px]">
+          <span class="text-slate-400 py-0.5">Try:</span>
+          <button onclick="askPreset('Which products are generating the highest profit?')" class="px-2.5 py-0.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded text-slate-700">“Highest profit products?”</button>
+          <button onclick="askPreset('How much capital is tied up in dead stock?')" class="px-2.5 py-0.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded text-slate-700">“Capital tied up in dead stock?”</button>
+          <button onclick="askPreset('Which warehouse has the highest fulfillment backlog?')" class="px-2.5 py-0.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded text-slate-700">“Highest warehouse backlog?”</button>
         </div>
 
-        <div id="askAnswerContainer" class="hidden pt-3 border-t border-slate-100 space-y-2">
-          <div class="p-3.5 bg-slate-50 border border-slate-200 rounded text-xs space-y-2">
-            <div class="flex items-center justify-between">
-              <span id="askAnswerQuery" class="font-semibold text-slate-900"></span>
-              <button onclick="document.getElementById('askAnswerContainer').classList.add('hidden')" class="text-slate-400 hover:text-slate-600">
-                <i data-lucide="x" class="w-3.5 h-3.5"></i>
-              </button>
-            </div>
-            
-            <div id="askAnswerValue" class="text-base font-bold text-slate-900 font-mono"></div>
-            <div id="askAnswerVisual" class="hidden p-3 bg-white border border-slate-200 rounded space-y-1.5 font-mono text-[11px]"></div>
-            <p id="askAnswerDetails" class="text-slate-600 text-[11px] leading-relaxed"></p>
-
-            <div class="pt-2 border-t border-slate-200 flex justify-between text-[10px] text-slate-400 font-mono">
-              <span id="askAnswerFormula"></span>
-              <span id="askAnswerSource"></span>
-            </div>
+        <div id="aiAnswerBox" class="hidden p-4 bg-slate-50 border border-slate-300 rounded space-y-1.5 text-xs">
+          <div class="flex items-center justify-between">
+            <span id="aiAnswerTitle" class="font-bold text-slate-900"></span>
+            <button onclick="document.getElementById('aiAnswerBox').classList.add('hidden')" class="text-slate-400 hover:text-slate-700">&times;</button>
           </div>
+          <p id="aiAnswerText" class="text-slate-700"></p>
+          <div id="aiAnswerMeta" class="text-[10px] font-mono text-slate-500 pt-1"></div>
         </div>
       </section>
 
@@ -763,507 +639,553 @@
   </div>
 
   <!-- ========================================================= -->
-  <!-- MODAL: DRAFT PURCHASE ORDER (RESOLVE IN PLACE) -->
+  <!-- MODAL: DAILY BUSINESS BRIEFING (Section 11.1) -->
   <!-- ========================================================= -->
-  <div id="draftPoModal" class="fixed inset-0 bg-slate-950/40 z-50 hidden flex items-center justify-center p-4">
-    <div class="bg-white border border-slate-300 rounded-lg max-w-md w-full p-5 shadow-lg space-y-4">
+  <div id="briefModal" class="fixed inset-0 bg-slate-950/40 z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white border border-slate-300 rounded-lg max-w-lg w-full p-5 shadow-lg space-y-4 text-xs">
       <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
         <div>
-          <h3 class="font-bold text-slate-900 text-sm">Raise Draft Purchase Order</h3>
-          <p class="text-[11px] text-slate-500">Resolve in place from Decision Queue #2</p>
+          <h3 class="font-bold text-slate-900 text-sm">Daily Business Briefing (<span id="briefRoleLabel">Business Owner</span>)</h3>
+          <p class="text-[11px] text-slate-500">Overall Status: <strong>Needs Attention</strong></p>
         </div>
-        <button onclick="closeDraftPoModal()" class="text-slate-400 hover:text-slate-700"><i data-lucide="x" class="w-4 h-4"></i></button>
+        <button onclick="closeBriefModal()" class="text-slate-400 hover:text-slate-700"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div id="briefBody" class="space-y-3 text-slate-700"></div>
+      <div class="pt-3 border-t border-slate-200 flex justify-end">
+        <button onclick="closeBriefModal()" class="px-3.5 py-1.5 bg-slate-900 text-white rounded font-medium">Close Briefing</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL: ROLE VISIBILITY SETTINGS -->
+  <!-- ========================================================= -->
+  <div id="visibilityModal" class="fixed inset-0 bg-slate-950/40 z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white border border-slate-300 rounded-lg max-w-xl w-full p-5 shadow-xl space-y-4 text-xs">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
+        <div>
+          <h3 class="font-bold text-slate-900 text-sm">Role Visibility &amp; Access Settings</h3>
+          <p class="text-[11px] text-slate-500">Customize which sections and sensitive metrics each role can view</p>
+        </div>
+        <button onclick="closeVisibilityModal()" class="text-slate-400 hover:text-slate-700"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
 
-      <div class="space-y-3 text-xs">
-        <div>
-          <label class="block text-slate-600 font-medium mb-1">SKU / Item</label>
-          <input id="modalPoSku" type="text" readonly class="w-full bg-slate-100 border border-slate-300 rounded px-2.5 py-1.5 text-xs text-slate-800 font-medium font-mono">
-        </div>
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-slate-600 font-medium mb-1">Recommended Units</label>
-            <input id="modalPoUnits" type="number" value="350" class="w-full bg-slate-50 border border-slate-300 rounded px-2.5 py-1.5 text-xs text-slate-900 font-bold font-mono">
-          </div>
-          <div>
-            <label class="block text-slate-600 font-medium mb-1">Supplier</label>
-            <input id="modalPoSupplier" type="text" value="Apex Manufacturing" class="w-full bg-slate-50 border border-slate-300 rounded px-2.5 py-1.5 text-xs text-slate-900">
-          </div>
-        </div>
-        <div class="p-2.5 bg-slate-50 border border-slate-200 rounded text-slate-600 text-[11px]">
-          Lead Time: <strong>14 Days</strong> &bull; Estimated Cost: <strong>₹1,57,500.00</strong>
-        </div>
+      <!-- Role Tabs -->
+      <div class="grid grid-cols-4 gap-1.5 bg-slate-100 p-1 rounded-lg">
+        <button onclick="selectVisibilityRole('owner')" id="visTab-owner" class="vis-tab py-1.5 px-2 rounded font-semibold bg-white text-slate-900 shadow-xs">Owner</button>
+        <button onclick="selectVisibilityRole('manager')" id="visTab-manager" class="vis-tab py-1.5 px-2 rounded font-medium text-slate-600 hover:text-slate-900">E-com Mgr</button>
+        <button onclick="selectVisibilityRole('admin')" id="visTab-admin" class="vis-tab py-1.5 px-2 rounded font-medium text-slate-600 hover:text-slate-900">Admin</button>
+        <button onclick="selectVisibilityRole('viewer')" id="visTab-viewer" class="vis-tab py-1.5 px-2 rounded font-medium text-slate-600 hover:text-slate-900">Viewer</button>
+      </div>
+
+      <div id="visibilityTogglesBody" class="space-y-4 max-h-80 overflow-y-auto pr-1">
+        <!-- Populated by JS -->
       </div>
 
       <div class="pt-3 border-t border-slate-200 flex items-center justify-between">
-        <button onclick="closeDraftPoModal()" class="px-3 py-1.5 text-slate-600 hover:text-slate-900 text-xs font-medium">Cancel</button>
-        <button onclick="confirmDraftPo()" class="px-3.5 py-1.5 bg-slate-900 hover:bg-slate-800 text-white font-medium rounded text-xs">
-          Confirm & Create PO in Inventory
-        </button>
+        <button onclick="resetVisibilityDefaults()" class="px-3 py-1.5 border border-slate-300 hover:bg-slate-50 rounded text-slate-700 font-medium">Reset Spec Defaults</button>
+        <div class="flex gap-2">
+          <button onclick="closeVisibilityModal()" class="px-3 py-1.5 border border-slate-300 hover:bg-slate-50 rounded text-slate-700">Cancel</button>
+          <button onclick="saveVisibilitySettings()" class="px-3.5 py-1.5 bg-slate-900 hover:bg-slate-800 text-white rounded font-medium">Apply &amp; Save</button>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- SLIDE-OVER: CHANGE FEED ("SINCE YOU LAST LOOKED") -->
-  <!-- ========================================================= -->
-  <aside id="changeFeedDrawer" class="fixed right-0 top-0 bottom-0 w-[380px] bg-white border-l border-slate-300 shadow-xl z-50 transform translate-x-full transition-transform duration-200 flex flex-col">
-    <div class="h-14 px-5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
-      <div>
-        <h3 class="font-bold text-slate-900 text-sm">Since You Last Looked</h3>
-        <p class="text-[11px] text-slate-500">Verified changes since last session</p>
-      </div>
-      <button onclick="closeChangeFeed()" class="p-1 text-slate-400 hover:text-slate-700">
-        <i data-lucide="x" class="w-4 h-4"></i>
-      </button>
-    </div>
-
-    <div class="flex-1 overflow-y-auto p-5 space-y-3 text-xs">
-      <div class="p-3 bg-slate-50 border border-slate-200 rounded space-y-1">
-        <div class="flex justify-between items-center text-slate-900 font-semibold">
-          <span>PO #1041 Acknowledged</span>
-          <span class="text-[10px] text-slate-500">2h ago</span>
-        </div>
-        <p class="text-[11px] text-slate-600">
-          Supplier Apex Mfg confirmed order for 400 units of Active Earbuds. Expected ship: Nov 28.
-        </p>
-      </div>
-
-      <div class="p-3 bg-slate-50 border border-slate-200 rounded space-y-1">
-        <div class="flex justify-between items-center text-slate-900 font-semibold">
-          <span>Snooze Expired</span>
-          <span class="text-[10px] text-slate-500">4h ago</span>
-        </div>
-        <p class="text-[11px] text-slate-600">
-          Wholesale bulk return review snoozed by Marcus Vance has expired and returned to the queue.
-        </p>
-      </div>
-    </div>
-
-    <div class="p-3 border-t border-slate-200 bg-slate-50 flex justify-end">
-      <button onclick="closeChangeFeed()" class="px-3.5 py-1.5 bg-slate-900 text-white rounded text-xs font-medium hover:bg-slate-800">
-        Dismiss Feed
-      </button>
-    </div>
-  </aside>
-
-  <!-- ========================================================= -->
-  <!-- MODAL: HEALTH INDEX DRILLDOWN -->
-  <!-- ========================================================= -->
-  <div id="healthDrillModal" class="fixed inset-0 bg-slate-950/40 z-50 hidden flex items-center justify-center p-4">
-    <div class="bg-white border border-slate-300 rounded-lg max-w-lg w-full p-5 shadow-lg space-y-4">
-      <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
-        <div>
-          <h3 class="font-bold text-slate-900 text-sm">Business Health Index (84/100)</h3>
-          <p class="text-[11px] text-slate-500">Deterministic 5-Factor Weighted Calculation</p>
-        </div>
-        <button onclick="closeHealthDrilldown()" class="text-slate-400 hover:text-slate-700"><i data-lucide="x" class="w-4 h-4"></i></button>
-      </div>
-
-      <div class="space-y-3 text-xs">
-        <div class="space-y-2.5">
-          <div>
-            <div class="flex justify-between mb-1">
-              <span class="font-medium text-slate-700">Financial Health (25% weight)</span>
-              <span class="font-mono font-bold text-slate-900">88/100</span>
-            </div>
-            <div class="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-slate-900 rounded-full" style="width: 88%"></div></div>
-          </div>
-
-          <div>
-            <div class="flex justify-between mb-1">
-              <span class="font-medium text-slate-700">Sales Performance (20% weight)</span>
-              <span class="font-mono font-bold text-slate-900">91/100</span>
-            </div>
-            <div class="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-slate-900 rounded-full" style="width: 91%"></div></div>
-          </div>
-
-          <div>
-            <div class="flex justify-between mb-1">
-              <span class="font-medium text-slate-700">Order Operations & Fulfillment (20% weight)</span>
-              <span class="font-mono font-bold text-slate-900">74/100</span>
-            </div>
-            <div class="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-slate-900 rounded-full" style="width: 74%"></div></div>
-          </div>
-
-          <div>
-            <div class="flex justify-between mb-1">
-              <span class="font-medium text-slate-700">Inventory Efficiency (20% weight)</span>
-              <span class="font-mono font-bold text-slate-900">79/100</span>
-            </div>
-            <div class="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-slate-900 rounded-full" style="width: 79%"></div></div>
-          </div>
-
-          <div>
-            <div class="flex justify-between mb-1">
-              <span class="font-medium text-slate-700">Customer Performance (15% weight)</span>
-              <span class="font-mono font-bold text-slate-900">86/100</span>
-            </div>
-            <div class="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-slate-900 rounded-full" style="width: 86%"></div></div>
-          </div>
-        </div>
-
-        <div class="pt-2 border-t border-slate-100 flex justify-between text-[11px] text-slate-500">
-          <span>Comparative Pace: <strong>+3.8 pts vs Prior Period</strong></span>
-          <span>Target Threshold: &ge; 80</span>
-        </div>
-      </div>
-
-      <div class="pt-3 border-t border-slate-200 flex justify-end">
-        <button onclick="closeHealthDrilldown()" class="px-3.5 py-1.5 bg-slate-900 text-white rounded text-xs font-medium hover:bg-slate-800">
-          Close Drilldown
-        </button>
-      </div>
-    </div>
+  <!-- IN-APP TOAST -->
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white px-4 py-2.5 rounded-lg shadow-lg text-xs flex items-center gap-2 border border-slate-700">
+    <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toastMsg"></span>
   </div>
 
   <!-- ========================================================= -->
-  <!-- JAVASCRIPT: ADVANCED DYNAMIC ROLE ENGINE -->
+  <!-- JAVASCRIPT: ROLE ENGINE, KPI MATRIX & SIMULATOR -->
   <!-- ========================================================= -->
   <script>
     lucide.createIcons();
 
-    let activeRole = 'owner';
-    let queueItemsCount = 2;
+    let currentRole = 'owner';
 
-    const roleConfigs = {
+    const roleProfiles = {
       owner: {
-        title: 'Business Owner',
-        user: 'Alexander Ross',
-        scopeTag: 'Global (Full)',
-        contextText: 'Viewing as <strong>Business Owner</strong>: Prioritizing net contribution margins, cashflow settlement, and capital allocation.',
-        securityTag: 'POLICY: FULL EXECUTIVE CLEARANCE',
-        verdictText: 'Sales pace is ahead by ₹42,000; Amazon channel token expired and SKU-8841 needs a purchase order today.',
-        verdictBadge: 'Action Required',
-        realizedText: '₹3,89,120.00',
-        showOwnerSec: true,
-        showManagerSec: false,
-        showAdminSec: false,
-        canActInPlace: true,
-        financeAccessible: true
+        name: 'Alexander Ross',
+        initials: 'AR',
+        roleLabel: 'Business Owner',
+        scope: 'Full BI',
+        context: 'Viewing as <strong>Business Owner</strong>: Full profitability, capital lockup, targets, simulations, and cross-module attention center.',
+        policy: 'RBAC: FULL EXECUTIVE ACCESS',
+        financeBadge: 'Full',
+        showFinancial: true,
+        showGrowth: true,
+        showAdminHealth: false,
+        canSeeRevenue: true,
+        canSeeProfit: true,
+        briefHtml: `
+          <div><strong>Performance:</strong> Revenue +12% (₹12.5L) &bull; 120 new orders today &bull; Gross profit +5%.</div>
+          <div><strong>Operational Concerns:</strong> 15 orders delayed &bull; 3 products at stockout risk &bull; Warehouse A picking backlog (100).</div>
+          <div><strong>Financial Concerns:</strong> ₹50,000 in payments pending &bull; Return costs +8%.</div>
+          <div class="p-2.5 bg-slate-50 border border-slate-200 rounded"><strong>Priorities:</strong> 1. Resolve delayed orders &bull; 2. Replenish 3 stockout SKUs &bull; 3. Investigate return costs.</div>
+        `
       },
       manager: {
-        title: 'E-Commerce Manager',
-        user: 'Elena Rostova',
-        scopeTag: 'Assigned Channels (US & NA)',
-        contextText: 'Viewing as <strong>E-Commerce Manager</strong>: Prioritizing order volume, basket size, returns anomaly, and stock collision courses.',
-        securityTag: 'POLICY: OPERATIONAL SEGREGATION (FINANCE MASKED)',
-        verdictText: 'Channel sales pace is healthy (+12.4%), but 14 orders in Hub-1 have exceeded the 24h SLA threshold.',
-        verdictBadge: 'Watch Needed',
-        realizedText: '₹3,89,120.00',
-        showOwnerSec: false,
-        showManagerSec: true,
-        showAdminSec: false,
-        canActInPlace: true,
-        financeAccessible: false
+        name: 'Elena Rostova',
+        initials: 'ER',
+        roleLabel: 'E-commerce Manager',
+        scope: 'Commerce & Ops',
+        context: 'Viewing as <strong>E-commerce Manager</strong>: Sales, channel performance, order bottlenecks, inventory, and fulfillment.',
+        policy: 'RBAC: COMMERCE & OPS ACCESS',
+        financeBadge: 'Summary',
+        showFinancial: true,
+        showGrowth: true,
+        showAdminHealth: false,
+        canSeeRevenue: true,
+        canSeeProfit: false,
+        briefHtml: `
+          <div><strong>Sales &amp; Channels:</strong> Shopify +15%, Amazon +8%, Flipkart -5%. Weekend velocity +28%.</div>
+          <div><strong>Operations:</strong> 100 orders awaiting processing (35 &gt;24h). Warehouse A picking backlog at 100.</div>
+          <div><strong>Inventory:</strong> 3 high-demand SKUs at critical stockout risk (5-day runway).</div>
+        `
       },
       admin: {
-        title: 'Commerce Admin',
-        user: 'Marcus Vance',
-        scopeTag: 'Infrastructure & APIs',
-        contextText: 'Viewing as <strong>Commerce Admin</strong>: Prioritizing API integration health, sync latencies, rate limits, and token validity.',
-        securityTag: 'POLICY: TECHNICAL ADMIN (READ-ONLY BUSINESS DATA)',
-        verdictText: 'Amazon SP-API token expired 18m ago; 142 orders pending sync acknowledgment.',
-        verdictBadge: 'Action Required',
-        realizedText: '4,128 Events Ingested',
-        showOwnerSec: false,
-        showManagerSec: false,
-        showAdminSec: true,
-        canActInPlace: true,
-        financeAccessible: false
+        name: 'Marcus Vance',
+        initials: 'MV',
+        roleLabel: 'Commerce Admin',
+        scope: 'Integrations & Data',
+        context: 'Viewing as <strong>Commerce Admin</strong>: Integration health, sync latency, and cross-channel data consistency. Financial profit restricted.',
+        policy: 'RBAC: SYSTEM ADMIN (PROFIT MASKED)',
+        financeBadge: 'Restricted',
+        showFinancial: false,
+        showGrowth: false,
+        showAdminHealth: true,
+        canSeeRevenue: false,
+        canSeeProfit: false,
+        briefHtml: `
+          <div><strong>Integration Health:</strong> Shopify, Amazon &amp; Payment Gateway connected. <strong>Flipkart sync warning (45m delay)</strong>.</div>
+          <div><strong>Data Consistency:</strong> SKU-103 mismatch detected (ERP: 75 vs Shopify: 60).</div>
+          <div><strong>Audit &amp; Jobs:</strong> Background jobs running normally; 0 failed webhook queues.</div>
+        `
       },
       viewer: {
-        title: 'Commerce Viewer',
-        user: 'Auditor Session',
-        scopeTag: 'Read-Only Audit',
-        contextText: 'Viewing as <strong>Commerce Viewer</strong>: Read-only summary brief. Operational modifications and PO actions are locked.',
-        securityTag: 'POLICY: AUDIT CLEARANCE (READ-ONLY)',
-        verdictText: 'Omnichannel operations running smoothly; 2 routine decision items queued for management.',
-        verdictBadge: 'Steady State',
-        realizedText: '₹3,89,120.00',
-        showOwnerSec: false,
-        showManagerSec: false,
-        showAdminSec: false,
-        canActInPlace: false,
-        financeAccessible: false
+        name: 'Auditor Session',
+        initials: 'AS',
+        roleLabel: 'Commerce Viewer',
+        scope: 'Read-Only',
+        context: 'Viewing as <strong>Commerce Viewer</strong>: Read-only monitoring of authorized operational metrics. Revenue, profit &amp; simulations restricted.',
+        policy: 'RBAC: READ-ONLY VIEWER',
+        financeBadge: 'Restricted',
+        showFinancial: false,
+        showGrowth: false,
+        showAdminHealth: false,
+        canSeeRevenue: false,
+        canSeeProfit: false,
+        briefHtml: `
+          <div><strong>General Status:</strong> Business Health Index at 82/100 (Healthy).</div>
+          <div><strong>Authorized Operations:</strong> 850 monthly orders processed; 94.2% on-time dispatch rate.</div>
+          <div><strong>Note:</strong> Commercial profit, revenue leakage, and simulation controls are restricted for Viewer role.</div>
+        `
       }
     };
 
-    function switchRoleLens(role) {
-      activeRole = role;
-      const conf = roleConfigs[role];
-      if (!conf) return;
+    const alertsData = [
+      { priority: 'CRITICAL', module: 'Order Operations', title: '15 orders delayed beyond expected SLA (>24h)', impact: 'Customer SLA & cancellation risk', status: 'IN PROGRESS', link: 'order-operations.html' },
+      { priority: 'HIGH', module: 'Inventory & Replenishment', title: '3 high-demand products at stockout risk (5d runway)', impact: 'Est. ₹1.4L lost sales', status: 'ASSIGNED', link: '../dashboard/inventory-and-replenishment.md' },
+      { priority: 'HIGH', module: 'Finance & Reconciliation', title: 'Settlement discrepancy & ₹50,000 pending collections', impact: 'Working capital delay', status: 'ACKNOWLEDGED', link: '../dashboard/finance-and-reconciliation.md' },
+      { priority: 'MEDIUM', module: 'Warehouse & Fulfillment', title: 'Warehouse A picking backlog increasing (100 awaiting pick)', impact: 'Dispatch cutoff pressure', status: 'DETECTED', link: '../dashboard/warehouse-and-fulfillment.md' }
+    ];
 
-      // Sidebar & Header Updates
-      document.getElementById('sidebarUserName').innerText = conf.user;
-      document.getElementById('sidebarUserRole').innerText = conf.title;
-      document.getElementById('sidebarScopeTag').innerText = conf.scopeTag;
-      document.getElementById('roleContextText').innerHTML = conf.contextText;
-      document.getElementById('roleSecurityTag').innerText = conf.securityTag;
-      document.getElementById('verdictSentence').innerText = conf.verdictText;
-      document.getElementById('verdictBadge').innerText = conf.verdictBadge;
-      document.getElementById('paceRealizedVal').innerText = conf.realizedText;
+    function showToast(msg) {
+      const t = document.getElementById('toastBanner');
+      document.getElementById('toastMsg').innerText = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 3500);
+    }
 
-      // Toggle Role Specialized Sections
-      const ownerSec = document.getElementById('ownerSpecializedSection');
-      const managerSec = document.getElementById('managerSpecializedSection');
-      const adminSec = document.getElementById('adminSpecializedSection');
+    function switchRole(role) {
+      currentRole = role;
+      const p = roleProfiles[role];
 
-      if (conf.showOwnerSec) ownerSec.classList.remove('hidden'); else ownerSec.classList.add('hidden');
-      if (conf.showManagerSec) managerSec.classList.remove('hidden'); else managerSec.classList.add('hidden');
-      if (conf.showAdminSec) adminSec.classList.remove('hidden'); else adminSec.classList.add('hidden');
+      document.getElementById('sidebarUserName').innerText = p.name;
+      document.getElementById('sidebarAvatar').innerText = p.initials;
+      document.getElementById('sidebarUserRole').innerText = p.roleLabel;
+      document.getElementById('sidebarScopeTag').innerText = p.scope;
+      document.getElementById('roleContextText').innerHTML = p.context;
+      document.getElementById('roleSecurityTag').innerText = p.policy;
+      document.getElementById('navFinanceBadge').innerText = p.financeBadge;
 
-      // Adjust Action Permissions
-      const btnResolveToken = document.getElementById('btnResolveToken');
-      const btnRaisePo = document.getElementById('btnRaisePo');
+      const secMap = {
+        'sec-health': p.showHealth !== false,
+        'sec-kpi': p.showKpi !== false,
+        'sec-attention': p.showAttention !== false,
+        'sec-commerce': p.showCommerce !== false,
+        'sec-ops': p.showOps !== false,
+        'sec-financial': !!p.showFinancial,
+        'sec-growth': !!p.showGrowth,
+        'sec-admin-health': !!p.showAdminHealth,
+        'sec-assistant': p.showAssistant !== false
+      };
+      Object.keys(secMap).forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('hidden', !secMap[id]);
+      });
 
-      if (conf.canActInPlace) {
-        btnResolveToken.classList.remove('opacity-40', 'cursor-not-allowed');
-        btnRaisePo.classList.remove('opacity-40', 'cursor-not-allowed');
-      } else {
-        btnResolveToken.classList.add('opacity-40', 'cursor-not-allowed');
-        btnRaisePo.classList.add('opacity-40', 'cursor-not-allowed');
+      // Reorder sections so the most important feature for each role is at the top
+      const roleSectionOrder = {
+        owner: ['sec-health', 'sec-kpi', 'sec-financial', 'sec-attention', 'sec-growth', 'sec-commerce', 'sec-ops', 'sec-assistant', 'sec-admin-health'],
+        manager: ['sec-commerce', 'sec-ops', 'sec-attention', 'sec-kpi', 'sec-health', 'sec-growth', 'sec-financial', 'sec-assistant', 'sec-admin-health'],
+        admin: ['sec-admin-health', 'sec-attention', 'sec-ops', 'sec-kpi', 'sec-health', 'sec-commerce', 'sec-assistant', 'sec-financial', 'sec-growth'],
+        viewer: ['sec-health', 'sec-kpi', 'sec-attention', 'sec-commerce', 'sec-ops', 'sec-assistant', 'sec-financial', 'sec-growth', 'sec-admin-health']
+      };
+      const mainEl = document.getElementById('dashboardMain');
+      (roleSectionOrder[role] || roleSectionOrder.owner).forEach(secId => {
+        const el = document.getElementById(secId);
+        if (el) mainEl.appendChild(el);
+      });
+      mainEl.scrollTop = 0;
+
+      applyDashboardFilters(true);
+      renderAlerts();
+    }
+
+    // =========================================================
+    // ROLE VISIBILITY SETTINGS CONTROLLER
+    // =========================================================
+    const defaultVisibilitySnapshot = JSON.parse(JSON.stringify({
+      owner: { canSeeRevenue: true, canSeeProfit: true, showHealth: true, showKpi: true, showAttention: true, showCommerce: true, showOps: true, showFinancial: true, showGrowth: true, showAdminHealth: false, showAssistant: true },
+      manager: { canSeeRevenue: true, canSeeProfit: false, showHealth: true, showKpi: true, showAttention: true, showCommerce: true, showOps: true, showFinancial: true, showGrowth: true, showAdminHealth: false, showAssistant: true },
+      admin: { canSeeRevenue: false, canSeeProfit: false, showHealth: true, showKpi: true, showAttention: true, showCommerce: true, showOps: true, showFinancial: false, showGrowth: false, showAdminHealth: true, showAssistant: true },
+      viewer: { canSeeRevenue: false, canSeeProfit: false, showHealth: true, showKpi: true, showAttention: true, showCommerce: true, showOps: true, showFinancial: false, showGrowth: false, showAdminHealth: false, showAssistant: true }
+    }));
+
+    const visibilityFields = [
+      { group: 'Sensitive Metrics & KPIs', items: [
+        { key: 'canSeeRevenue', label: 'Revenue, Sales & AOV Figures', desc: 'Unmasks Net Revenue, Channel Revenue, and Payment Collections' },
+        { key: 'canSeeProfit', label: 'Gross Profit & Margin %', desc: 'Unmasks COGS-based Gross Profit and Product Margin data' }
+      ]},
+      { group: 'Dashboard Sections', items: [
+        { key: 'showHealth', label: 'Business Health Intelligence (Score & Targets)', desc: 'Composite health score and positive/negative drivers' },
+        { key: 'showKpi', label: 'Executive Business Summary (KPI Cards)', desc: '8 contextual KPI cards with period comparisons' },
+        { key: 'showAttention', label: 'Business Attention Center', desc: 'Centralized cross-module alert feed' },
+        { key: 'showCommerce', label: 'Commerce Performance', desc: 'Sales channel table and order bottleneck snapshot' },
+        { key: 'showOps', label: 'Operational Health (Warehouse & Inventory)', desc: 'Warehouse bottlenecks, stockout risk, and capital lockup' },
+        { key: 'showFinancial', label: 'Financial Performance Snapshot', desc: 'Top profitable products and revenue leakage breakdown' },
+        { key: 'showGrowth', label: 'Growth Opportunities & What-If Simulation', desc: 'Product performance quadrant and scenario simulator' },
+        { key: 'showAdminHealth', label: 'Commerce System Health & Data Consistency', desc: 'Integration status and multi-channel stock parity monitor' },
+        { key: 'showAssistant', label: 'AI Business Assistant', desc: 'Natural-language Q&A bar (Ctrl+K)' }
+      ]}
+    ];
+
+    let editingVisRole = 'owner';
+    let draftVisibility = {};
+
+    function loadSavedVisibility() {
+      try {
+        const raw = localStorage.getItem('omni_bo_visibility_v1');
+        const parsed = raw ? JSON.parse(raw) : null;
+        Object.keys(defaultVisibilitySnapshot).forEach(r => {
+          Object.assign(roleProfiles[r], defaultVisibilitySnapshot[r], parsed && parsed[r] ? parsed[r] : {});
+        });
+      } catch (e) {
+        Object.keys(defaultVisibilitySnapshot).forEach(r => Object.assign(roleProfiles[r], defaultVisibilitySnapshot[r]));
       }
+    }
 
-      // Finance Nav Item Lock
-      const finBadge = document.getElementById('navFinanceBadge');
-      if (conf.financeAccessible) {
-        finBadge.innerText = 'T+2';
-      } else {
-        finBadge.innerText = 'Restricted';
-      }
-
+    function openVisibilityModal() {
+      editingVisRole = currentRole;
+      draftVisibility = {};
+      Object.keys(defaultVisibilitySnapshot).forEach(r => {
+        draftVisibility[r] = {};
+        Object.keys(defaultVisibilitySnapshot[r]).forEach(k => {
+          draftVisibility[r][k] = roleProfiles[r][k] !== undefined ? roleProfiles[r][k] : defaultVisibilitySnapshot[r][k];
+        });
+      });
+      selectVisibilityRole(editingVisRole);
+      document.getElementById('visibilityModal').classList.remove('hidden');
       lucide.createIcons();
     }
 
-    function togglePaceDrivers() {
-      const panel = document.getElementById('paceDriversPanel');
-      const text = document.getElementById('paceToggleText');
-      const icon = document.getElementById('paceToggleIcon');
+    function closeVisibilityModal() {
+      document.getElementById('visibilityModal').classList.add('hidden');
+    }
 
-      if (panel.classList.contains('hidden')) {
-        panel.classList.remove('hidden');
-        text.innerText = 'Hide Drivers';
-        icon.setAttribute('data-lucide', 'chevron-up');
+    function selectVisibilityRole(role) {
+      editingVisRole = role;
+      document.querySelectorAll('.vis-tab').forEach(btn => {
+        const active = btn.id === 'visTab-' + role;
+        btn.className = active
+          ? 'vis-tab py-1.5 px-2 rounded font-semibold bg-white text-slate-900 shadow-xs'
+          : 'vis-tab py-1.5 px-2 rounded font-medium text-slate-600 hover:text-slate-900';
+      });
+      renderVisibilityToggles();
+    }
+
+    function renderVisibilityToggles() {
+      const state = draftVisibility[editingVisRole];
+      document.getElementById('visibilityTogglesBody').innerHTML = visibilityFields.map(grp => `
+        <div class="space-y-2">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">${grp.group}</div>
+          <div class="divide-y divide-slate-100 border border-slate-200 rounded-lg overflow-hidden">
+            ${grp.items.map(it => `
+              <label class="flex items-center justify-between p-2.5 bg-white hover:bg-slate-50 cursor-pointer gap-3">
+                <div>
+                  <div class="font-medium text-slate-900">${it.label}</div>
+                  <div class="text-[10px] text-slate-500">${it.desc}</div>
+                </div>
+                <input type="checkbox" ${state[it.key] ? 'checked' : ''} onchange="draftVisibility['${editingVisRole}']['${it.key}'] = this.checked" class="w-4 h-4 accent-slate-900 rounded cursor-pointer flex-shrink-0">
+              </label>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function saveVisibilitySettings() {
+      Object.keys(draftVisibility).forEach(r => Object.assign(roleProfiles[r], draftVisibility[r]));
+      try { localStorage.setItem('omni_bo_visibility_v1', JSON.stringify(draftVisibility)); } catch (e) {}
+      closeVisibilityModal();
+      switchRole(currentRole);
+      showToast('Role visibility settings updated & saved.');
+    }
+
+    function resetVisibilityDefaults() {
+      draftVisibility = JSON.parse(JSON.stringify(defaultVisibilitySnapshot));
+      try { localStorage.removeItem('omni_bo_visibility_v1'); } catch (e) {}
+      renderVisibilityToggles();
+      showToast('Reset to specification defaults (click Apply & Save to confirm).');
+    }
+
+    const periodPresets = {
+      today: { badge: 'TODAY VS YESTERDAY', mult: 0.045, revTarget: 65000, orderTarget: 45 },
+      week: { badge: 'WEEK-TO-DATE', mult: 0.25, revTarget: 375000, orderTarget: 250 },
+      month: { badge: 'MONTH-TO-DATE', mult: 1.0, revTarget: 1500000, orderTarget: 1000 },
+      quarter: { badge: 'QUARTER-TO-DATE', mult: 2.85, revTarget: 4200000, orderTarget: 2850 }
+    };
+
+    const channelData = {
+      shopify: { name: 'Shopify (D2C)', orders: 500, rev: 500000, growth: '+15%', margin: 0.36, ret: 4.8, health: 88, pending: 38, delayed: 4 },
+      amazon: { name: 'Amazon', orders: 300, rev: 300000, growth: '+8%', margin: 0.28, ret: 8.4, health: 79, pending: 32, delayed: 6 },
+      flipkart: { name: 'Flipkart', orders: 200, rev: 200000, growth: '-5%', margin: 0.25, ret: 11.2, health: 68, pending: 22, delayed: 4 },
+      pos: { name: 'Physical Stores (POS)', orders: 150, rev: 150000, growth: '+12%', margin: 0.42, ret: 2.1, health: 91, pending: 8, delayed: 1 }
+    };
+
+    function formatINR(num) {
+      return '₹' + Math.round(num).toLocaleString('en-IN');
+    }
+
+    function formatCompactINR(num) {
+      if (num >= 100000) return '₹' + (num / 100000).toFixed(2).replace(/\.00$/, '') + 'L';
+      return '₹' + Math.round(num).toLocaleString('en-IN');
+    }
+
+    function applyDashboardFilters(silent) {
+      const periodKey = document.getElementById('filterPeriod').value;
+      const channelKey = document.getElementById('filterChannel').value;
+      const p = roleProfiles[currentRole];
+      const per = periodPresets[periodKey] || periodPresets.month;
+
+      // Aggregate selected channel(s)
+      const selectedKeys = channelKey === 'all' ? Object.keys(channelData) : [channelKey];
+      let totalOrders = 0, totalRev = 0, totalProfit = 0, weightedRet = 0, weightedHealth = 0, totalPending = 0, totalDelayed = 0;
+
+      selectedKeys.forEach(k => {
+        const c = channelData[k];
+        const ord = Math.max(1, Math.round(c.orders * per.mult));
+        const rev = Math.round(c.rev * per.mult);
+        totalOrders += ord;
+        totalRev += rev;
+        totalProfit += rev * c.margin;
+        weightedRet += c.ret * ord;
+        weightedHealth += c.health * ord;
+        totalPending += Math.max(1, Math.round(c.pending * per.mult));
+        totalDelayed += Math.max(0, Math.round(c.delayed * per.mult));
+      });
+
+      // Match baseline Month+All executive totals cleanly when default is active
+      if (periodKey === 'month' && channelKey === 'all') {
+        totalRev = 1250000;
+        totalOrders = 850;
+        totalProfit = 400000;
+      }
+
+      const avgMarginPct = totalRev > 0 ? ((totalProfit / totalRev) * 100).toFixed(1) : '0.0';
+      const avgRetPct = totalOrders > 0 ? (weightedRet / totalOrders).toFixed(1) : '0.0';
+      const aov = totalOrders > 0 ? Math.round(totalRev / totalOrders) : 0;
+      const healthScore = (periodKey === 'month' && channelKey === 'all') ? 82 : Math.round(weightedHealth / totalOrders);
+      const revTargetScaled = Math.round(per.revTarget * (channelKey === 'all' ? 1 : (channelData[channelKey].rev / 1150000)));
+      const ordTargetScaled = Math.max(5, Math.round(per.orderTarget * (channelKey === 'all' ? 1 : (channelData[channelKey].orders / 1150))));
+      const revPct = Math.round((totalRev / revTargetScaled) * 100);
+      const ordPct = Math.round((totalOrders / ordTargetScaled) * 100);
+
+      // Update Health Score & Status
+      document.getElementById('healthScoreVal').innerText = healthScore;
+      const statusEl = document.getElementById('healthStatusText');
+      if (healthScore >= 80) {
+        statusEl.innerText = 'Healthy';
+        statusEl.className = 'text-[10px] uppercase tracking-wider font-semibold text-emerald-400 mt-1';
+      } else if (healthScore >= 70) {
+        statusEl.innerText = 'Watch';
+        statusEl.className = 'text-[10px] uppercase tracking-wider font-semibold text-amber-400 mt-1';
       } else {
-        panel.classList.add('hidden');
-        text.innerText = 'Explain Gap (3 Drivers)';
-        icon.setAttribute('data-lucide', 'chevron-down');
-      }
-      lucide.createIcons();
-    }
-
-    function resolveInPlace(itemId, successMsg) {
-      const conf = roleConfigs[activeRole];
-      if (!conf.canActInPlace) {
-        alert(`[Action Restricted]\nYour active profile (${conf.title}) has read-only permissions. Modifying operational queues requires authorized credentials.`);
-        return;
+        statusEl.innerText = 'At Risk';
+        statusEl.className = 'text-[10px] uppercase tracking-wider font-semibold text-rose-400 mt-1';
       }
 
-      const el = document.getElementById(itemId);
-      if (!el) return;
+      // Update Targets & Badge
+      const chLabel = channelKey === 'all' ? '' : ` · ${channelData[channelKey].name.toUpperCase()}`;
+      document.getElementById('kpiPeriodBadge').innerText = per.badge + chLabel;
+      document.getElementById('targetRevVal').innerText = p.canSeeRevenue ? `${formatCompactINR(totalRev)} / ${formatCompactINR(revTargetScaled)} (${revPct}%)` : 'Restricted';
+      document.getElementById('targetOrdersVal').innerText = `${totalOrders.toLocaleString('en-IN')} / ${ordTargetScaled.toLocaleString('en-IN')} (${ordPct}%)`;
+      document.getElementById('targetMarginVal').innerText = p.canSeeProfit ? `${avgMarginPct}% / 35%` : 'Restricted';
+      document.getElementById('targetReturnsVal').innerText = `${avgRetPct}% (<5% goal)`;
+      document.getElementById('healthFinScore').innerText = p.canSeeRevenue ? Math.min(96, healthScore + 2) : '—';
 
-      el.classList.add('opacity-40', 'pointer-events-none');
-      setTimeout(() => {
-        el.remove();
-        queueItemsCount--;
-        updateQueueDisplay();
-        alert('[Resolved in Place]\n' + successMsg);
-      }, 300);
-    }
+      // Update Executive KPIs
+      const collections = Math.round(totalRev * 0.944);
+      const pendingCash = Math.round(totalRev - collections);
+      const kpis = [
+        { label: 'Net Revenue', val: p.canSeeRevenue ? formatINR(totalRev) : 'Restricted', sub: p.canSeeRevenue ? `${revPct}% of ${per.badge.toLowerCase()} target` : 'Role policy restricted' },
+        { label: 'Gross Profit', val: p.canSeeProfit ? formatINR(totalProfit) : (currentRole === 'manager' ? 'Configurable' : 'Restricted'), sub: p.canSeeProfit ? `${avgMarginPct}% Margin (Target 35%)` : 'Finance / Owner access' },
+        { label: 'Total Orders', val: totalOrders.toLocaleString('en-IN'), sub: `${ordPct}% of ${ordTargetScaled.toLocaleString('en-IN')} goal` },
+        { label: 'Average Order Value', val: p.canSeeRevenue ? formatINR(aov) : 'Restricted', sub: channelKey === 'all' ? 'Across all 4 channels' : channelData[channelKey].name },
+        { label: 'Payment Collections', val: p.canSeeRevenue ? formatINR(collections) : 'Operational', sub: p.canSeeRevenue ? `${formatINR(pendingCash)} pending settlement` : 'Gateway healthy' },
+        { label: 'Inventory Value', val: currentRole === 'admin' ? 'Configurable' : '₹10,00,000', sub: '₹3,00,000 unsold lockup' },
+        { label: 'Return Rate', val: `${avgRetPct}%`, sub: Number(avgRetPct) > 5 ? 'Above <5% target' : 'Within <5% target' },
+        { label: 'Pending Orders', val: String(totalPending), sub: `${Math.max(1, Math.round(totalPending * 0.35))} pending >24h • ${totalDelayed} delayed` }
+      ];
 
-    function snoozeItem(itemId) {
-      const conf = roleConfigs[activeRole];
-      if (!conf.canActInPlace) {
-        alert(`[Action Restricted]\nRead-only session cannot snooze active operational items.`);
-        return;
-      }
-      const reason = prompt('Snooze Reason (Required by Policy):', 'Awaiting supplier confirmation on morning call');
-      if (!reason) return;
+      document.getElementById('executiveKpiGrid').innerHTML = kpis.map(k => `
+        <div class="p-4 bg-slate-50 border border-slate-200 rounded-lg">
+          <div class="text-xs font-medium text-slate-500">${k.label}</div>
+          <div class="text-lg font-bold tabular-nums text-slate-900 mt-1">${k.val}</div>
+          <div class="text-xs text-slate-500 mt-1">${k.sub}</div>
+        </div>
+      `).join('');
 
-      const el = document.getElementById(itemId);
-      el.remove();
-      queueItemsCount--;
-      updateQueueDisplay();
-      alert(`[Item Snoozed for 24h]\nReason logged to audit trail: "${reason}"`);
-    }
+      // Update Sales Channel Table
+      document.getElementById('channelSalesBody').innerHTML = Object.keys(channelData).map(k => {
+        const c = channelData[k];
+        const ord = Math.max(1, Math.round(c.orders * per.mult));
+        const rev = Math.round(c.rev * per.mult);
+        const isSelected = channelKey === 'all' || channelKey === k;
+        const rowCls = channelKey === k ? 'bg-sky-50/70 font-semibold' : (isSelected ? '' : 'opacity-35');
+        const growthCls = c.growth.startsWith('-') ? 'text-rose-700' : 'text-emerald-700';
+        return `
+          <tr class="${rowCls} transition">
+            <td class="py-2 px-3 font-medium">${c.name}</td>
+            <td class="py-2 px-3 text-right font-mono">${ord.toLocaleString('en-IN')}</td>
+            <td class="py-2 px-3 text-right font-mono">${p.canSeeRevenue ? formatINR(rev) : 'Restricted'}</td>
+            <td class="py-2 px-3 text-right font-mono font-semibold ${growthCls}">${c.growth}</td>
+          </tr>
+        `;
+      }).join('');
 
-    function delegateItem(itemId) {
-      const conf = roleConfigs[activeRole];
-      if (!conf.canActInPlace) {
-        alert(`[Action Restricted]\nRead-only session cannot delegate operational tasks.`);
-        return;
-      }
-      const assignee = prompt('Delegate to Role or Team Member:', 'Logistics Lead (Warehouse Central)');
-      if (!assignee) return;
+      // Update Order Bottleneck Indicator
+      document.getElementById('bottleneckSummary').innerHTML =
+        `<strong>${totalPending}</strong> awaiting processing &bull; <strong>${Math.max(1, Math.round(totalPending * 0.35))}</strong> pending &gt;24h &bull; <strong>${totalDelayed}</strong> delayed.`;
 
-      const el = document.getElementById(itemId);
-      el.remove();
-      queueItemsCount--;
-      updateQueueDisplay();
-      alert(`[Decision Delegated]\nAssigned to: ${assignee}`);
-    }
-
-    function dismissItem(itemId) {
-      const conf = roleConfigs[activeRole];
-      if (!conf.canActInPlace) {
-        alert(`[Action Restricted]\nRead-only session cannot dismiss items.`);
-        return;
-      }
-      const reason = prompt('Dismissal Reason (Will be logged for threshold review):', 'Known anomaly; already handled offline');
-      if (!reason) return;
-
-      const el = document.getElementById(itemId);
-      el.remove();
-      queueItemsCount--;
-      updateQueueDisplay();
-      alert(`[Dismissed]\nLogged to audit trail: "${reason}"`);
-    }
-
-    function updateQueueDisplay() {
-      document.getElementById('queueCountLabel').innerText = `${queueItemsCount} Decisions Required`;
-      document.getElementById('sidebarQueueBadge').innerText = `${queueItemsCount} Decisions`;
-      if (queueItemsCount <= 0) {
-        document.getElementById('queueEmptySuccess').classList.remove('hidden');
-        document.getElementById('verdictSentence').innerText = 'All operational decisions resolved; store running smoothly.';
-        document.getElementById('verdictBadge').innerText = 'Steady State';
+      if (!silent) {
+        const chName = channelKey === 'all' ? 'All Channels' : channelData[channelKey].name;
+        showToast(`Filtered: ${per.badge} · ${chName}`);
       }
     }
 
-    function explainRank(item, formula) {
-      alert(`[Decision Ranking Transparency]\n${item}\nRanking Formula: Priority = Value at Risk × Urgency ÷ Effort\nCalculation: ${formula}`);
+    function renderAlerts() {
+      const roleAlerts = currentRole === 'admin'
+        ? [
+            { priority: 'CRITICAL', module: 'Commerce Integrations', title: 'Flipkart sync delayed 45m & SKU-103 parity mismatch (ERP 75 vs Shopify 60)', impact: 'Oversell & stale catalog risk', status: 'IN PROGRESS', link: '#sec-admin-health' },
+            ...alertsData.filter(a => a.module !== 'Finance & Reconciliation')
+          ]
+        : alertsData;
+
+      document.getElementById('attentionAlertsList').innerHTML = roleAlerts.map(a => `
+        <div class="p-3 border border-slate-200 rounded flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:border-slate-400 transition">
+          <div class="space-y-0.5">
+            <div class="flex items-center gap-2">
+              <span class="px-1.5 py-0.5 rounded text-[10px] font-bold font-mono ${a.priority === 'CRITICAL' ? 'bg-slate-900 text-white' : 'bg-slate-200 text-slate-800'}">${a.priority}</span>
+              <span class="font-semibold text-slate-900">${a.title}</span>
+              <span class="text-[10px] font-mono text-slate-400">&bull; ${a.module}</span>
+            </div>
+            <div class="text-[11px] text-slate-500">Impact: ${a.impact} &bull; Status: <strong>${a.status}</strong></div>
+          </div>
+          ${currentRole === 'viewer'
+            ? `<span class="px-2.5 py-1 bg-slate-100 border border-slate-200 rounded text-[11px] font-mono text-slate-500 whitespace-nowrap">Read-Only</span>`
+            : `<a href="${a.link}" class="px-2.5 py-1 border border-slate-300 hover:bg-slate-50 rounded text-[11px] font-medium text-slate-800 whitespace-nowrap">Open Module &rarr;</a>`
+          }
+        </div>
+      `).join('');
     }
 
-    function toggleChannelAnomaly() {
-      const box = document.getElementById('channelAnomalyBox');
-      box.classList.toggle('hidden');
-    }
-
-    function openDraftPoModal(sku, name, units, supplier) {
-      const conf = roleConfigs[activeRole];
-      if (!conf.canActInPlace) {
-        alert(`[Action Restricted]\nCreating Purchase Orders requires Business Owner or Operations Manager privileges.`);
-        return;
+    function runSimulation(val) {
+      const out = document.getElementById('simOutput');
+      if (val === 'price10') {
+        out.innerHTML = `<div><div class="text-[10px] text-slate-500 font-sans">Est. Revenue</div><div class="font-bold text-slate-900">+₹1,12,000</div></div><div><div class="text-[10px] text-slate-500 font-sans">Est. Margin</div><div class="font-bold text-emerald-700">+3.1%</div></div><div><div class="text-[10px] text-slate-500 font-sans">Break-Even</div><div class="font-bold text-slate-900">680 units</div></div>`;
+      } else if (val === 'disc15') {
+        out.innerHTML = `<div><div class="text-[10px] text-slate-500 font-sans">Cash Unlocked</div><div class="font-bold text-slate-900">₹1,85,000</div></div><div><div class="text-[10px] text-slate-500 font-sans">Est. Margin</div><div class="font-bold text-amber-700">-4.2%</div></div><div><div class="text-[10px] text-slate-500 font-sans">Sell-Through</div><div class="font-bold text-slate-900">62% (30d)</div></div>`;
+      } else {
+        out.innerHTML = `<div><div class="text-[10px] text-slate-500 font-sans">Saved Sales</div><div class="font-bold text-slate-900">₹2,40,000</div></div><div><div class="text-[10px] text-slate-500 font-sans">PO Outlay</div><div class="font-bold text-slate-900">₹1,38,000</div></div><div><div class="text-[10px] text-slate-500 font-sans">Runway Gain</div><div class="font-bold text-emerald-700">+37 days</div></div>`;
       }
-      document.getElementById('modalPoSku').value = sku + ' - ' + name;
-      document.getElementById('modalPoUnits').value = units;
-      document.getElementById('modalPoSupplier').value = supplier;
-      document.getElementById('draftPoModal').classList.remove('hidden');
     }
 
-    function closeDraftPoModal() {
-      document.getElementById('draftPoModal').classList.add('hidden');
+    function openBriefModal() {
+      const p = roleProfiles[currentRole];
+      document.getElementById('briefRoleLabel').innerText = p.roleLabel;
+      document.getElementById('briefBody').innerHTML = p.briefHtml;
+      document.getElementById('briefModal').classList.remove('hidden');
     }
 
-    function confirmDraftPo() {
-      resolveInPlace('queueItem2', 'Draft PO #1043 created for 350 units. Routed to supplier EDI.');
-      closeDraftPoModal();
-    }
+    function closeBriefModal() { document.getElementById('briefModal').classList.add('hidden'); }
 
-    function openHealthDrilldown() {
-      document.getElementById('healthDrillModal').classList.remove('hidden');
-    }
-
-    function closeHealthDrilldown() {
-      document.getElementById('healthDrillModal').classList.add('hidden');
-    }
-
-    function openChangeFeed() {
-      document.getElementById('changeFeedDrawer').classList.remove('translate-x-full');
-    }
-
-    function closeChangeFeed() {
-      document.getElementById('changeFeedDrawer').classList.add('translate-x-full');
-    }
-
-    function focusAskBar() {
-      const input = document.getElementById('askBarInput');
-      input.focus();
-      input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    function focusAssistant() {
+      const el = document.getElementById('aiInput');
+      el.focus();
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
 
     function askPreset(q) {
-      document.getElementById('askBarInput').value = q;
-      handleAskSubmit(new Event('submit'));
+      document.getElementById('aiInput').value = q;
+      handleAssistantQuery(new Event('submit'));
     }
 
-    function handleAskSubmit(e) {
+    function handleAssistantQuery(e) {
       if (e) e.preventDefault();
-      const input = document.getElementById('askBarInput');
-      const q = input.value.trim();
+      const q = document.getElementById('aiInput').value.trim();
       if (!q) return;
 
-      const container = document.getElementById('askAnswerContainer');
-      const titleEl = document.getElementById('askAnswerQuery');
-      const valEl = document.getElementById('askAnswerValue');
-      const detailsEl = document.getElementById('askAnswerDetails');
-      const formulaEl = document.getElementById('askAnswerFormula');
-      const sourceEl = document.getElementById('askAnswerSource');
-      const visualEl = document.getElementById('askAnswerVisual');
+      const p = roleProfiles[currentRole];
+      const box = document.getElementById('aiAnswerBox');
+      const title = document.getElementById('aiAnswerTitle');
+      const text = document.getElementById('aiAnswerText');
+      const meta = document.getElementById('aiAnswerMeta');
+      const ql = q.toLowerCase();
 
-      titleEl.innerText = `Q: "${q}"`;
-      visualEl.classList.add('hidden');
-      visualEl.innerHTML = '';
-      
-      const qLower = q.toLowerCase();
-      if (qLower.includes('margin')) {
-        if (activeRole === 'owner') {
-          valEl.innerText = '41.2% Realized Net Margin (₹1,60,320.00)';
-          detailsEl.innerText = 'Net sales ₹3,89,120.00 minus FIFO Landed COGS ₹2,28,800.00. Channel margins: Retail POS (50.4%), Shopify (46.1%), Amazon (31.8%), B2B (20.8%).';
+      title.innerText = `Q: "${q}"`;
+      if (ql.includes('profit') || ql.includes('margin') || ql.includes('revenue')) {
+        if (!p.canSeeProfit) {
+          text.innerText = `[Access Restricted] Detailed product profitability and financial margins are not permitted for the ${p.roleLabel} role under RBAC policy.`;
+          meta.innerText = 'Policy: Backend Permission Engine (business_overview.profitability.view denied)';
         } else {
-          valEl.innerText = '[Restricted by Role Lens]';
-          detailsEl.innerText = 'Net profit and FIFO landed margins are restricted for your current role profile under corporate segregation policy.';
+          text.innerText = 'Product A generates the highest gross profit at ₹80,000 (on ₹2,00,000 revenue), followed by Product B (₹65,000) and Product C (₹45,000).';
+          meta.innerText = 'Source: Centralized Financial Metrics Service • Updated 2m ago';
         }
-        formulaEl.innerText = 'Formula: ((Net Sales - Landed FIFO COGS) / Net Sales) * 100';
-        sourceEl.innerText = 'Source: Finance & Reconciliation Module';
-      } else if (qLower.includes('return') || qLower.includes('amazon')) {
-        valEl.innerText = '₹6,924.80 Total Cost of Amazon Returns';
-        detailsEl.innerText = '148 returns processed in last 30 days (6.4% return rate). Footwear accounted for 62% of returned value due to sizing mismatch.';
-        formulaEl.innerText = 'Formula: SUM(RMA_items * unit_cogs) + reverse_shipping';
-        sourceEl.innerText = 'Source: Returns Engine + Amazon SP-API';
-      } else if (qLower.includes('rupee walk') || qLower.includes('walk')) {
-        if (activeRole === 'owner') {
-          valEl.innerText = 'The Rupee Walk: Destination of ₹100 Gross Sales';
-          visualEl.classList.remove('hidden');
-          visualEl.innerHTML = `
-            <div class="space-y-1 text-xs">
-              <div class="flex justify-between font-bold"><span>Gross Sales</span><span>₹100.00</span></div>
-              <div class="flex justify-between text-slate-600"><span>- Discounts & Promos</span><span>-₹5.60</span></div>
-              <div class="flex justify-between text-slate-600"><span>- Returns Allowance</span><span>-₹3.80</span></div>
-              <div class="flex justify-between text-slate-600"><span>- Landed FIFO COGS</span><span>-₹53.30</span></div>
-              <div class="flex justify-between text-slate-600"><span>- Carrier Freight</span><span>-₹8.90</span></div>
-              <div class="flex justify-between text-slate-600"><span>- Gateway & Channel Fees</span><span>-₹7.80</span></div>
-              <div class="pt-1 border-t border-slate-200 flex justify-between font-bold text-slate-900"><span>= Net Contribution Profit</span><span>₹20.60 (20.6%)</span></div>
-            </div>
-          `;
-          detailsEl.innerText = 'Waterfall accounting step showing net realization from gross checkout to free operating margin.';
-        } else {
-          valEl.innerText = '[Restricted by Role Lens]';
-          detailsEl.innerText = 'Waterfall contribution margins require Executive clearance.';
-        }
-        formulaEl.innerText = 'Formula: Gross Sales - (Deductions + COGS + Fees)';
-        sourceEl.innerText = 'Source: Finance Ledger Waterfall';
+      } else if (ql.includes('capital') || ql.includes('dead stock') || ql.includes('inventory')) {
+        text.innerText = '₹3,00,000 is currently tied up in unsold inventory out of ₹10,00,000 total inventory valuation. 3 high-demand products are also at stockout risk (5-day runway vs 12-day lead time).';
+        meta.innerText = 'Source: Inventory & Replenishment Summary';
       } else {
-        valEl.innerText = 'Classic Runner 10 (SKU-8841): 1.3 Days Runway';
-        detailsEl.innerText = 'Available stock: 24 units. Daily burn rate: 18 units/day. Lead time is 14 days. Immediate stockout risk.';
-        formulaEl.innerText = 'Formula: Available Units / Average Daily Burn Rate';
-        sourceEl.innerText = 'Source: Inventory & Replenishment';
+        text.innerText = 'Warehouse A has the highest fulfillment backlog with 100 orders awaiting picking (compared to 10 in Warehouse B), while Warehouse B has 40 orders awaiting dispatch.';
+        meta.innerText = 'Source: Warehouse & Fulfillment Event Stream';
       }
-
-      container.classList.remove('hidden');
-      container.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      lucide.createIcons();
+      box.classList.remove('hidden');
     }
 
     document.addEventListener('keydown', function(e) {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
-        focusAskBar();
+        focusAssistant();
       }
     });
 
     window.onload = function() {
-      switchRoleLens('owner');
+      loadSavedVisibility();
+      switchRole('owner');
     };
   </script>
 </body>
