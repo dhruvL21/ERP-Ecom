@@ -1,0 +1,126 @@
+:root {
+  --ink: #172437;
+  --muted: #526174;
+  --line: #dbe3eb;
+  --surface: #f3f6fa;
+  --accent: #1554ad;
+  --accent-soft: #eaf2ff;
+  --sidebar-width: 256px;
+  --page-gutter: clamp(16px, 2.5vw, 36px);
+  --panel-radius: 14px;
+  --erp-font: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+body { font-family: var(--erp-font); color: var(--ink); }
+:where(a, button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid #3275d2;
+  outline-offset: 3px;
+}
+.erp-sidebar {
+  flex: 0 0 auto;
+  width: var(--sidebar-width);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: white;
+  border-right: 1px solid var(--line);
+}
+.erp-brand {
+  min-height: 68px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+}
+.erp-brand-mark {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: #0f172a;
+  color: white;
+  font-size: 12px;
+}
+.erp-brand small { display: block; color: var(--muted); font-size: 11px; font-weight: 500; }
+.erp-module-links { display: grid; gap: 4px; padding: 18px 12px 14px; }
+.erp-navigation-label {
+  padding: 0 11px 5px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+.erp-module-links a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 8px 11px;
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.erp-module-links svg {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.erp-module-links a:hover { background: var(--surface); }
+.erp-module-links a[aria-current="page"] { background: var(--accent-soft); color: var(--accent); }
+.erp-module-links a[aria-current="page"]::before {
+  position: absolute;
+  inset: 9px auto 9px 0;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--accent);
+  content: "";
+}
+.erp-subsections {
+  display: grid;
+  gap: 2px;
+  margin: 2px 0 7px 19px;
+  padding-left: 11px;
+  border-left: 1px solid var(--line);
+}
+.erp-subsections button {
+  width: 100%;
+  min-height: 33px;
+  padding: 6px 9px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  font: 500 12px/1.35 var(--erp-font);
+  text-align: left;
+  cursor: pointer;
+}
+.erp-subsections button:hover { background: var(--surface); color: var(--ink); }
+.erp-subsections button[aria-current="location"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+}
+.erp-header {
+  padding: 16px var(--page-gutter) 12px;
+  border-bottom: 1px solid var(--line);
+  background: white;
+}
+.erp-title {
+  font-size: clamp(1.375rem, 2.1vw, 1.875rem);
+  font-weight: 700;
+  letter-spacing: -.045em;
+  line-height: 1.2;
+}

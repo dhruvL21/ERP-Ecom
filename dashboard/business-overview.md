@@ -726,3 +726,38 @@ Maintain a centralized metric definition layer so Revenue and other KPIs are cal
 | **Store / POS** | Tell me what is happening across my physical stores and POS operations. |
 
 **Final Architectural Decision:** Make Business Overview the cross-module intelligence and executive decision-making layer of the ERP. It should not duplicate the five other dashboards—it should connect them, interpret their data, identify relationships, and present the information each business role needs.
+
+---
+
+## 20. Important Gaps to Close Before Release
+
+### 20.1 KPI Rules and Financial Reporting (Phase 1)
+
+- Publish a metric contract for every executive KPI. Include its formula, numerator and denominator where applicable, reporting date, source owner, supported filters, exclusions, and how late corrections affect historical values.
+- Have Finance define gross sales, net sales, recognized net revenue, collections, and settled cash. Specify treatment of discounts, taxes, shipping charges, cancellations, partial refunds, gift cards, chargebacks, and refunds posted in a later period. Show whether results are provisional or closed.
+- Define reporting currency, exchange-rate source and date for multi-currency sales, and the inventory valuation basis. Specify how missing COGS affects profit and margin. Reconcile representative periods with Finance & Reconciliation and Store / POS before release.
+- In Phase 2, add a contribution-margin view by channel and product where cost coverage supports it. Account for marketplace and payment fees, fulfillment, shipping, and return-to-origin costs. Distinguish pending payouts from cash received and show overdue balances where available.
+
+### 20.2 Filters, Comparisons, and Drill-Downs (Phase 1)
+
+- Define how date, channel, store, and warehouse selections apply to each KPI. Specify the business time zone and fiscal calendar, compare partial periods over equivalent elapsed time, and label metrics with a different scope.
+- Specify which measures describe activity during a period and which describe balances at a point in time. Define deduplication across imported orders, POS transactions, and split shipments. For rates and averages, calculate totals from the underlying counts and amounts.
+- Preserve authorized filters and the relevant reporting date when opening the source module. Define what a viewer sees when they have permission for the summary and limited access to the underlying records.
+
+### 20.3 Data Quality, History, and Score Confidence (Phase 1)
+
+- Set acceptable data-delay and coverage thresholds for each source. Distinguish confirmed zero values from unavailable, stale, or partial data. Show the affected sources and the latest complete reporting time when a total is incomplete.
+- Define the historical reporting policy for late events, corrections, and imports. Specify which periods can be restated, how restatements are labeled, and how duplicate events are handled.
+- Document health-score thresholds, the minimum required inputs, and how missing, stale, or restricted components affect the score. Show when a score is incomplete or unavailable. Version score weights and targets so historical comparisons remain interpretable.
+
+### 20.4 Access Scope and Accountability (Phase 1)
+
+- Resolve the differences in sales, revenue, and payment-summary access across Sections 4, 6, and 13. Publish one permission matrix that covers metric visibility, permitted stores and channels, drill-down access, exports, and configuration changes.
+- Apply those rules to charts, aggregate scores, alerts, briefings, exports, and AI answers. Decide which sensitive fields are masked and which exports, target changes, and access changes are audited.
+- Define how related alerts are grouped across modules, who owns the handoff, when unacknowledged alerts escalate, and how source-module resolution updates Business Overview. Use source health to identify incidents that may explain several apparent business anomalies.
+
+### 20.5 Release Acceptance Criteria (Phase 1)
+
+- Agree on tolerances for differences between dashboard totals and approved source reports, along with freshness and response-time targets. Assign a business owner for each measure and record who signs off.
+- Validate a cancelled order, a partial refund in a later period, a duplicate order import, a split shipment, a delayed source, and an order with missing COGS. Check affected totals, comparisons, and source-module drill-downs.
+- Verify that each role sees only its authorized data across every enabled delivery surface. Include a restricted store, a restricted financial metric, and a case where an aggregate could reveal a restricted value.
