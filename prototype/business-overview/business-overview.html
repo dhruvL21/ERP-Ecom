@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OmniCommerce ERP - Business Overview Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <script>
+    if (window.tailwind) tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="business-overview.css">
+</head>
+<body class="overview-page">
+  <aside id="workspaceSidebar" class="erp-sidebar" aria-label="Workspace navigation">
+    <div class="erp-brand">
+      <span class="erp-brand-mark"><i data-lucide="layers-3" class="ui-icon" aria-hidden="true"></i></span>
+      <span>OmniCommerce<small>ERP workspace</small></span>
+    </div>
+    <nav aria-label="ERP services" class="erp-module-links" data-erp-navigation="overview"></nav>
+  </aside>
+  <div id="sidebarBackdrop" hidden aria-hidden="true"></div>
+
+  <div class="workspace">
+    <header class="workspace-bar">
+      <div class="workspace-location">
+        <button id="sidebarToggle" type="button" class="icon-button" aria-label="Open navigation" aria-controls="workspaceSidebar" aria-expanded="false">
+          <i data-lucide="menu" class="ui-icon" aria-hidden="true"></i>
+        </button>
+        <span class="workspace-crumb">Workspace <span aria-hidden="true">/</span></span>
+        <span class="current-location">Business Overview</span>
+      </div>
+      <div class="workspace-actions">
+        <button type="button" class="text-action brief-launch" onclick="openBriefModal()"><i data-lucide="file-text" class="ui-icon" aria-hidden="true"></i><span>Daily briefing</span></button>
+        <button type="button" class="button settings-launch" onclick="openSettings()"><i data-lucide="settings-2" class="ui-icon" aria-hidden="true"></i><span>View settings</span></button>
+      </div>
+    </header>
+
+    <main id="dashboardMain">
+      <div class="overview-heading">
+        <div>
+          <h1 id="overviewTitle" tabindex="-1">Business Overview</h1>
+          <p class="overview-context"><span id="viewingRole">Business Owner</span><span class="context-dot" aria-hidden="true"></span>Sample data</p>
+        </div>
+        <div class="report-filters" role="group" aria-label="Reporting filters">
+          <label class="filter-control" title="Reporting period"><i data-lucide="calendar-days" class="ui-icon" aria-hidden="true"></i>
+            <span class="sr-only">Period</span>
+            <select id="filterPeriod" onchange="applyDashboardFilters()">
+              <option value="month">This month</option>
+              <option value="week">This week</option>
+              <option value="today">Today</option>
+              <option value="quarter">This quarter</option>
+            </select>
+          </label>
+          <label class="filter-control" title="Sales channel"><i data-lucide="list-filter" class="ui-icon" aria-hidden="true"></i>
+            <span class="sr-only">Channel</span>
+            <select id="filterChannel">
+              <option value="all">All channels</option>
+              <option value="shopify">Shopify</option>
+              <option value="amazon">Amazon</option>
+              <option value="flipkart">Flipkart</option>
+              <option value="pos">POS stores</option>
+            </select>
+          </label>
+          <label class="filter-control" title="Store region"><i data-lucide="map-pin" class="ui-icon" aria-hidden="true"></i>
+            <span class="sr-only">Region</span>
+            <select id="filterRegion"><option value="all">All regions</option></select>
+          </label>
+          <label class="filter-control" title="Connected store"><i data-lucide="store" class="ui-icon" aria-hidden="true"></i>
+            <span class="sr-only">Connected store</span>
+            <select id="filterStore"><option value="all">All stores</option></select>
+          </label>
+        </div>
+      </div>
+
+      <p id="scopeAnnouncement" class="sr-only" role="status"></p>
+      <p id="reportDataStatus" class="data-status hidden" role="status"></p>
+
+      <section id="executiveSummary" class="overview-section" aria-labelledby="summaryHeading">
+        <div class="section-heading">
+          <h2 id="summaryHeading">Key metrics</h2>
+          <div class="section-actions">
+            <button id="downloadKpis" type="button" class="text-action"><i data-lucide="download" class="ui-icon" aria-hidden="true"></i><span>Export CSV</span></button>
+            <button type="button" class="text-action accent-action" data-open-report="sec-kpi">All metrics <i data-lucide="arrow-up-right" class="ui-icon" aria-hidden="true"></i></button>
+          </div>
+        </div>
+        <div id="executiveKpiGrid" class="metrics-grid"></div>
+        <dl id="secondaryMetricStrip" class="secondary-metrics" aria-label="Supporting metrics"></dl>
+      </section>
+
+      <div class="decision-grid" id="decisionGrid">
+        <section id="performancePreview" class="overview-panel" aria-labelledby="performanceTitle">
+          <div class="panel-heading">
+            <div>
+              <h2 id="performanceTitle">Revenue by channel</h2>
+              <p id="performanceContext"></p>
+            </div>
+            <button type="button" class="text-action accent-action" data-open-report="sec-commerce"><span id="performanceReportLabel">Channel report</span> <i data-lucide="arrow-up-right" class="ui-icon" aria-hidden="true"></i></button>
+          </div>
+          <div id="channelBars" class="channel-bars"></div>
+        </section>
+
+        <section id="attentionPreview" class="overview-panel" aria-labelledby="attentionHeading">
+          <div class="panel-heading">
+            <div>
+              <h2 id="attentionHeading">Needs attention <span id="alertCount" class="count-badge"></span></h2>
+              <p id="alertPreviewScope">Business-wide · Latest sample</p>
+            </div>
+            <button type="button" class="text-action accent-action" data-open-report="sec-attention">Alert report <i data-lucide="arrow-up-right" class="ui-icon" aria-hidden="true"></i></button>
+          </div>
+          <div id="priorityAlerts" class="priority-alerts"></div>
+        </section>
+      </div>
+
+      <div id="businessSnapshots" class="snapshot-grid">
+        <section class="overview-panel" data-report-preview="sec-health" aria-labelledby="healthHeading">
+          <div class="panel-heading">
+            <div>
+              <h2 id="healthHeading">Business health &amp; targets</h2>
+              <p id="healthPreviewStatus"></p>
+            </div>
+            <button type="button" class="text-action accent-action" data-open-report="sec-health">Target details <i data-lucide="arrow-up-right" class="ui-icon" aria-hidden="true"></i></button>
+          </div>
+          <dl class="snapshot-metrics">
+            <div id="revenueTargetPreview"><dt>Revenue target</dt><dd id="revenueTargetProgress"></dd></div>
+            <div><dt>Order target</dt><dd id="orderTargetProgress"></dd></div>
+            <div id="marginTargetPreview"><dt>Margin vs. 35% goal</dt><dd id="marginTargetProgress"></dd></div>
+            <div><dt>Returns vs. ≤5% goal</dt><dd id="returnTargetProgress"></dd></div>
+          </dl>
+        </section>
+
+        <section class="overview-panel" data-report-preview="sec-ops" aria-labelledby="operationsHeading">
+          <div class="panel-heading">
+            <div>
+              <h2 id="operationsHeading">Operations &amp; stock</h2>
+              <p>Business-wide · Latest sample</p>
+            </div>
+            <button type="button" class="text-action accent-action" data-open-report="sec-ops">Operations report <i data-lucide="arrow-up-right" class="ui-icon" aria-hidden="true"></i></button>
+          </div>
+          <dl class="snapshot-metrics">
+            <div><dt>On-time dispatch</dt><dd id="dispatchPreview"></dd></div>
+            <div><dt>Orders awaiting picking</dt><dd id="pickingPreview"></dd></div>
+            <div><dt>Purchase orders</dt><dd id="purchaseOrderPreview"></dd></div>
+            <div id="inventoryLockupPreview"><dt>Tied up in unsold stock</dt><dd id="lockupPreview"></dd></div>
+          </dl>
+        </section>
+
+        <section class="overview-panel" data-report-preview="sec-financial" aria-labelledby="financialHeading">
+          <div class="panel-heading">
+            <div>
+              <h2 id="financialHeading">Financial performance</h2>
+              <p id="financialPreviewScope"></p>
+            </div>
+            <button type="button" class="text-action accent-action" data-open-report="sec-financial">Finance report <i data-lucide="arrow-up-right" class="ui-icon" aria-hidden="true"></i></button>
+          </div>
+          <dl class="snapshot-metrics">
+            <div><dt>Estimated contribution</dt><dd id="contributionPreview"></dd></div>
+            <div id="settlementPreviewRow"><dt>Payments awaiting settlement</dt><dd id="settlementPreview"></dd></div>
+            <div id="topProductPreviewRow"><dt>Top product by gross profit</dt><dd id="topProductPreview"></dd></div>
+          </dl>
+        </section>
+
+        <section class="overview-panel" data-report-preview="sec-admin-health" aria-labelledby="systemHeading" hidden>
+          <div class="panel-heading">
+            <div>
+              <h2 id="systemHeading">System health</h2>
+              <p>Business-wide · Integration snapshot</p>
+            </div>
+            <button type="button" class="text-action accent-action" data-open-report="sec-admin-health">System report <i data-lucide="arrow-up-right" class="ui-icon" aria-hidden="true"></i></button>
+          </div>
+          <dl class="snapshot-metrics">
+            <div><dt>Connected integrations</dt><dd id="connectedPreview"></dd></div>
+            <div><dt>Integration warnings</dt><dd id="warningPreview"></dd></div>
+            <div><dt>Stock parity mismatches</dt><dd id="parityPreview"></dd></div>
+          </dl>
+        </section>
+      </div>
+
+      <section id="reportLibrary" class="overview-section" aria-labelledby="reportsHeading">
+        <div class="section-heading"><h2 id="reportsHeading">Tools</h2></div>
+        <div id="reportShortcuts" class="report-shortcuts"></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="reportDialog" class="dashboard-dialog report-dialog" aria-labelledby="reportTitle">
+    <div class="dialog-heading">
+      <h2 id="reportTitle" tabindex="-1"></h2>
+      <form method="dialog"><button class="icon-button" aria-label="Close report"><i data-lucide="x" class="ui-icon" aria-hidden="true"></i></button></form>
+    </div>
+    <div class="dialog-content">
+      <section id="sec-kpi" class="report-content" hidden>
+        <p id="kpiPeriodBadge" class="report-caption"></p>
+        <div id="reportMetricList"></div>
+        <p class="report-caption">INR · Asia/Kolkata. Pending orders are a snapshot for the selected scope. Inventory value is business-wide.</p>
+      </section>
+      <section id="sec-attention" class="report-content" hidden>
+        <p id="alertReportScope" class="report-caption">Business-wide · Latest sample exceptions</p>
+        <div id="attentionAlertsList"></div>
+      </section>
+      <section id="sec-health" class="report-content" hidden>
+          <div class="space-y-5">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+              <div class="flex items-center gap-4">
+                <div class="health-score px-4 py-3 text-white rounded-xl text-center flex-shrink-0 min-w-[88px]">
+                  <div class="text-2xl font-bold tabular-nums leading-none"><span id="healthScoreVal">—</span><span id="healthScoreScale" class="text-xs font-medium text-slate-400">/100</span></div>
+                  <div id="healthStatusText" class="text-[11px] uppercase tracking-wider font-semibold text-white mt-1.5"></div>
+                </div>
+                <div>
+                  <h2 class="text-base font-semibold text-slate-900">Business Health Score</h2>
+                  <p id="healthScoreNote" class="text-xs text-slate-500 mt-1"></p>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Health Component Bars -->
+            <div id="healthComponents" class="health-components grid gap-3 text-xs"></div>
+
+            <!-- Explain the Score + Performance Targets -->
+            <div class="health-details grid gap-3 pt-1 text-xs">
+              <div class="health-targets p-4 bg-slate-50 border border-slate-200 rounded-lg space-y-2">
+                <div class="font-semibold text-slate-900">Business Targets</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5 tabular-nums">
+                  <div class="flex justify-between"><span class="text-slate-500">Revenue:</span><span class="font-semibold text-slate-900" id="targetRevVal">₹12.5L / ₹15L (83%)</span></div>
+                  <div class="flex justify-between"><span class="text-slate-500">Orders:</span><span class="font-semibold text-slate-900" id="targetOrdersVal">850 / 1,000 (85%)</span></div>
+                  <div class="flex justify-between"><span class="text-slate-500">Margin:</span><span class="font-semibold text-slate-900" id="targetMarginVal">32% / 35%</span></div>
+                  <div class="flex justify-between"><span class="text-slate-500">Returns:</span><span class="font-semibold text-rose-700" id="targetReturnsVal">7% (&lt;5% goal)</span></div>
+                </div>
+              </div>
+            </div>
+            <p class="text-xs text-slate-600">The overall score is the weighted average of the four component scores. Revenue, orders and margin earn up to 100 points based on target attainment. Returns earn 100 at 5% or lower, losing 10 points per percentage point above 5%, down to zero at 15%. Healthy 80–100 · Watch 70–79 · At risk 0–69.</p>
+          </div>
+      </section>
+      <section id="sec-commerce" class="report-content" hidden>
+        <p id="commerceReportScope" class="report-caption"></p>
+        <div class="commerce-content grid text-xs">
+          <!-- Sales Channel Table -->
+          <div class="table-panel border border-slate-200" tabindex="0" role="region" aria-label="Scrollable data table">
+            <table class="w-full text-left">
+              <thead class="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200">
+                <tr>
+                  <th id="performanceColumnLabel" class="py-2 px-3">Sales channel</th>
+                  <th class="py-2 px-3 text-right">Orders</th>
+                  <th class="py-2 px-3 text-right">Revenue</th>
+                  <th class="py-2 px-3 text-right">Growth</th>
+                </tr>
+              </thead>
+              <tbody id="channelSalesBody" class="divide-y divide-slate-100">
+                <tr><td class="py-2 px-3 font-medium">Shopify (D2C)</td><td class="py-2 px-3 text-right font-mono">500</td><td class="py-2 px-3 text-right font-mono" data-rev="₹5,00,000">₹5,00,000</td><td class="py-2 px-3 text-right font-mono font-semibold text-emerald-700">+15%</td></tr>
+                <tr><td class="py-2 px-3 font-medium">Amazon</td><td class="py-2 px-3 text-right font-mono">300</td><td class="py-2 px-3 text-right font-mono" data-rev="₹3,00,000">₹3,00,000</td><td class="py-2 px-3 text-right font-mono font-semibold text-emerald-700">+8%</td></tr>
+                <tr><td class="py-2 px-3 font-medium">Flipkart</td><td class="py-2 px-3 text-right font-mono">200</td><td class="py-2 px-3 text-right font-mono" data-rev="₹2,00,000">₹2,00,000</td><td class="py-2 px-3 text-right font-mono font-semibold text-rose-700">-5%</td></tr>
+                <tr><td class="py-2 px-3 font-medium">Physical Stores (POS)</td><td class="py-2 px-3 text-right font-mono">150</td><td class="py-2 px-3 text-right font-mono" data-rev="₹1,50,000">₹1,50,000</td><td class="py-2 px-3 text-right font-mono font-semibold text-emerald-700">+12%</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Order Bottleneck & Customer Dependency -->
+          <div class="space-y-3">
+            <div class="p-3 bg-slate-50 border border-slate-200 rounded space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-slate-900">Order Bottleneck Indicator</span>
+                <span class="px-1.5 py-0.5 rounded bg-slate-900 text-white text-[10px] font-mono">Alert</span>
+              </div>
+              <p id="bottleneckSummary" class="text-[11px] text-slate-600"><strong>100</strong> awaiting processing &bull; <strong>35</strong> pending &gt;24h &bull; <strong>15</strong> delayed.</p>
+              <a href="../order-operations/order-operations.html" class="inline-block text-[11px] font-semibold text-slate-900 underline">Investigate in Order Operations &rarr;</a>
+            </div>
+
+            <div class="p-3 bg-slate-50 border border-slate-200 rounded space-y-1">
+              <div class="font-bold text-slate-900">Reporting Basis</div>
+              <p class="text-[11px] text-slate-600">INR · Asia/Kolkata. Activity follows the selected period and scope. Pending orders use the latest sample snapshot.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="sec-ops" class="report-content" hidden>
+        <p class="report-caption">Business-wide · Latest sample snapshot</p>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
+          <!-- Warehouse Bottleneck Detection -->
+          <div class="table-panel border border-slate-200" tabindex="0" role="region" aria-label="Warehouse bottlenecks">
+            <div class="bg-slate-50 px-3 py-2 font-semibold text-slate-700 border-b border-slate-200 flex justify-between">
+              <span>Warehouse Bottleneck Detection</span>
+              <span class="text-[10px] font-mono text-slate-500">On-Time Dispatch: <span id="dispatchRate">94.2%</span></span>
+            </div>
+            <table class="w-full text-left">
+              <thead class="bg-slate-50/50 text-slate-500 text-[10px] border-b border-slate-200">
+                <tr><th class="py-1.5 px-3">Stage</th><th class="py-1.5 px-3 text-right">Warehouse A</th><th class="py-1.5 px-3 text-right">Warehouse B</th></tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 font-mono">
+                <tr id="pickingBacklog"><td class="py-2 px-3 font-sans font-medium">Awaiting Picking</td><td class="py-2 px-3 text-right font-bold text-rose-700">100</td><td class="py-2 px-3 text-right">10</td></tr>
+                <tr><td class="py-2 px-3 font-sans font-medium">Awaiting Packing</td><td class="py-2 px-3 text-right">20</td><td class="py-2 px-3 text-right">15</td></tr>
+                <tr><td class="py-2 px-3 font-sans font-medium">Awaiting Dispatch</td><td class="py-2 px-3 text-right">5</td><td class="py-2 px-3 text-right font-bold text-amber-700">40</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Inventory Health & Stockout Risk -->
+          <div class="space-y-3">
+            <div class="p-3 bg-slate-50 border border-slate-200 rounded space-y-1">
+              <div class="flex justify-between font-bold text-slate-900">
+                <span>Stockout Risk Alert</span>
+                <span class="text-[10px] font-mono bg-slate-900 text-white px-1.5 py-0.5 rounded">CRITICAL</span>
+              </div>
+              <p class="text-[11px] text-slate-600">Available: <strong>40 units</strong> &bull; Daily demand: <strong>8/day</strong> &bull; Stockout in <strong>5 days</strong> vs <strong>12-day</strong> supplier lead time.</p>
+            </div>
+
+            <div id="capitalLockup" class="p-3 bg-slate-50 border border-slate-200 rounded space-y-1">
+              <div class="font-bold text-slate-900">Working Capital Lockup</div>
+              <p class="text-[11px] text-slate-600"><strong id="inventoryLockupValue">₹3,00,000</strong> currently tied up in unsold inventory (out of ₹10,00,000 total inventory investment).</p>
+            </div>
+          </div>
+        </div>
+        <section id="procurementSnapshot" aria-labelledby="procurementTitle" class="space-y-2">
+          <div>
+            <h3 id="procurementTitle" class="text-sm font-semibold text-slate-900">Procurement</h3>
+            <p class="text-xs text-slate-600">Open supplier purchase orders across all warehouses · Sample as of 3 Dec 2026</p>
+          </div>
+          <p id="procurementSummary" class="text-xs font-semibold text-slate-700"></p>
+          <div class="table-panel border border-slate-200" tabindex="0" role="region" aria-label="Open supplier purchase orders">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-50 text-slate-600">
+                <tr><th class="px-3" scope="col">Purchase order</th><th class="px-3" scope="col">Supplier / SKU</th><th class="px-3" scope="col">Units outstanding</th><th class="px-3" scope="col">Expected receipt</th><th class="px-3" scope="col">Follow-up</th></tr>
+              </thead>
+              <tbody id="procurementRows" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+      <section id="sec-financial" class="report-content" hidden>
+        <p id="financeSummary" class="report-caption"></p>
+        <p id="contributionSummary" class="report-caption"></p>
+        <div id="financeSampleDetails" class="grid text-xs">
+          <!-- Profitability Table -->
+          <div class="table-panel border border-slate-200" tabindex="0" role="region" aria-label="Scrollable data table">
+            <div class="bg-slate-50 px-3 py-2 font-semibold text-slate-700 border-b border-slate-200">Top Profitable Products · Monthly Sample</div>
+            <table class="w-full text-left">
+              <thead class="bg-slate-50/50 text-slate-500 text-[10px] border-b border-slate-200">
+                <tr><th class="py-1.5 px-3">Product</th><th class="py-1.5 px-3 text-right">Revenue</th><th class="py-1.5 px-3 text-right">Gross Profit</th></tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 font-mono">
+                <tr><td id="topProfitProduct" class="py-2 px-3 font-sans font-medium">Product A</td><td class="py-2 px-3 text-right">₹2,00,000</td><td class="py-2 px-3 text-right font-bold">₹80,000</td></tr>
+                <tr><td class="py-2 px-3 font-sans font-medium">Product B</td><td class="py-2 px-3 text-right">₹1,50,000</td><td class="py-2 px-3 text-right font-bold">₹65,000</td></tr>
+                <tr><td class="py-2 px-3 font-sans font-medium">Product C</td><td class="py-2 px-3 text-right">₹1,20,000</td><td class="py-2 px-3 text-right font-bold">₹45,000</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Revenue Leakage Intelligence -->
+          <div class="p-3.5 bg-slate-50 border border-slate-200 rounded space-y-2">
+            <div class="font-bold text-slate-900">Revenue Leakage Intelligence</div>
+            <ul class="space-y-1.5 text-[11px] text-slate-700">
+              <li class="flex justify-between"><span>Uncollected Pending Payments</span><span class="font-mono font-semibold">₹50,000</span></li>
+              <li class="flex justify-between"><span>Return &amp; RTO Logistics Cost (+8% MoM)</span><span class="font-mono font-semibold">₹34,200</span></li>
+              <li class="flex justify-between"><span>Excess Discount Expenditure (&gt;5% target)</span><span class="font-mono font-semibold">₹18,500</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      <section id="sec-growth" class="report-content" hidden>
+        <p class="report-caption">Business-wide monthly product sample · Preset estimates</p>
+        <div class="growth-content grid text-xs">
+          <!-- Product Performance Quadrant -->
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="p-3 bg-slate-50 border border-slate-200 rounded">
+              <div class="text-[10px] font-bold uppercase text-slate-500">Business Champions</div>
+              <div class="font-semibold text-slate-900 mt-0.5">High Rev + High Profit</div>
+              <div class="text-[11px] text-slate-600 mt-0.5">14 SKUs (e.g., Product A)</div>
+            </div>
+            <div class="p-3 bg-slate-50 border border-slate-200 rounded">
+              <div class="text-[10px] font-bold uppercase text-slate-500">Margin Risk</div>
+              <div class="font-semibold text-slate-900 mt-0.5">High Rev + Low Profit</div>
+              <div class="text-[11px] text-slate-600 mt-0.5">6 SKUs (Discount heavy)</div>
+            </div>
+            <div class="p-3 bg-slate-50 border border-slate-200 rounded">
+              <div class="text-[10px] font-bold uppercase text-slate-500">Growth Potential</div>
+              <div class="font-semibold text-slate-900 mt-0.5">Low Rev + High Profit</div>
+              <div class="text-[11px] text-slate-600 mt-0.5">9 SKUs (Scale ads/stock)</div>
+            </div>
+            <div class="p-3 bg-slate-50 border border-slate-200 rounded">
+              <div class="text-[10px] font-bold uppercase text-slate-500">Performance Risk</div>
+              <div class="font-semibold text-slate-900 mt-0.5">Low Rev + Low Profit</div>
+              <div class="text-[11px] text-slate-600 mt-0.5">11 SKUs (Bundle/liquidate)</div>
+            </div>
+          </div>
+
+          <!-- What-If Simulator -->
+          <div class="p-4 bg-slate-50 border border-slate-200 rounded space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-slate-900">What-If Business Simulation</span>
+              
+            </div>
+            <select id="simScenario" aria-label="Simulation scenario" onchange="runSimulation(this.value)" class="w-full bg-white border border-slate-300 rounded px-2.5 py-1.5 text-xs">
+              <option value="price10">Scenario: Increase prices by +10% on Champions</option>
+              <option value="disc15">Scenario: Offer 15% discount on Slow-Moving Stock</option>
+              <option value="stock">Scenario: Replenish +300 units for top stockout SKUs</option>
+            </select>
+            <div id="simOutput" class="grid grid-cols-3 gap-2 text-center bg-white p-2.5 rounded border border-slate-200 font-mono">
+              <div><div class="text-[10px] text-slate-500 font-sans">Est. Revenue</div><div class="font-bold text-slate-900">+₹1,12,000</div></div>
+              <div><div class="text-[10px] text-slate-500 font-sans">Est. Margin</div><div class="font-bold text-emerald-700">+3.1%</div></div>
+              <div><div class="text-[10px] text-slate-500 font-sans">Break-Even</div><div class="font-bold text-slate-900">680 units</div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="sec-admin-health" class="report-content" hidden>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
+          <!-- Integration Monitoring -->
+          <div class="table-panel border border-slate-200" tabindex="0" role="region" aria-label="Scrollable data table">
+            <div class="bg-slate-50 px-3 py-2 font-semibold text-slate-700 border-b border-slate-200">Integration Monitoring</div>
+            <table class="w-full text-left">
+              <tbody id="integrationStatuses" class="divide-y divide-slate-100">
+                <tr><td class="py-2 px-3 font-medium">Shopify</td><td class="py-2 px-3"><span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Connected</span></td><td class="py-2 px-3 text-right font-mono text-slate-500">2 mins ago</td></tr>
+                <tr><td class="py-2 px-3 font-medium">Amazon</td><td class="py-2 px-3"><span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Connected</span></td><td class="py-2 px-3 text-right font-mono text-slate-500">5 mins ago</td></tr>
+                <tr><td class="py-2 px-3 font-medium">Flipkart</td><td class="py-2 px-3"><span class="inline-flex items-center gap-1.5 font-semibold text-amber-700"><span class="w-2 h-2 rounded-full bg-amber-500"></span>Warning</span></td><td class="py-2 px-3 text-right font-mono text-amber-700">45 mins ago</td></tr>
+                <tr><td class="py-2 px-3 font-medium">Payment Gateway</td><td class="py-2 px-3"><span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Connected</span></td><td class="py-2 px-3 text-right font-mono text-slate-500">1 min ago</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Data Consistency Monitor -->
+          <div class="table-panel border border-slate-200" tabindex="0" role="region" aria-label="Scrollable data table">
+            <div class="bg-slate-50 px-3 py-2 font-semibold text-slate-700 border-b border-slate-200 flex justify-between">
+              <span>Data Consistency Monitor (Stock Parity)</span>
+              <span class="text-[10px] font-mono text-slate-500">Source-of-Truth Rules</span>
+            </div>
+            <table class="w-full text-left font-mono">
+              <thead class="bg-slate-50/50 text-slate-500 text-[10px] border-b border-slate-200">
+                <tr><th class="py-1.5 px-3">Product</th><th class="py-1.5 px-3 text-right">ERP</th><th class="py-1.5 px-3 text-right">Shopify</th><th class="py-1.5 px-3 text-right">Amazon</th></tr>
+              </thead>
+              <tbody id="stockParityRows" class="divide-y divide-slate-100">
+                <tr><td class="py-2 px-3 font-sans font-medium">SKU-101</td><td class="py-2 px-3 text-right">100</td><td class="py-2 px-3 text-right">100</td><td class="py-2 px-3 text-right text-amber-700">95</td></tr>
+                <tr><td class="py-2 px-3 font-sans font-medium">SKU-102</td><td class="py-2 px-3 text-right">50</td><td class="py-2 px-3 text-right">50</td><td class="py-2 px-3 text-right">50</td></tr>
+                <tr class="bg-rose-50/50"><td class="py-2 px-3 font-sans font-semibold text-rose-800">SKU-103 (Mismatch)</td><td class="py-2 px-3 text-right font-bold">75</td><td class="py-2 px-3 text-right text-rose-700 font-bold">60</td><td class="py-2 px-3 text-right">75</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <section id="sec-assistant" class="report-content" hidden>
+        <p class="report-caption">Sample answers about profitability, inventory and fulfillment.</p>
+        <form onsubmit="handleAssistantQuery(event)" class="flex gap-2">
+          <input id="aiInput" type="text" aria-label="Business question" placeholder="Ask about your business?" class="flex-1 border border-slate-300 rounded px-3.5 py-2 text-xs focus:outline-none focus:border-slate-600">
+          <button type="submit" class="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium rounded transition">Ask</button>
+        </form>
+
+        <div class="flex flex-wrap gap-2 text-[11px]">
+          <span class="text-slate-400 py-0.5">Try:</span>
+          <button onclick="askPreset('Which products are generating the highest profit?')" class="px-2.5 py-0.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded text-slate-700">“Highest profit products?”</button>
+          <button onclick="askPreset('How much capital is tied up in dead stock?')" class="px-2.5 py-0.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded text-slate-700">“Capital tied up in dead stock?”</button>
+          <button onclick="askPreset('Which warehouse has the highest fulfillment backlog?')" class="px-2.5 py-0.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded text-slate-700">“Highest warehouse backlog?”</button>
+        </div>
+
+        <div id="aiAnswerBox" aria-live="polite" class="hidden p-4 bg-slate-50 border border-slate-300 rounded space-y-1.5 text-xs">
+          <div class="flex items-center justify-between">
+            <span id="aiAnswerTitle" class="font-bold text-slate-900"></span>
+            <button onclick="document.getElementById('aiAnswerBox').classList.add('hidden')" type="button" aria-label="Dismiss answer" class="text-slate-500 hover:text-slate-700">&times;</button>
+          </div>
+          <p id="aiAnswerText" class="text-slate-700"></p>
+          <div id="aiAnswerMeta" class="text-[10px] font-mono text-slate-500 pt-1"></div>
+        </div>
+      </section>
+    </div>
+  </dialog>
+
+  <dialog id="settingsDialog" class="dashboard-dialog" aria-labelledby="settingsTitle">
+    <div class="dialog-heading">
+      <h2 id="settingsTitle">View settings</h2>
+      <form method="dialog"><button class="icon-button" aria-label="Close view settings"><i data-lucide="x" class="ui-icon" aria-hidden="true"></i></button></form>
+    </div>
+    <div class="dialog-content">
+      <div class="settings-fields">
+        <label>Viewing as
+          <select id="roleSelect" onchange="switchRole(this.value)">
+            <option value="owner">Business Owner</option>
+            <option value="manager">E-commerce Manager</option>
+            <option value="admin">Commerce Admin</option>
+            <option value="viewer">Commerce Viewer</option>
+          </select>
+        </label>
+        <label>Sample data
+          <select id="reportScenario" onchange="applyDashboardFilters(true)">
+            <option value="complete">Complete</option>
+            <option value="delayed">Delayed Flipkart feed</option>
+            <option value="cost">Missing COGS</option>
+            <option value="empty">No activity</option>
+          </select>
+        </label>
+      </div>
+      <p id="roleContextText" class="report-caption"></p>
+      <button type="button" class="button" onclick="openVisibilityModal()"><i data-lucide="sliders-horizontal" class="ui-icon" aria-hidden="true"></i> Edit role visibility</button>
+    </div>
+  </dialog>
+
+  <dialog id="briefModal" class="dashboard-dialog" aria-labelledby="briefTitle">
+    <div class="dialog-heading">
+      <h2 id="briefTitle">Daily briefing</h2>
+      <form method="dialog"><button class="icon-button" aria-label="Close briefing"><i data-lucide="x" class="ui-icon" aria-hidden="true"></i></button></form>
+    </div>
+    <div class="dialog-content">
+      <p id="briefRoleLabel" class="report-caption"></p>
+      <div id="briefBody" class="brief-body"></div>
+    </div>
+  </dialog>
+
+  <!-- ========================================================= -->
+  <!-- MODAL: ROLE VISIBILITY SETTINGS -->
+  <!-- ========================================================= -->
+  <dialog id="visibilityModal" class="dashboard-dialog" aria-labelledby="visibilityTitle">
+    <div class="dialog-content space-y-4 text-xs">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
+        <div>
+          <h2 id="visibilityTitle" class="font-bold text-slate-900 text-sm">Role visibility</h2>
+          <p class="text-[11px] text-slate-500">Customize which sections and sensitive metrics each role can view</p>
+        </div>
+        <button type="button" onclick="closeVisibilityModal()" class="icon-button" aria-label="Close role visibility"><i data-lucide="x" class="ui-icon" aria-hidden="true"></i></button>
+      </div>
+
+      <!-- Role Tabs -->
+      <div class="grid grid-cols-4 gap-1.5 bg-slate-100 p-1 rounded-lg">
+        <button onclick="selectVisibilityRole('owner')" id="visTab-owner" class="vis-tab py-1.5 px-2 rounded font-semibold bg-white text-slate-900 shadow-xs">Owner</button>
+        <button onclick="selectVisibilityRole('manager')" id="visTab-manager" class="vis-tab py-1.5 px-2 rounded font-medium text-slate-600 hover:text-slate-900">E-com Mgr</button>
+        <button onclick="selectVisibilityRole('admin')" id="visTab-admin" class="vis-tab py-1.5 px-2 rounded font-medium text-slate-600 hover:text-slate-900">Admin</button>
+        <button onclick="selectVisibilityRole('viewer')" id="visTab-viewer" class="vis-tab py-1.5 px-2 rounded font-medium text-slate-600 hover:text-slate-900">Viewer</button>
+      </div>
+
+      <div id="visibilityTogglesBody" class="space-y-4 max-h-80 overflow-y-auto pr-1">
+        <!-- Populated by JS -->
+      </div>
+
+      <div class="pt-3 border-t border-slate-200 flex items-center justify-between">
+        <button onclick="resetVisibilityDefaults()" class="px-3 py-1.5 border border-slate-300 hover:bg-slate-50 rounded text-slate-700 font-medium">Reset Spec Defaults</button>
+        <div class="flex gap-2">
+          <button onclick="closeVisibilityModal()" class="px-3 py-1.5 border border-slate-300 hover:bg-slate-50 rounded text-slate-700">Cancel</button>
+          <button onclick="saveVisibilitySettings()" class="px-3.5 py-1.5 bg-slate-900 hover:bg-slate-800 text-white rounded font-medium">Apply &amp; Save</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- IN-APP TOAST -->
+  <div id="toastBanner" role="status" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white px-4 py-2.5 rounded-lg shadow-lg text-xs flex items-center gap-2 border border-slate-700">
+    <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toastMsg"></span>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT: ROLE ENGINE, KPI MATRIX & SIMULATOR -->
+  <!-- ========================================================= -->
+  <script>
+const erpServices = [
+  { id: 'overview', label: 'Business Overview', href: 'business-overview.html', icon: 'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z' },
+  { id: 'orders', label: 'Order Operations', href: '../order-operations/order-operations.html', icon: 'M8 4H5v17h14V4h-3 M8 3h8v4H8z M8 12h8 M8 16h6' },
+  { id: 'fulfillment', label: 'Warehouse & Fulfillment', icon: 'M3 21V8l9-5 9 5v13 M7 21v-9h10v9 M7 16h10 M7 19h10' },
+  { id: 'inventory', label: 'Inventory & Replenishment', icon: 'M3 7l9-4 9 4v10l-9 4-9-4z M3 7l9 4 9-4 M12 11v10 M7.5 5l9 4' },
+  { id: 'finance', label: 'Finance & Reconciliation', icon: 'M4 5h16v14H4z M4 10h16 M8 15h4' },
+  { id: 'pos', label: 'Store / POS', icon: 'M4 10v11h16V10 M3 10l2-6h14l2 6c0 2-3 3-4.5 1-1.5 2-3 2-4.5 0-1.5 2-3 2-4.5 0C6 13 3 12 3 10z M10 21v-5h4v5' }
+];
+
+const erpNavigation = document.querySelector('[data-erp-navigation]');
+const currentService = erpNavigation.dataset.erpNavigation;
+
+const navigationLabel = document.createElement('div');
+navigationLabel.className = 'erp-navigation-label';
+navigationLabel.textContent = 'ERP modules';
+erpNavigation.append(navigationLabel);
+
+for (const service of erpServices) {
+  const link = document.createElement('a');
+  link.href = service.href || '../order-operations/order-operations.html?service=' + service.id;
+  if (service.id === currentService) link.setAttribute('aria-current', 'page');
+  const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  icon.setAttribute('viewBox', '0 0 24 24');
+  icon.setAttribute('aria-hidden', 'true');
+  const path = document.createElementNS(icon.namespaceURI, 'path');
+  path.setAttribute('d', service.icon);
+  icon.append(path);
+  const label = document.createElement('span');
+  label.textContent = service.label;
+  link.append(icon, label);
+  erpNavigation.append(link);
+}
+
+
+</script>
+  <script>
+    window.lucide?.createIcons();
+
+    let currentRole = 'owner';
+
+    function renderProcurementSnapshot() {
+      const snapshotDate = '2026-12-03';
+      const purchaseOrders = [
+        {id:'PO-1042', supplier:'Northline Supply', sku:'SKU-101', ordered:120, received:0, expected:'2026-12-15', stockout:'2026-12-08'},
+        {id:'PO-1037', supplier:'Meridian Goods', sku:'SKU-102', ordered:200, received:150, expected:'2026-12-02'},
+        {id:'PO-1048', supplier:'Harbor Packaging', sku:'SKU-104', ordered:300, received:0, expected:'2026-12-05'}
+      ];
+      const openOrders = purchaseOrders.filter(order => order.received < order.ordered);
+      const overdueCount = openOrders.filter(order => order.expected < snapshotDate).length;
+      const atRiskCount = openOrders.filter(order => order.stockout && order.expected >= order.stockout).length;
+      const unitsOutstanding = openOrders.reduce((total, order) => total + order.ordered - order.received, 0);
+      const formatDate = value => new Intl.DateTimeFormat('en-GB', {day:'numeric', month:'short', timeZone:'UTC'}).format(new Date(value));
+      document.getElementById('procurementSummary').textContent =
+        openOrders.length + ' open POs · ' + unitsOutstanding + ' units outstanding · ' + overdueCount + ' overdue · ' + atRiskCount + ' at risk of stockout';
+      document.getElementById('purchaseOrderPreview').textContent = openOrders.length + ' open · ' + overdueCount + ' overdue';
+      document.getElementById('procurementRows').innerHTML = openOrders.map(order => {
+        const followUp = order.expected < snapshotDate
+          ? 'Overdue · confirm remaining shipment'
+          : order.stockout && order.expected >= order.stockout
+            ? 'Stockout forecast ' + formatDate(order.stockout) + ' · request earlier delivery'
+            : 'On schedule';
+        return `<tr><th class="px-3 font-semibold" scope="row">${order.id}</th><td class="px-3">${order.supplier} · ${order.sku}</td>
+          <td class="px-3 tabular-nums">${order.ordered - order.received}<span class="block text-slate-500">${order.received} of ${order.ordered} received</span></td>
+          <td class="px-3">${formatDate(order.expected)}</td><td class="px-3">${followUp}</td></tr>`;
+      }).join('');
+    }
+
+    function renderOperationsSnapshots() {
+      document.getElementById('dispatchPreview').textContent = document.getElementById('dispatchRate').textContent;
+      const pickingCounts = Array.from(document.getElementById('pickingBacklog').cells).slice(1);
+      document.getElementById('pickingPreview').textContent = pickingCounts.reduce((total, cell) => total + Number(cell.textContent), 0);
+      document.getElementById('lockupPreview').textContent = document.getElementById('inventoryLockupValue').textContent;
+      document.getElementById('topProductPreview').textContent = document.getElementById('topProfitProduct').textContent;
+
+      const statuses = Array.from(document.getElementById('integrationStatuses').rows, row => row.cells[1].textContent.trim());
+      document.getElementById('connectedPreview').textContent = statuses.filter(status => status === 'Connected').length + ' of ' + statuses.length;
+      document.getElementById('warningPreview').textContent = statuses.filter(status => status === 'Warning').length;
+      const parityRows = Array.from(document.getElementById('stockParityRows').rows);
+      document.getElementById('parityPreview').textContent = parityRows.filter(row => {
+        const counts = Array.from(row.cells).slice(1).map(cell => cell.textContent.trim());
+        return new Set(counts).size > 1;
+      }).length;
+    }
+
+    const roleProfiles = {
+      owner: {
+        roleLabel: 'Business Owner',
+        context: 'Viewing as <strong>Business Owner</strong>: Full profitability, capital lockup, targets, simulations, and cross-module attention center.',
+        policy: 'RBAC: FULL EXECUTIVE ACCESS',
+        showFinancial: true,
+        showGrowth: true,
+        showAdminHealth: false,
+        canSeeRevenue: true,
+        canSeeProfit: true
+      },
+      manager: {
+        roleLabel: 'E-commerce Manager',
+        context: 'Viewing as <strong>E-commerce Manager</strong>: Sales, channel performance, order bottlenecks, inventory, and fulfillment.',
+        policy: 'RBAC: COMMERCE & OPS ACCESS',
+        showFinancial: true,
+        showGrowth: true,
+        showAdminHealth: false,
+        canSeeRevenue: true,
+        canSeeProfit: false
+      },
+      admin: {
+        roleLabel: 'Commerce Admin',
+        context: 'Viewing as <strong>Commerce Admin</strong>: Integration health, sync latency, and cross-channel data consistency. Financial profit restricted.',
+        policy: 'RBAC: SYSTEM ADMIN (PROFIT MASKED)',
+        showFinancial: false,
+        showGrowth: false,
+        showAdminHealth: true,
+        canSeeRevenue: false,
+        canSeeProfit: false
+      },
+      viewer: {
+        roleLabel: 'Commerce Viewer',
+        context: 'Viewing as <strong>Commerce Viewer</strong>: Read-only monitoring of authorized operational metrics. Revenue, profit &amp; simulations restricted.',
+        policy: 'RBAC: READ-ONLY VIEWER',
+        showFinancial: false,
+        showGrowth: false,
+        showAdminHealth: false,
+        canSeeRevenue: false,
+        canSeeProfit: false
+      }
+    };
+
+    const alertsData = [
+      { priority: 'CRITICAL', module: 'Order Operations', summary: '15 orders past the service deadline', title: '15 orders delayed beyond expected SLA (>24h)', impact: 'Customer SLA & cancellation risk', status: 'IN PROGRESS', link: '../order-operations/order-operations.html' },
+      { priority: 'HIGH', module: 'Inventory & Replenishment', summary: '3 products at risk of stockout', title: '3 high-demand products at stockout risk (5-day runway)', impact: 'Est. ₹1.4L lost sales', status: 'ASSIGNED', link: '#sec-ops' },
+      { priority: 'HIGH', module: 'Finance & Reconciliation', summary: 'Settlement discrepancy · ₹50,000 pending', title: 'Settlement discrepancy & ₹50,000 pending collections', impact: 'Working capital delay', status: 'ACKNOWLEDGED', link: '#sec-financial' },
+      { priority: 'MEDIUM', module: 'Warehouse & Fulfillment', summary: 'Picking backlog at Warehouse A', title: 'Warehouse A picking backlog increasing (100 awaiting pick)', impact: 'Dispatch cutoff pressure', status: 'DETECTED', link: '#sec-ops' }
+    ];
+
+    function showToast(msg) {
+      const t = document.getElementById('toastBanner');
+      document.getElementById('toastMsg').innerText = msg;
+      t.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add('hidden'), 3000);
+    }
+
+    const reports = {
+      'sec-kpi': { title: 'All metrics' },
+      'sec-attention': { title: 'Attention center' },
+      'sec-commerce': { title: 'Channel performance' },
+      'sec-health': { title: 'Business health & targets' },
+      'sec-ops': { title: 'Operations & stock' },
+      'sec-financial': { title: 'Financial performance' },
+      'sec-growth': { title: 'Growth & scenarios', icon: 'trending-up', summary: 'Product opportunities and what-if estimates' },
+      'sec-admin-health': { title: 'System health' },
+      'sec-assistant': { title: 'Business assistant', icon: 'message-square', summary: 'Ask about sample business data' }
+    };
+
+    const reportDialog = document.getElementById('reportDialog');
+    const settingsDialog = document.getElementById('settingsDialog');
+    const briefModal = document.getElementById('briefModal');
+    let visibleReports = {};
+    let activeReport;
+    let toastTimer;
+
+    function openSettings() {
+      if (!settingsDialog.open) settingsDialog.showModal();
+    }
+
+    function openReport(id) {
+      if (!visibleReports[id]) return false;
+      if (activeReport) document.getElementById(activeReport).hidden = true;
+      activeReport = id;
+      document.getElementById(id).hidden = false;
+      const title = document.getElementById('reportTitle');
+      title.textContent = reports[id].title;
+      if (!reportDialog.open) reportDialog.showModal();
+      reportDialog.scrollTop = 0;
+      title.focus({ preventScroll: true });
+      return true;
+    }
+
+    document.addEventListener('click', event => {
+      const shortcut = event.target.closest('[data-open-report]');
+      if (shortcut) openReport(shortcut.dataset.openReport);
+    });
+
+    function renderReportShortcuts() {
+      const ids = Object.keys(reports).filter(id => visibleReports[id] && reports[id].icon);
+      document.getElementById('reportLibrary').hidden = !ids.length;
+      document.getElementById('reportShortcuts').innerHTML = ids.map(id => {
+        const report = reports[id];
+        return '<button type="button" class="report-shortcut" data-open-report="' + id + '">' +
+          '<span class="shortcut-icon"><i data-lucide="' + report.icon + '" class="ui-icon" aria-hidden="true"></i></span>' +
+          '<span class="shortcut-copy"><strong>' + report.title + '</strong><small>' + report.summary + '</small></span>' +
+          '<i data-lucide="arrow-up-right" class="shortcut-arrow" aria-hidden="true"></i></button>';
+      }).join('');
+    }
+
+    function switchRole(role) {
+      currentRole = role;
+      const profile = roleProfiles[role];
+      document.getElementById('viewingRole').textContent = profile.roleLabel;
+      document.getElementById('roleContextText').innerHTML = profile.context;
+      visibleReports = {
+        'sec-health': profile.showHealth,
+        'sec-kpi': profile.showKpi,
+        'sec-attention': profile.showAttention,
+        'sec-commerce': profile.showCommerce,
+        'sec-ops': profile.showOps,
+        'sec-financial': profile.showFinancial && profile.canSeeRevenue && profile.canSeeProfit,
+        'sec-growth': profile.showGrowth && profile.canSeeRevenue && profile.canSeeProfit,
+        'sec-admin-health': profile.showAdminHealth,
+        'sec-assistant': profile.showAssistant
+      };
+      if (reportDialog.open && !visibleReports[activeReport]) reportDialog.close();
+      document.getElementById('executiveSummary').hidden = !visibleReports['sec-kpi'];
+      document.getElementById('performancePreview').hidden = !visibleReports['sec-commerce'];
+      document.getElementById('attentionPreview').hidden = !visibleReports['sec-attention'];
+      const decisionGrid = document.getElementById('decisionGrid');
+      decisionGrid.hidden = !profile.showCommerce && !profile.showAttention;
+      decisionGrid.classList.toggle('single-panel', !profile.showCommerce || !profile.showAttention);
+      document.getElementById('capitalLockup').hidden = role === 'admin';
+      document.getElementById('inventoryLockupPreview').hidden = role === 'admin';
+      document.getElementById('revenueTargetPreview').hidden = !profile.canSeeRevenue;
+      document.getElementById('marginTargetPreview').hidden = !profile.canSeeProfit;
+      const snapshots = document.getElementById('businessSnapshots');
+      for (const panel of snapshots.children) {
+        panel.hidden = !visibleReports[panel.dataset.reportPreview];
+      }
+      snapshots.hidden = !snapshots.querySelector(':scope > :not([hidden])');
+
+      renderReportShortcuts();
+      applyDashboardFilters(true);
+    }
+
+    // =========================================================
+    // ROLE VISIBILITY SETTINGS CONTROLLER
+    // =========================================================
+    const defaultVisibilitySnapshot = JSON.parse(JSON.stringify({
+      owner: { canSeeRevenue: true, canSeeProfit: true, showHealth: true, showKpi: true, showAttention: true, showCommerce: true, showOps: true, showFinancial: true, showGrowth: true, showAdminHealth: false, showAssistant: true },
+      manager: { canSeeRevenue: true, canSeeProfit: false, showHealth: true, showKpi: true, showAttention: true, showCommerce: true, showOps: true, showFinancial: true, showGrowth: true, showAdminHealth: false, showAssistant: true },
+      admin: { canSeeRevenue: false, canSeeProfit: false, showHealth: true, showKpi: true, showAttention: true, showCommerce: true, showOps: true, showFinancial: false, showGrowth: false, showAdminHealth: true, showAssistant: true },
+      viewer: { canSeeRevenue: false, canSeeProfit: false, showHealth: true, showKpi: true, showAttention: true, showCommerce: true, showOps: true, showFinancial: false, showGrowth: false, showAdminHealth: false, showAssistant: true }
+    }));
+
+    const visibilityFields = [
+      { group: 'Sensitive Metrics & KPIs', items: [
+        { key: 'canSeeRevenue', label: 'Revenue, Sales & AOV Figures', desc: 'Unmasks Net Revenue, Channel Revenue, and Payment Collections' },
+        { key: 'canSeeProfit', label: 'Gross Profit & Margin %', desc: 'Unmasks COGS-based Gross Profit and Product Margin data' }
+      ]},
+      { group: 'Dashboard Sections', items: [
+        { key: 'showHealth', label: 'Business Health Intelligence (Score & Targets)', desc: 'Composite health score and positive/negative drivers' },
+        { key: 'showKpi', label: 'Executive Business Summary (KPI Cards)', desc: 'Key metrics and the complete KPI report' },
+        { key: 'showAttention', label: 'Business Attention Center', desc: 'Centralized cross-module alert feed' },
+        { key: 'showCommerce', label: 'Commerce Performance', desc: 'Sales channel table and order bottleneck snapshot' },
+        { key: 'showOps', label: 'Operational Health (Warehouse & Inventory)', desc: 'Warehouse bottlenecks, stockout risk, and capital lockup' },
+        { key: 'showFinancial', label: 'Financial Performance Snapshot', desc: 'Top profitable products and revenue leakage breakdown' },
+        { key: 'showGrowth', label: 'Growth Opportunities & What-If Simulation', desc: 'Product performance quadrant and scenario simulator' },
+        { key: 'showAdminHealth', label: 'Commerce System Health & Data Consistency', desc: 'Integration status and multi-channel stock parity monitor' },
+        { key: 'showAssistant', label: 'AI Business Assistant', desc: 'Sample answers by topic (Ctrl+K)' }
+      ]}
+    ];
+
+    let editingVisRole = 'owner';
+    let draftVisibility = {};
+
+    function loadSavedVisibility() {
+      try {
+        const raw = localStorage.getItem('omni_bo_visibility_v1');
+        const parsed = raw ? JSON.parse(raw) : null;
+        Object.keys(defaultVisibilitySnapshot).forEach(r => {
+          Object.assign(roleProfiles[r], defaultVisibilitySnapshot[r], parsed && parsed[r] ? parsed[r] : {});
+        });
+      } catch (e) {
+        Object.keys(defaultVisibilitySnapshot).forEach(r => Object.assign(roleProfiles[r], defaultVisibilitySnapshot[r]));
+      }
+    }
+
+    function openVisibilityModal() {
+      editingVisRole = currentRole;
+      draftVisibility = {};
+      Object.keys(defaultVisibilitySnapshot).forEach(r => {
+        draftVisibility[r] = {};
+        Object.keys(defaultVisibilitySnapshot[r]).forEach(k => {
+          draftVisibility[r][k] = roleProfiles[r][k] !== undefined ? roleProfiles[r][k] : defaultVisibilitySnapshot[r][k];
+        });
+      });
+      selectVisibilityRole(editingVisRole);
+      document.getElementById('visibilityModal').showModal();
+      window.lucide?.createIcons();
+    }
+
+    function closeVisibilityModal() {
+      document.getElementById('visibilityModal').close();
+    }
+
+    function selectVisibilityRole(role) {
+      editingVisRole = role;
+      document.querySelectorAll('.vis-tab').forEach(btn => {
+        const active = btn.id === 'visTab-' + role;
+        btn.className = active
+          ? 'vis-tab py-1.5 px-2 rounded font-semibold bg-white text-slate-900 shadow-xs'
+          : 'vis-tab py-1.5 px-2 rounded font-medium text-slate-600 hover:text-slate-900';
+      });
+      renderVisibilityToggles();
+    }
+
+    function renderVisibilityToggles() {
+      const state = draftVisibility[editingVisRole];
+      document.getElementById('visibilityTogglesBody').innerHTML = visibilityFields.map(grp => `
+        <div class="space-y-2">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">${grp.group}</div>
+          <div class="divide-y divide-slate-100 border border-slate-200 rounded-lg overflow-hidden">
+            ${grp.items.map(it => `
+              <label class="flex items-center justify-between p-2.5 bg-white hover:bg-slate-50 cursor-pointer gap-3">
+                <div>
+                  <div class="font-medium text-slate-900">${it.label}</div>
+                  <div class="text-[10px] text-slate-500">${it.desc}</div>
+                </div>
+                <input type="checkbox" ${state[it.key] ? 'checked' : ''} onchange="draftVisibility['${editingVisRole}']['${it.key}'] = this.checked" class="w-4 h-4 accent-slate-900 rounded cursor-pointer flex-shrink-0">
+              </label>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function saveVisibilitySettings() {
+      Object.keys(draftVisibility).forEach(r => Object.assign(roleProfiles[r], draftVisibility[r]));
+      try { localStorage.setItem('omni_bo_visibility_v1', JSON.stringify(draftVisibility)); } catch (e) {}
+      closeVisibilityModal();
+      switchRole(currentRole);
+      showToast('Role visibility settings updated & saved.');
+    }
+
+    function resetVisibilityDefaults() {
+      draftVisibility = JSON.parse(JSON.stringify(defaultVisibilitySnapshot));
+      renderVisibilityToggles();
+      showToast('Reset to specification defaults (click Apply & Save to confirm).');
+    }
+
+    const periodPresets = {
+      today: { badge: 'TODAY VS YESTERDAY', mult: 0.045, revTarget: 65000, orderTarget: 45 },
+      week: { badge: 'WEEK-TO-DATE', mult: 0.25, revTarget: 375000, orderTarget: 250 },
+      month: { badge: 'MONTH-TO-DATE', mult: 1.0, revTarget: 1500000, orderTarget: 1000 },
+      quarter: { badge: 'QUARTER-TO-DATE', mult: 2.85, revTarget: 4200000, orderTarget: 2850 }
+    };
+
+    const channelData = {
+      shopify: { name: 'Shopify (D2C)', orders: 500, rev: 500000, growth: '+15%', margin: 0.36, ret: 4.8, health: 88, pending: 38, delayed: 4 },
+      amazon: { name: 'Amazon', orders: 300, rev: 300000, growth: '+8%', margin: 0.28, ret: 8.4, health: 79, pending: 32, delayed: 6 },
+      flipkart: { name: 'Flipkart', orders: 200, rev: 200000, growth: '-5%', margin: 0.25, ret: 11.2, health: 68, pending: 22, delayed: 4 }
+    };
+
+    const storeRegions = { west: 'West region', south: 'South region' };
+    const storeDefaults = { growth: '+12%', margin: 0.42, ret: 2.1 };
+    const stores = {
+      flagship: { ...storeDefaults, name: 'Flagship Store', region: 'west', orders: 90, rev: 90000, pending: 5, delayed: 1 },
+      outlet: { ...storeDefaults, name: 'Outlet Store', region: 'south', orders: 60, rev: 60000, pending: 3, delayed: 0 }
+    };
+    const allSources = [...Object.values(channelData), ...Object.values(stores)];
+    const baselineRevenue = allSources.reduce((total, source) => total + source.rev, 0);
+    const baselineOrders = allSources.reduce((total, source) => total + source.orders, 0);
+
+    const channelFilter = document.getElementById('filterChannel');
+    const regionFilter = document.getElementById('filterRegion');
+    const storeFilter = document.getElementById('filterStore');
+    for (const [id, label] of Object.entries(storeRegions)) {
+      regionFilter.add(new Option(label, id));
+    }
+
+    function updateStoreOptions(selectedStore = 'all') {
+      storeFilter.replaceChildren(new Option('All stores', 'all'));
+      for (const [regionId, label] of Object.entries(storeRegions)) {
+        if (regionFilter.value !== 'all' && regionFilter.value !== regionId) continue;
+        const group = document.createElement('optgroup');
+        group.label = label;
+        for (const [storeId, store] of Object.entries(stores)) {
+          if (store.region === regionId) group.append(new Option(store.name, storeId));
+        }
+        if (group.children.length) storeFilter.append(group);
+      }
+      storeFilter.value = Array.from(storeFilter.options).some(option => option.value === selectedStore) ? selectedStore : 'all';
+    }
+
+    updateStoreOptions();
+    channelFilter.addEventListener('change', () => {
+      if (channelFilter.value !== 'pos') {
+        regionFilter.value = 'all';
+        updateStoreOptions();
+      }
+      applyDashboardFilters();
+    });
+    regionFilter.addEventListener('change', () => {
+      if (regionFilter.value !== 'all') channelFilter.value = 'pos';
+      updateStoreOptions();
+      applyDashboardFilters();
+    });
+    storeFilter.addEventListener('change', () => {
+      const selectedStore = storeFilter.value;
+      if (selectedStore !== 'all') {
+        channelFilter.value = 'pos';
+        regionFilter.value = stores[selectedStore].region;
+        updateStoreOptions(selectedStore);
+      }
+      applyDashboardFilters();
+    });
+
+    function formatINR(num) {
+      return '₹' + Math.round(num).toLocaleString('en-IN');
+    }
+
+    let reportingCsv = '';
+    function buildKpiCsv(period, scope, quality, kpis) {
+      const rows = [
+        ['Sample period', 'Reporting scope', 'Data status', 'Metric', 'Value', 'Definition', 'Comparison or scope'],
+        ...kpis.filter(([, value]) => value !== 'Restricted').map(row => [period, scope, quality, ...row])
+      ];
+      return rows.map(row => row.map(value => '"' + String(value).replace(/"/g, '""') + '"').join(',')).join('\r\n');
+    }
+
+    document.getElementById('downloadKpis').addEventListener('click', () => {
+      const file = new Blob(['\uFEFF', reportingCsv], { type: 'text/csv;charset=utf-8' });
+      const url = URL.createObjectURL(file);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'business-overview-sample-kpis.csv';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+
+
+    function applyDashboardFilters(silent) {
+      const period = periodPresets[document.getElementById('filterPeriod').value];
+      const channel = channelFilter.value;
+      const isStoreView = channel === 'pos';
+      const regionId = isStoreView ? regionFilter.value : 'all';
+      const storeId = isStoreView ? storeFilter.value : 'all';
+      const scenario = document.getElementById('reportScenario').value;
+      const profile = roleProfiles[currentRole];
+      const entries = Object.entries(channelData).filter(([key]) => channel === 'all' || channel === key);
+      if (channel === 'all' || isStoreView) {
+        for (const [id, store] of Object.entries(stores)) {
+          if ((regionId === 'all' || store.region === regionId) && (storeId === 'all' || storeId === id)) {
+            entries.push(['pos', store]);
+          }
+        }
+      }
+      const rows = entries.map(([key, source]) => {
+        const unavailable = scenario === 'delayed' && key === 'flipkart';
+        const scale = scenario === 'empty' ? 0 : period.mult;
+        const orders = Math.round(source.orders * scale);
+        const revenue = Math.round(source.rev * scale);
+        return {
+          ...source, channel: key, unavailable, orders, revenue,
+          previousRevenue: Math.round(source.rev * period.mult / (1 + parseFloat(source.growth) / 100)),
+          profit: Math.round(revenue * source.margin),
+          returns: Math.round(orders * source.ret / 100),
+          collected: Math.round(revenue * 0.944),
+          settled: Math.round(revenue * 0.9)
+        };
+      });
+      const availableRows = rows.filter(row => !row.unavailable);
+      const sum = (field, sourceRows = availableRows) => sourceRows.reduce((total, row) => total + row[field], 0);
+      const complete = rows.every(row => !row.unavailable);
+      const hasCost = scenario !== 'cost';
+      const orders = sum('orders');
+      const revenue = sum('revenue');
+      const profit = sum('profit');
+      const previousRevenue = sum('previousRevenue');
+      const growth = previousRevenue ? (revenue / previousRevenue - 1) * 100 : null;
+      const growthLabel = value => value === null ? '—' : (value > 0 ? '+' : '') + value.toFixed(1) + '%';
+      const returnRate = orders ? (sum('returns') / orders * 100).toFixed(1) + '%' : '—';
+      const margin = revenue ? (profit / revenue * 100).toFixed(1) + '%' : '—';
+      const count = value => value.toLocaleString('en-IN');
+      const setText = (id, value) => { document.getElementById(id).textContent = value; };
+      const region = storeRegions[regionId];
+      const store = stores[storeId];
+      const reportScope = isStoreView
+        ? (store ? store.name + ' · ' + region : region ? 'POS stores · ' + region : 'All POS stores')
+        : (channel === 'all' ? 'All channels' : channelData[channel].name);
+      const unavailable = 'Unavailable';
+      const restricted = 'Restricted';
+      let quality = 'Complete sample · provisional';
+      if (!complete) quality = 'Flipkart feed delayed · last complete sample 10:30 IST · selected totals unavailable';
+      else if (!hasCost) quality = 'Missing COGS · profit and margin unavailable';
+      else if (!orders) quality = 'Complete sample · zero activity in this period';
+
+      setText('reportDataStatus', quality);
+      document.getElementById('reportDataStatus').classList.toggle('hidden', complete && hasCost && orders > 0);
+      setText('financeSummary', profile.canSeeRevenue && profile.canSeeProfit
+        ? complete && hasCost
+          ? 'Gross profit ' + formatINR(profit) + ' · Gross margin ' + margin + ' · ' + reportScope
+          : quality
+        : restricted);
+      const contributionAvailable = profile.canSeeRevenue && profile.canSeeProfit && complete && hasCost;
+      const contribution = contributionAvailable ? formatINR(profit - revenue * 0.12) : unavailable;
+      setText('contributionSummary', contributionAvailable
+        ? 'Estimated contribution ' + contribution + ' · sample fees, shipping and return costs modeled at 12% of net revenue'
+        : '');
+      const showMonthlyDetails = scenario === 'complete' && channel === 'all' && period === periodPresets.month;
+      document.getElementById('financeSampleDetails').classList.toggle('hidden', !showMonthlyDetails);
+      document.getElementById('topProductPreviewRow').hidden = !showMonthlyDetails;
+      setText('financialPreviewScope', reportScope);
+      setText('contributionPreview', contribution);
+      setText('kpiPeriodBadge', period.badge + ' · ' + reportScope + ' · ' + quality);
+      const revenueTarget = Math.round(period.revTarget * entries.reduce((total, [, row]) => total + row.rev, 0) / baselineRevenue);
+      const orderTarget = Math.round(period.orderTarget * entries.reduce((total, [, row]) => total + row.orders, 0) / baselineOrders);
+      setText('targetRevVal', profile.canSeeRevenue ? (complete ? formatINR(revenue) + ' / ' + formatINR(revenueTarget) : unavailable) : restricted);
+      setText('targetOrdersVal', complete ? count(orders) + ' / ' + count(orderTarget) : unavailable);
+      setText('targetMarginVal', profile.canSeeProfit ? (complete && hasCost ? margin + ' / 35%' : unavailable) : restricted);
+      setText('targetReturnsVal', complete && orders ? returnRate + ' (≤5% goal)' : '—');
+
+      const canViewScore = profile.canSeeProfit && profile.canSeeRevenue;
+      const scoreAvailable = canViewScore && complete && hasCost && orders > 0 && revenue > 0;
+      const clampScore = value => Math.max(0, Math.min(100, value));
+      const healthComponents = scoreAvailable ? [
+        { name: 'Revenue', weight: 30, score: clampScore(100 * revenue / revenueTarget) },
+        { name: 'Margin', weight: 30, score: clampScore(100 * profit / revenue / 0.35) },
+        { name: 'Orders', weight: 20, score: clampScore(100 * orders / orderTarget) },
+        { name: 'Returns', weight: 20, score: clampScore(100 - 10 * (100 * sum('returns') / orders - 5)) }
+      ] : [];
+      const score = scoreAvailable
+        ? Math.round(healthComponents.reduce((total, component) => total + component.weight * component.score / 100, 0))
+        : null;
+      setText('healthScoreVal', score ?? '—');
+      document.getElementById('healthScoreScale').classList.toggle('hidden', !scoreAvailable);
+      const healthStatus = scoreAvailable ? (score >= 80 ? 'Healthy' : score >= 70 ? 'Watch' : 'At risk') : unavailable;
+      setText('healthStatusText', healthStatus);
+      setText('healthScoreNote', scoreAvailable
+        ? reportScope + ' · ' + period.badge + ' · Sample data'
+        : !canViewScore
+          ? 'This role needs access to revenue and profit to see the score.'
+          : 'The score requires complete reporting, cost data, revenue and order activity.');
+      document.getElementById('healthComponents').innerHTML = scoreAvailable ? healthComponents.map(component => `
+        <div class="p-3 bg-slate-50 border border-slate-200 rounded-lg">
+          <div class="flex justify-between gap-2"><span>${component.name} (${component.weight}%)</span><strong>${component.score.toFixed(1)}/100</strong></div>
+          <div class="h-1.5 bg-slate-200 rounded-full mt-2 overflow-hidden"><div class="h-full bg-slate-900" style="width:${component.score}%"></div></div>
+        </div>`).join('') : '';
+
+      const scopedValue = (allowed, value) => allowed ? (complete ? value : unavailable) : restricted;
+      const canViewCollections = currentRole === 'owner' && profile.canSeeRevenue;
+      document.getElementById('settlementPreviewRow').hidden = !canViewCollections;
+      setText('settlementPreview', scopedValue(canViewCollections, formatINR(sum('collected') - sum('settled'))));
+      setText('healthPreviewStatus', scoreAvailable ? score + '/100 · ' + healthStatus : canViewScore ? 'Score unavailable' : 'Selected period');
+      const targetProgress = (actual, target) => complete ? Math.round(100 * actual / target) + '% achieved' : unavailable;
+      setText('revenueTargetProgress', profile.canSeeRevenue ? targetProgress(revenue, revenueTarget) : restricted);
+      setText('orderTargetProgress', targetProgress(orders, orderTarget));
+      setText('marginTargetProgress', scopedValue(profile.canSeeProfit, hasCost ? margin : unavailable));
+      setText('returnTargetProgress', scopedValue(true, returnRate));
+      const kpis = [
+        ['Net Revenue', scopedValue(profile.canSeeRevenue, formatINR(revenue)), 'Sample sales after discounts and returns, excluding taxes. Compared with the same elapsed portion of the previous period.', complete && profile.canSeeRevenue ? growthLabel(growth) + ' vs prior period' : ''],
+        ['Gross Profit', scopedValue(profile.canSeeProfit, hasCost ? formatINR(profit) : unavailable), 'Net revenue less cost of goods sold.', complete && hasCost && profile.canSeeProfit ? margin + ' gross margin' : ''],
+        ['Total Orders', scopedValue(true, count(orders)), 'Distinct orders received during the reporting period. Split shipments count once.', 'During selected period'],
+        ['Average Order Value', scopedValue(profile.canSeeRevenue, orders ? formatINR(revenue / orders) : '—'), 'Net revenue divided by orders received.', ''],
+        ['Payment Collections', scopedValue(canViewCollections, formatINR(sum('collected'))), 'Sample customer payments received during the period. Settlement measures cash paid out by the payment provider.', complete && canViewCollections ? formatINR(sum('settled')) + ' settled' : ''],
+        ['Inventory Value', currentRole === 'admin' ? restricted : '₹10,00,000', 'Business-wide point-in-time inventory snapshot at sample cost.', 'Business-wide snapshot'],
+        ['Return Rate', scopedValue(true, returnRate), 'Orders with a return divided by orders received in the sample cohort.', ''],
+        ['Pending Orders', count(availableRows.reduce((total, row) => total + row.pending, 0)), 'Orders awaiting processing at the latest available snapshot.', complete ? 'Point-in-time snapshot' : 'Partial snapshot · available sources']
+      ];
+      if (!availableRows.length) kpis.at(-1)[1] = unavailable;
+      reportingCsv = buildKpiCsv(period.badge, reportScope, quality, kpis);
+      renderMetrics(kpis);
+      const storeRows = rows.filter(row => row.channel === 'pos');
+      const performanceRows = channel === 'all' ? [
+        ...rows.filter(row => row.channel !== 'pos'),
+        {
+          name: 'Physical Stores (POS)',
+          unavailable: false,
+          orders: sum('orders', storeRows),
+          revenue: sum('revenue', storeRows),
+          previousRevenue: sum('previousRevenue', storeRows)
+        }
+      ] : rows;
+      renderPerformancePreview(performanceRows, profile.canSeeRevenue, isStoreView, reportScope);
+      setText('commerceReportScope', period.badge + ' · ' + reportScope);
+
+      document.getElementById('channelSalesBody').innerHTML = performanceRows.map(row => `
+        <tr>
+          <td class="py-2 px-3 font-medium">${row.name}${row.unavailable ? ' · Feed delayed' : ''}</td>
+          <td class="py-2 px-3 text-right font-mono">${row.unavailable ? '—' : count(row.orders)}</td>
+          <td class="py-2 px-3 text-right font-mono">${profile.canSeeRevenue ? (row.unavailable ? '—' : formatINR(row.revenue)) : restricted}</td>
+          <td class="py-2 px-3 text-right font-mono">${profile.canSeeRevenue ? (row.unavailable ? '—' : growthLabel(row.previousRevenue ? (row.revenue / row.previousRevenue - 1) * 100 : null)) : restricted}</td>
+        </tr>`).join('');
+
+      const pending = availableRows.reduce((total, row) => total + row.pending, 0);
+      const delayed = availableRows.reduce((total, row) => total + row.delayed, 0);
+      setText('bottleneckSummary', availableRows.length ? `${pending} awaiting processing · ${delayed} delayed · ${complete ? 'Latest snapshot' : 'Partial snapshot'}` : 'Order snapshot unavailable');
+      document.getElementById('aiAnswerBox').classList.add('hidden');
+      closeBriefModal();
+      document.getElementById('briefBody').innerHTML = `
+        <div>${period.badge} · ${reportScope}</div>
+        <div>${quality}</div>
+        ${kpis.filter(([, value]) => value !== restricted).map(([label, value]) => `<div><strong>${label}</strong> · ${value}${label === 'Inventory Value' ? ' · Business-wide' : ''}</div>`).join('')}
+      `;
+      renderAlerts({ channel, reportScope, delayed, complete });
+      window.lucide?.createIcons();
+      if (!silent) setText('scopeAnnouncement', period.badge + ' · ' + reportScope);
+    }
+
+    function renderMetrics(kpis) {
+      const icons = {
+        'Net Revenue': 'chart-no-axes-combined',
+        'Gross Profit': 'chart-pie',
+        'Total Orders': 'shopping-bag',
+        'Payment Collections': 'wallet',
+        'Pending Orders': 'clock-3',
+        'Return Rate': 'undo-2',
+        'Inventory Value': 'package'
+      };
+      const preferredLabels = currentRole === 'owner'
+        ? ['Net Revenue', 'Gross Profit', 'Total Orders', 'Payment Collections', 'Return Rate', 'Pending Orders', 'Inventory Value']
+        : ['Net Revenue', 'Total Orders', 'Pending Orders', 'Return Rate', 'Inventory Value'];
+      const byLabel = new Map(kpis.map(kpi => [kpi[0], kpi]));
+      const cards = preferredLabels.map(label => byLabel.get(label)).filter(([, value]) => value !== 'Restricted').slice(0, 4);
+      const primaryLabels = new Set(cards.map(([label]) => label));
+      const secondaryMetrics = kpis.filter(([label, value]) => value !== 'Restricted' && !primaryLabels.has(label));
+      const strip = document.getElementById('secondaryMetricStrip');
+      strip.hidden = secondaryMetrics.length === 0;
+      strip.innerHTML = secondaryMetrics.map(([label, value]) => `
+        <div><dt>${label}${label === 'Inventory Value' ? '<small>Business-wide</small>' : ''}</dt><dd>${value}</dd></div>`
+      ).join('');
+      document.getElementById('executiveKpiGrid').innerHTML = cards.map(([label, value, , note]) => {
+        const comparison = label === 'Net Revenue' && note.startsWith('+') ? 'positive'
+          : label === 'Net Revenue' && note.startsWith('-') ? 'negative' : '';
+        return `
+          <article class="metric-card">
+            <div class="metric-label">${label}<i data-lucide="${icons[label]}" class="ui-icon" aria-hidden="true"></i></div>
+            <div class="metric-value">${value}</div>
+            ${note ? '<p class="metric-note ' + comparison + '">' + note + '</p>' : ''}
+          </article>`;
+      }).join('');
+      document.getElementById('reportMetricList').innerHTML = kpis.map(([label, value, definition, note]) => `
+        <details class="metric-definition">
+          <summary>${label}<strong>${value}</strong></summary>
+          <p>${definition}</p>
+          ${note ? '<p>' + note + '</p>' : ''}
+        </details>`).join('');
+    }
+
+    function renderPerformancePreview(rows, canSeeRevenue, isStoreView, reportScope) {
+      const field = canSeeRevenue ? 'revenue' : 'orders';
+      const complete = rows.every(row => !row.unavailable);
+      const total = rows.reduce((sum, row) => sum + (row.unavailable ? 0 : row[field]), 0);
+      reports['sec-commerce'].title = isStoreView ? 'Store performance' : 'Channel performance';
+      document.getElementById('performanceColumnLabel').textContent = isStoreView ? 'Store' : 'Sales channel';
+      document.getElementById('performanceReportLabel').textContent = isStoreView ? 'Store report' : 'Channel report';
+      document.getElementById('performanceTitle').textContent = (canSeeRevenue ? 'Revenue by ' : 'Orders by ') + (isStoreView ? 'store' : 'channel');
+      const performanceNote = complete
+        ? (total ? (canSeeRevenue ? 'Share of selected net revenue' : 'Share of selected orders') : 'No activity in the selected period')
+        : 'Available sources shown · Share unavailable';
+      document.getElementById('performanceContext').textContent = isStoreView ? reportScope + ' · ' + performanceNote : performanceNote;
+      const ordered = [...rows].sort((a, b) => Number(a.unavailable) - Number(b.unavailable) || b[field] - a[field]);
+      document.getElementById('channelBars').innerHTML = ordered.map(row => {
+        const share = complete && total ? 100 * row[field] / total : null;
+        const value = row.unavailable ? 'Feed delayed' : canSeeRevenue ? formatINR(row.revenue) : row.orders.toLocaleString('en-IN');
+        return `<div class="channel-stat">
+          <span>${row.name}</span>
+          <strong>${value}${share !== null ? '<small>' + share.toFixed(1) + '%</small>' : ''}</strong>
+          ${share !== null ? '<div class="channel-track" aria-hidden="true"><span style="width:' + share + '%"></span></div>' : ''}
+        </div>`;
+      }).join('');
+    }
+
+    function renderAlerts({ channel, reportScope, delayed, complete }) {
+      const profile = roleProfiles[currentRole];
+      const businessWide = channel === 'all';
+      const scope = (businessWide ? 'Business-wide' : reportScope) + ' · Latest sample';
+      document.getElementById('alertPreviewScope').textContent = scope;
+      document.getElementById('alertReportScope').textContent = scope;
+      const roleAlerts = businessWide
+        ? alertsData.filter(alert => alert.module !== 'Finance & Reconciliation' || (currentRole === 'owner' && profile.canSeeRevenue))
+        : [];
+      if (!businessWide && delayed > 0) {
+        roleAlerts.push({
+          priority: 'CRITICAL', module: 'Order Operations',
+          title: delayed + (delayed === 1 ? ' order past the service deadline' : ' orders past the service deadline'),
+          impact: 'Customer SLA & cancellation risk', status: 'DETECTED',
+          link: '../order-operations/order-operations.html'
+        });
+      }
+      if (!complete) {
+        roleAlerts.push({
+          priority: 'HIGH', module: 'Commerce Integrations', title: 'Flipkart feed delayed',
+          impact: 'Order and revenue reports share one incomplete source', status: 'ASSIGNED',
+          link: profile.showAdminHealth ? '#sec-admin-health' : '#sec-kpi'
+        });
+      }
+
+      const rank = { CRITICAL: 0, HIGH: 1, MEDIUM: 2 };
+      roleAlerts.sort((a, b) => rank[a.priority] - rank[b.priority]);
+      document.getElementById('alertCount').textContent = roleAlerts.length;
+      const empty = '<p class="report-caption">No delayed orders in the selected snapshot.</p>';
+
+      const action = (alert, body, className) => {
+        const report = alert.link.startsWith('#') ? alert.link.slice(1) : '';
+        if (currentRole === 'viewer' || (report && !visibleReports[report])) {
+          return className ? '<div class="' + className + '">' + body + '</div>' : '';
+        }
+        return report
+          ? '<button type="button" class="' + (className || 'text-action') + '" data-open-report="' + report + '">' + body + '</button>'
+          : '<a class="' + (className || 'text-action') + '" href="' + alert.link + '">' + body + '</a>';
+      };
+      const pill = alert => '<span class="priority-pill ' + alert.priority.toLowerCase() + '">' +
+        alert.priority[0] + alert.priority.slice(1).toLowerCase() + '</span>';
+      document.getElementById('priorityAlerts').innerHTML = roleAlerts.slice(0, 4).map(alert =>
+        action(alert, `<span class="priority-copy"><strong>${alert.summary || alert.title}</strong><small>${alert.module}</small></span>${pill(alert)}`, 'priority-item')
+      ).join('') || empty;
+      document.getElementById('attentionAlertsList').innerHTML = roleAlerts.map(alert => `
+        <article class="full-alert">
+          <header>${pill(alert)}<span>${alert.module}</span></header>
+          <strong>${alert.title}</strong>
+          <footer><span>${alert.module === 'Inventory & Replenishment' && !profile.canSeeRevenue ? 'Inventory availability risk' : alert.impact} · ${alert.status}</span>
+          ${action(alert, alert.link.startsWith('#') ? 'View related report ↗' : 'Open Order Operations ↗')}</footer>
+        </article>`).join('') || empty;
+    }
+
+    function runSimulation(val) {
+      const out = document.getElementById('simOutput');
+      if (val === 'price10') {
+        out.innerHTML = `<div><div class="text-[10px] text-slate-500 font-sans">Est. Revenue</div><div class="font-bold text-slate-900">+₹1,12,000</div></div><div><div class="text-[10px] text-slate-500 font-sans">Est. Margin</div><div class="font-bold text-emerald-700">+3.1%</div></div><div><div class="text-[10px] text-slate-500 font-sans">Break-Even</div><div class="font-bold text-slate-900">680 units</div></div>`;
+      } else if (val === 'disc15') {
+        out.innerHTML = `<div><div class="text-[10px] text-slate-500 font-sans">Cash Unlocked</div><div class="font-bold text-slate-900">₹1,85,000</div></div><div><div class="text-[10px] text-slate-500 font-sans">Est. Margin</div><div class="font-bold text-amber-700">-4.2%</div></div><div><div class="text-[10px] text-slate-500 font-sans">Sell-Through</div><div class="font-bold text-slate-900">62% (30d)</div></div>`;
+      } else {
+        out.innerHTML = `<div><div class="text-[10px] text-slate-500 font-sans">Saved Sales</div><div class="font-bold text-slate-900">₹2,40,000</div></div><div><div class="text-[10px] text-slate-500 font-sans">PO Outlay</div><div class="font-bold text-slate-900">₹1,38,000</div></div><div><div class="text-[10px] text-slate-500 font-sans">Runway Gain</div><div class="font-bold text-emerald-700">+37 days</div></div>`;
+      }
+    }
+
+    function openBriefModal() {
+      document.getElementById('briefRoleLabel').textContent = roleProfiles[currentRole].roleLabel;
+      if (!briefModal.open) briefModal.showModal();
+    }
+
+    function closeBriefModal() { if (briefModal.open) briefModal.close(); }
+
+    function focusAssistant() {
+      if (openReport('sec-assistant')) document.getElementById('aiInput').focus();
+    }
+
+    function askPreset(q) {
+      document.getElementById('aiInput').value = q;
+      handleAssistantQuery(new Event('submit'));
+    }
+
+    function handleAssistantQuery(e) {
+      if (e) e.preventDefault();
+      const q = document.getElementById('aiInput').value.trim();
+      if (!q) return;
+
+      const p = roleProfiles[currentRole];
+      const box = document.getElementById('aiAnswerBox');
+      const title = document.getElementById('aiAnswerTitle');
+      const text = document.getElementById('aiAnswerText');
+      const meta = document.getElementById('aiAnswerMeta');
+      const ql = q.toLowerCase();
+
+      title.innerText = `Q: "${q}"`;
+      if (ql.includes('profit') || ql.includes('margin') || ql.includes('revenue')) {
+        if (!p.canSeeProfit || !p.canSeeRevenue) {
+          text.innerText = `[Access Restricted] Detailed product profitability and financial margins are not permitted for the ${p.roleLabel} role under RBAC policy.`;
+          meta.innerText = 'Sample role policy · financial details restricted';
+        } else if (document.getElementById('financeSampleDetails').classList.contains('hidden') || !p.showFinancial) {
+          text.innerText = document.getElementById('financeSummary').textContent;
+          meta.innerText = 'Selected sample report';
+        } else {
+          text.innerText = 'Product A generates the highest gross profit at ₹80,000 (on ₹2,00,000 revenue), followed by Product B (₹65,000) and Product C (₹45,000).';
+          meta.innerText = 'Source: Monthly product profitability sample';
+        }
+      } else if (currentRole === 'admin' && /capital|dead stock|inventory/.test(ql)) {
+        text.innerText = 'Inventory valuation is restricted for this sample role. Three high-demand products are at stockout risk.';
+        meta.innerText = 'Source: Inventory & Replenishment sample';
+      } else if (ql.includes('capital') || ql.includes('dead stock') || ql.includes('inventory')) {
+        text.innerText = '₹3,00,000 is currently tied up in unsold inventory out of ₹10,00,000 total inventory valuation. 3 high-demand products are also at stockout risk (5-day runway vs 12-day lead time).';
+        meta.innerText = 'Source: Inventory & Replenishment Summary';
+      } else {
+        text.innerText = 'Warehouse A has the highest fulfillment backlog with 100 orders awaiting picking (compared to 10 in Warehouse B), while Warehouse B has 40 orders awaiting dispatch.';
+        meta.innerText = 'Source: Warehouse & Fulfillment Event Stream';
+      }
+      box.classList.remove('hidden');
+    }
+
+    document.addEventListener('keydown', event => {
+      if (!(event.ctrlKey || event.metaKey) || event.key.toLowerCase() !== 'k') return;
+      if (settingsDialog.open || briefModal.open || sidebar.classList.contains('is-open')) return;
+      if (!visibleReports['sec-assistant']) return;
+      event.preventDefault();
+      focusAssistant();
+    });
+
+    const sidebar = document.getElementById('workspaceSidebar');
+    const sidebarToggle = document.getElementById('sidebarToggle');
+    const sidebarBackdrop = document.getElementById('sidebarBackdrop');
+    const compactNavigation = window.matchMedia('(max-width: 900px)');
+
+    function setSidebarOpen(open, restoreFocus = false) {
+      sidebar.classList.toggle('is-open', open);
+      sidebarBackdrop.hidden = !open;
+      document.querySelector('.workspace').inert = open;
+      sidebarToggle.setAttribute('aria-expanded', String(open));
+      sidebarToggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+      if (open) sidebar.querySelector('[aria-current="page"]')?.focus();
+      if (restoreFocus) sidebarToggle.focus();
+    }
+
+    sidebarToggle.addEventListener('click', () => {
+      const open = !sidebar.classList.contains('is-open');
+      setSidebarOpen(open, !open);
+    });
+    sidebarBackdrop.addEventListener('click', () => setSidebarOpen(false, true));
+    compactNavigation.addEventListener('change', () => setSidebarOpen(false));
+    document.addEventListener('keydown', event => {
+      if (!sidebar.classList.contains('is-open')) return;
+      if (event.key === 'Escape') setSidebarOpen(false, true);
+      if (event.key === 'Tab') {
+        const links = sidebar.querySelectorAll('nav a');
+        const edge = event.shiftKey ? links[0] : links[links.length - 1];
+        if (document.activeElement === edge) {
+          event.preventDefault();
+          (event.shiftKey ? links[links.length - 1] : links[0]).focus();
+        }
+      }
+    });
+
+    loadSavedVisibility();
+    renderOperationsSnapshots();
+    switchRole(document.getElementById('roleSelect').value);
+    renderProcurementSnapshot();
+
+    function openLinkedReport() {
+      const id = location.hash.slice(1);
+      if (Object.hasOwn(reports, id)) openReport(id);
+    }
+    window.addEventListener('hashchange', openLinkedReport);
+    openLinkedReport();
+  </script>
+</body>
+</html>
