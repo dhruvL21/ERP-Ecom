@@ -1,13 +1,22 @@
 # Order Operations — Product & Functional Specification
 
-**Product:** OmniCommerce ERP  
-**Service:** E-commerce  
-**Module:** Order Operations (Unified Order Management / OMS)  
-**Document Type:** Product, UX, and Functional Specification  
-**Status:** Final design draft for product, engineering, security, and operations review · 9 December 2026  
-**Related Module:** [Business Overview](business-overview.md)
+**OmniCommerce ERP**  
+Final design draft for product, engineering, security, and operations review  
+9 December 2026
 
-Sections 1–7 describe the product intent. Sections 8–14 describe the operator experience and simulated prototype. [Production service contract](#16-production-service-contract) and [release gates](#19-production-release-gates) govern live behavior wherever a prototype shortcut or role label is less restrictive.
+Order Operations coordinates orders across channels from intake through fulfillment, returns, and financial handoff. This specification covers the operator experience, service behavior, permissions, and conditions for live deployment.
+
+### Document guide
+
+| Review area | Start here |
+| --- | --- |
+| Product and operator experience | [Dashboard overview](#1-dashboard-overview) and [shift workflows](#9-what-users-need-during-a-shift) |
+| Prototype scope | [Frontend layout](#10-frontend-layout-and-interaction) and [acceptance checks](#12-prototype-scenarios-and-acceptance-checks) |
+| Research and differentiation | [Competitive evidence and product position](#15-competitive-evidence-and-product-position) |
+| Engineering and security | [Production service contract](#16-production-service-contract) and [authorization and approvals](#17-production-authorization-and-approvals) |
+| Operations and launch | [Operational exceptions](#18-operational-exceptions-and-required-outcomes) and [production release gates](#19-production-release-gates) |
+
+Sections 16?19 govern live behavior wherever a prototype shortcut or role label is less restrictive. For executive reporting, see [Business Overview](business-overview.md).
 
 ---
 
@@ -16,6 +25,7 @@ Sections 1–7 describe the product intent. Sections 8–14 describe the operato
 **Order Operations** is the live operational command centre for every order entering the business across D2C, B2C, and B2B channels. Instead of a traditional wall of KPI cards, charts, and giant tables, it behaves like a **live control room** focused on moving orders forward.
 
 ### What It Helps Teams Answer in Seconds
+
 1. Which orders are moving normally? *(Quiet by default)*
 2. Which orders are stuck, delayed, or need a decision right now?
 3. What happens to the customer or business if we don't act?
@@ -23,12 +33,14 @@ Sections 1–7 describe the product intent. Sections 8–14 describe the operato
 5. Can we resolve it right here, or does it belong to Warehouse, Inventory, or Finance?
 
 ### Core Design Approach
+
 - **Work, not metrics:** Prioritize actionable exceptions over vanity charts.
 - **Journey-first:** Show the live order lifecycle as a connected flow, not isolated status labels.
 - **Resolve in context:** Click an order to open its side workspace and act without losing your place in the queue.
 - **Role-aware by design:** Order Managers, Ops Specialists, and Customer Service each see the layout, data, and actions suited to their role.
 
 ### Main Workspaces
+
 1. **Command Centre (Default):** Flow Pulse, Live Order Journey, Attention Queue, Workload & Ownership, Channel Signals, and Ask Order Operations.
 2. **Order Explorer:** Searchable unified inbox for deep order investigation.
 3. **Returns & Exceptions:** Dedicated coordination for cancellations, returns, exchanges, and delivery failures.
@@ -103,18 +115,22 @@ Sections 1–7 describe the product intent. Sections 8–14 describe the operato
 ## 3. Feature-by-Feature Guide (Simple Explanations)
 
 ### 3.1 Flow Pulse
+
 - **What it is:** A single sentence at the very top of the dashboard telling you the health of your order flow right now (e.g., *"Dispatch is the current bottleneck. 18 paid orders have not entered picking"*).
 - **Why it helps:** You don't have to scan 10 charts to know what's wrong. Clicking the link in the sentence filters straight to those affected orders.
 
 ### 3.2 Live Order Journey Map & Stagnation Detector
+
 - **What it is:** A visual pipeline of order progress. Use *Ready* when the channel's release conditions are satisfied. Show prepaid, cash on delivery, and approved payment terms as separate payment states.
 - **Why it helps:** Normal orders stay quiet, while stages with bottlenecks visually stand out. The **Stagnation Detector** flags orders sitting in one stage longer than normal (e.g., >2x expected time) so nothing silently gets forgotten.
 
 ### 3.3 Attention Queue
+
 - **What it is:** The main to-do list of Order Operations. Instead of showing all 600+ orders, it shows only the orders that need a human decision, ranked automatically by **SLA urgency, customer promise impact, order value, and downstream blockers**.
 - **Why it helps:** Operators always know what to work on first, why it's urgent, and what button to click next (*Open Workspace, Assign, Retry, Approve, Escalate,* or *Snooze*).
 
 ### 3.4 Order Detail Workspace (Dependency Chain, Promise View & Order Replay)
+
 - **What it is:** A slide-over panel that opens when you click any order, keeping the main queue visible behind it. Inside, you get:
   - **Dependency Chain:** Shows the exact blocker (e.g., `Order Confirmed → Payment Paid → Stock Reservation FAILED → Warehouse Blocked`).
   - **Customer Promise View:** Shows what delivery/dispatch date was promised and whether it is still achievable.
@@ -122,50 +138,62 @@ Sections 1–7 describe the product intent. Sections 8–14 describe the operato
   - **Items, Payment Snapshot, Documents & Notes:** Everything needed to understand the order in one place.
 
 ### 3.5 Unified Order Inbox & Search (Order Explorer)
+
 - **What it is:** A single normalized inbox that collects orders from your website, mobile app, Amazon/Flipkart, POS stores, B2B portal, and EDI/API.
 - **Why it helps:** Duplicate imports are automatically caught, original channel IDs are preserved, and teams can search instantly by Order ID, tracking number, SKU, PO number, or customer details.
 
 ### 3.6 Exception Intelligence & Promise Risk Radar
+
 - **What it is:** Background monitoring that catches problems early—such as payment captured without confirmation, failed stock reservations, overdue picking, carrier API timeouts, or failed delivery attempts.
 - **Why it helps:** Every exception gets a clear reason code, severity, owner, and SLA clock, while the **Promise Risk Radar** warns you before a customer's promised delivery date is missed.
 
 ### 3.7 Order Actions, Amendments & Safe Action Preview
+
 - **What it is:** Controlled actions to hold/release orders, fix addresses before dispatch, split/merge orders, cancel orders, or retry failed syncs.
 - **Why it helps:** Before any sensitive change runs, **Safe Action Preview** shows what will change, which systems (Warehouse, Inventory, Finance) will be notified, and requires a reason for the permanent audit log.
 
 ### 3.8 B2B Order & PO Workflows
+
 - **What it is:** Dedicated support for wholesale/B2B orders—handling attached Purchase Orders (POs), negotiated contract pricing, minimum order quantities (MOQ), Net-30/45 credit term checks, and multi-level manager approvals.
 - **Why it helps:** B2B orders have different rules than consumer orders. Managers can review terms and approve POs cleanly without mixing them into standard B2C flows.
 
 ### 3.9 Returns, Exchanges & Cancellations
+
 - **What it is:** A coordinated workflow for reverse logistics. It checks return eligibility, enforces cancellation cutoffs (e.g., asking Warehouse to stop picking if packing hasn't finished), tracks return pickups, and sends approved refund requests to Finance.
 - **Why it helps:** Keeps Order Ops, Warehouse (inspection), and Finance (refund posting) synchronized without duplicating each other's jobs.
 
 ### 3.10 Customer Service Resolution Desk
+
 - **What it is:** A specialized, search-first view for Customer Service agents. It hides internal profit margins and B2B cost rules, showing a **customer-safe timeline** and plain-language status updates.
 - **Why it helps:** Agents can answer *"Where is my order?"* in seconds, send verified status replies, and escalate issues to Ops without needing to decode warehouse codes.
 
 ### 3.11 Workload, Ownership & One-Click Handoffs
+
 - **What it is:** A live view of unassigned exceptions, overdue tasks, and how many open items each team member has.
 - **Why it helps:** Managers can rebalance overloaded queues in one click. Specialists can use **One-Click Handoff** to pass an order to Inventory, Warehouse, or Customer Service with the full timeline and reason already attached.
 
 ### 3.12 Channel Signals Rail
+
 - **What it is:** A compact status bar for all sales channels (Website/D2C, Marketplace, POS, B2B Portal, EDI/API).
 - **Why it helps:** Instead of cluttering the screen with channel scorecards, channels stay quiet unless there is an issue (like an Amazon sync delay or pending B2B approvals). Clicking a channel filters the dashboard to it.
 
 ### 3.13 Bulk Operations
+
 - **What it is:** Tools for authorized roles to assign, hold/release, retry integration errors, tag, export (with sensitive fields masked), or cancel multiple orders at once.
 - **Why it helps:** Shows exactly how many selected orders are eligible vs. excluded (and why) before running large batches safely in the background.
 
 ### 3.14 Rules, SLAs & Notifications
+
 - **What it is:** Configurable SLA timers per channel and shipping tier (e.g., 4h Marketplace dispatch vs. 24h B2B), escalation ladders, and grouped alerts.
 - **Why it helps:** Prevents alert fatigue while ensuring critical SLA warnings always reach the right owner on time.
 
 ### 3.15 Ask Order Operations (AI Assistance)
+
 - **What it is:** A `Ctrl+K` command bar where you can ask plain-English questions like *"Why is #ORD-10482 on hold?"* or *"Draft a customer reply for #ORD-10510"*.
 - **Why it helps:** Answers are strictly grounded in verified order events and respect user permissions. If you ask AI to take an action, it always shows a confirmation preview first.
 
 ### 3.16 Operational Insights
+
 - **What it is:** Root-cause reporting focused on operational bottlenecks—where orders spend the most time, top hold reasons, repeated integration failures, and delivery failure patterns.
 - **Why it helps:** Every insight links straight back to the underlying orders so teams can fix systemic problems.
 
@@ -204,6 +232,7 @@ Order Operations shares one unified engine, while adapting the landing view, vis
 | Export data & view audit history | Full (field-masked) | Limited / relevant orders | Restricted / service history |
 
 ### 4.3 Security Guardrails
+
 - Enforce RBAC **server-side** on every read, search, export, and action.
 - Mask internal margins, supplier costs, confidential B2B pricing, and card credentials from unauthorized roles.
 - Log all sensitive actions (holds, cancellations, overrides, approvals) in an immutable audit trail with actor and reason.
@@ -239,22 +268,26 @@ Order Operations owns **order lifecycle orchestration**. It coordinates with—b
 ## 7. Technical & Implementation Reference
 
 ### 7.1 Core Data Model Entities
+
 - **Core Records:** `Order`, `Order Line`, `Order Source`, `Order Status Mapping`
 - **Events & Exceptions:** `Order Event` *(immutable, separate event vs. ingestion time, idempotent)*, `Order Exception`, `Work Item`, `Assignment`, `Order Note`
 - **Fulfilment & Finance Links:** `Shipment`, `Return / Exchange`, `Approval`, `SLA Policy`, `Audit Record`, `Integration Message`
 
 ### 7.2 Integrations & Safeguards
+
 - **Inbound Events:** `OrderCreated`, `PaymentCaptured/Failed`, `ReservationSucceeded/Failed`, `PickingStarted`, `Packed`, `Dispatched`, `DeliveryAttemptFailed`, `ReturnRequested`, `RefundCompleted`, `ChannelSyncFailed`.
 - **Outbound Commands:** `CreateOrder`, `RequestReservation`, `CreateFulfilmentTask`, `RequestOrderHold/Release`, `RequestCancellation`, `RequestAddressCorrection`, `CreateReturnRequest`, `RequestRefund` *(Finance-executed)*.
 - **Safeguards:** Idempotent APIs with correlation IDs, optimistic concurrency, strict state-transition validation, async bulk processing, dead-letter queues for failed syncs, and graceful degraded mode if a downstream service is unreachable.
 
 ### 7.3 Phased Delivery Roadmap
+
 1. **Phase 1 — Order Foundation:** Unified order model, idempotent channel ingestion, normalized lifecycle, Order Explorer search, Detail Workspace, timeline, and core RBAC.
 2. **Phase 2 — Command Centre:** Flow Pulse, Live Order Journey, Attention Queue, Workload & Handoffs, SLA clocks, Channel Signals, and role-specific views.
 3. **Phase 3 — Operational Actions:** Safe Action Preview, holds/amendments, cancellations, warehouse/inventory coordination, returns/exchanges, and bulk operations.
 4. **Phase 4 — Intelligence:** Stagnation Detector, Promise Risk Radar, root-cause insights, and Ask Order Operations AI assistant.
 
 ### 7.4 Success Measures & Open Decisions
+
 - **Measure Outcomes:** Dispatch SLA %, delivery promise %, mean time to resolve exceptions, unassigned exception age, manual touches per order, and duplicate import rate.
 - **Validate Before Build:** First-release channels, mandatory vs. channel-specific lifecycle stages, SLA targets per tier, specialist auto-approval limits, B2B credit/pricing permissions, and retention policies.
 

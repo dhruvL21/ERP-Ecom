@@ -4,103 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Order Operations · OmniCommerce ERP</title>
+<link rel="stylesheet" href="../business-overview/business-overview.css">
 <style>
 :root {
-  --ink: #172437;
-  --muted: #526174;
-  --line: #dbe3eb;
-  --surface: #f3f6fa;
-  --accent: #1554ad;
-  --accent-soft: #eaf2ff;
-  --sidebar-width: 256px;
-  --page-gutter: clamp(16px, 2.5vw, 36px);
-  --panel-radius: 14px;
-  --erp-font: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-}
-
-body { font-family: var(--erp-font); color: var(--ink); }
-:where(a, button, input, select, textarea, summary):focus-visible {
-  outline: 2px solid #3275d2;
-  outline-offset: 3px;
-}
-.erp-sidebar {
-  flex: 0 0 auto;
-  width: var(--sidebar-width);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  background: white;
-  border-right: 1px solid var(--line);
-}
-.erp-brand {
-  min-height: 68px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 0 16px;
-  border-bottom: 1px solid var(--line);
-  color: var(--ink);
-  font-size: 14px;
-  font-weight: 700;
-}
-.erp-brand-mark {
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-  background: #0f172a;
-  color: white;
-  font-size: 12px;
-}
-.erp-brand small { display: block; color: var(--muted); font-size: 11px; font-weight: 500; }
-.erp-module-links { display: grid; gap: 4px; padding: 18px 12px 14px; }
-.erp-navigation-label {
-  padding: 0 11px 5px;
-  color: var(--muted);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: .07em;
-  text-transform: uppercase;
-}
-.erp-module-links a {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 42px;
-  padding: 8px 11px;
-  border-radius: 8px;
-  color: var(--muted);
-  font-size: 13px;
-  font-weight: 600;
-  text-decoration: none;
-}
-.erp-module-links svg {
-  width: 17px;
-  height: 17px;
-  flex: 0 0 17px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.65;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.erp-module-links a:hover { background: var(--surface); }
-.erp-module-links a[aria-current="page"] { background: var(--accent-soft); color: var(--accent); }
-.erp-module-links a[aria-current="page"]::before {
-  position: absolute;
-  inset: 9px auto 9px 0;
-  width: 3px;
-  border-radius: 3px;
-  background: var(--accent);
-  content: "";
+  --sidebar-width: 222px;
+  --page-gutter: var(--gutter);
+  --panel-radius: var(--radius);
+  --erp-font: Inter, "Segoe UI", sans-serif;
 }
 .erp-subsections {
   display: grid;
   gap: 2px;
   margin: 2px 0 7px 19px;
   padding-left: 11px;
-  border-left: 1px solid var(--line);
+  border-left: 1px solid #474960;
 }
 .erp-subsections button {
   width: 100%;
@@ -109,50 +26,39 @@ body { font-family: var(--erp-font); color: var(--ink); }
   border: 0;
   border-radius: 6px;
   background: transparent;
-  color: var(--muted);
+  color: #ccd0e3;
   font: 500 12px/1.35 var(--erp-font);
   text-align: left;
   cursor: pointer;
 }
-.erp-subsections button:hover { background: var(--surface); color: var(--ink); }
+.erp-subsections button:hover { background: #272a44; color: white; }
 .erp-subsections button[aria-current="location"] {
-  background: var(--accent-soft);
-  color: var(--accent);
+  background: #353056;
+  color: white;
   font-weight: 700;
-}
-.erp-header {
-  padding: 16px var(--page-gutter) 12px;
-  border-bottom: 1px solid var(--line);
-  background: white;
-}
-.erp-title {
-  font-size: clamp(1.375rem, 2.1vw, 1.875rem);
-  font-weight: 700;
-  letter-spacing: -.045em;
-  line-height: 1.2;
 }
 </style>
 <style>
-  :root{color-scheme:light;--blue:var(--accent);--light:var(--accent-soft);--canvas:var(--surface)}
+  :root{color-scheme:light;--blue:var(--accent);--light:var(--accent-soft)}
   *{box-sizing:border-box} body{margin:0;background:var(--canvas);color:var(--ink);font:14px/1.5 var(--erp-font)}
   button,input,select,textarea{font:inherit;color:inherit} button,a,summary{cursor:pointer} a{color:var(--blue)}
-  :focus-visible{outline:3px solid #4384d9;outline-offset:3px} [hidden]{display:none!important}
+  :focus-visible{outline:3px solid #6e5ee0;outline-offset:3px} [hidden]{display:none!important}
   .layout{display:grid;grid-template-columns:var(--sidebar-width) minmax(0,1fr);min-height:100vh}
   #moduleToggle,#moduleBackdrop{display:none} main{min-width:0;align-self:start}
   .workspace{width:auto;max-width:1464px;margin-inline:var(--page-gutter)}
   header,.spread,.filters,.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap} header,.spread{justify-content:space-between}
   h1,h2,h3,p{margin:0} h2{font-size:17px;letter-spacing:-.02em} h3{font-size:15px}
   .muted,small{color:var(--muted)} .intro{margin-top:6px} label{display:grid;gap:5px;font-size:12px;font-weight:650}
-  input,select,textarea,button{padding:8px 11px;border:1px solid #c6d3e3;border-radius:7px;background:white;min-height:40px}
-  input,textarea{width:100%} button{font-weight:650} button:hover,nav a:hover{background:#eef4fa} .primary{background:var(--blue);border-color:var(--blue);color:white}
-  .primary:hover{background:#113e7c} .text-button{border:0;background:transparent;color:var(--blue);padding:6px 9px}
+  input,select,textarea,button{padding:8px 11px;border:1px solid var(--line);border-radius:7px;background:white;min-height:40px}
+  input,textarea{width:100%} button{font-weight:650} button:hover{background:var(--accent-soft)} .primary{background:var(--blue);border-color:var(--blue);color:white}
+  .primary:hover{background:#40349c} .text-button{border:0;background:transparent;color:var(--blue);padding:6px 9px}
   .workspace{margin-top:22px;background:white;border:1px solid var(--line);border-radius:var(--panel-radius);overflow:hidden}
   .order-view-title{padding:15px 18px 0}
   .filters{padding:15px 18px;align-items:end} .search{flex:1 1 260px}
   .status-strip{padding:9px 18px;border-top:1px solid var(--line);color:var(--muted);background:#f8fafd;font-size:12px}
   .notice{background:#fff5df;color:#704b0f} .table-wrap{overflow:auto} table{width:100%;border-collapse:collapse;text-align:left}
   th,td{padding:13px 14px;border-top:1px solid var(--line);vertical-align:top} th{background:#f8fafd;font-size:12px;color:var(--muted)}
-  td small{display:block;margin-top:3px} tbody tr:hover{background:#f8fbff} .order-link{padding:0;min-height:0;text-align:left}
+  td small{display:block;margin-top:3px} tbody tr:hover{background:#f8f7fd} .order-link{padding:0;min-height:0;text-align:left}
   .pill{display:inline-block;border-radius:5px;padding:2px 7px;background:#eef3f9;color:#304963;font-size:12px;font-weight:650}
   .late{background:#fde9e8;color:#99322d} .soon{background:#fff0d4;color:#784600}
   .empty{padding:38px 18px;text-align:center} .empty p{margin-top:8px}
@@ -173,26 +79,40 @@ body { font-family: var(--erp-font); color: var(--ink); }
   }
   @media(max-width:620px){header .actions{width:100%} .filters>label{flex:1 1 135px} .filters .search{flex-basis:100%} .table-wrap table,.table-wrap tbody,.table-wrap tr,.table-wrap td{display:block}.table-wrap thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.table-wrap tr{padding:10px 13px;border-top:1px solid var(--line)}.table-wrap td{padding:3px 0;border:0}.table-wrap td::before{content:attr(data-label);color:var(--muted);font-size:11px;display:block}.table-wrap td:first-child::before{display:none}}
 </style>
+<style>
+  .overview-heading{margin:26px var(--gutter) 0}
+  .workspace-bar .filter-control{display:inline-flex;gap:6px;padding:0 8px}
+  .filter-control select{padding:0 3px}
+  .work-tabs{display:flex;gap:6px;overflow-x:auto;border-bottom:1px solid var(--line);padding:8px 16px}
+  .work-tabs button{border:0;background:transparent;color:var(--muted);white-space:nowrap}
+  .work-tabs button[aria-current="page"]{background:var(--accent-soft);color:var(--accent)}
+  #shiftPanel{background:var(--accent-soft);border-left:4px solid var(--accent);padding:16px 20px}
+  #riskSummary{font-weight:650;font-size:16px} #riskOrders{margin-top:8px}
+  .line-ledger{margin-top:10px;width:100%;font-size:13px}.line-ledger td,.line-ledger th{padding:7px}
+</style>
 </head>
 <body>
 <div class="layout">
   <aside id="moduleSidebar" class="erp-sidebar">
-    <div class="erp-brand"><span class="erp-brand-mark">OC</span><span>OmniCommerce<small>ERP workspace</small></span></div>
+    <div class="erp-brand"><span class="erp-brand-mark"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m3 7 9-5 9 5-9 5-9-5Zm0 5 9 5 9-5M3 17l9 5 9-5"/></svg></span><span>OmniCommerce<small>ERP workspace</small></span></div>
     <nav class="erp-module-links" aria-label="ERP services" data-erp-navigation="orders"></nav>
   </aside>
   <div id="moduleBackdrop" hidden aria-hidden="true"></div>
   <main>
-    <header class="erp-header">
+    <header class="workspace-bar">
       <div class="actions">
         <button id="moduleToggle" type="button" aria-label="Open navigation" aria-controls="moduleSidebar" aria-expanded="false">☰</button>
-        <div><h1 class="erp-title">Order Operations</h1><p class="muted intro" data-order-content>Find an order, check its promise, and route the next action.</p></div>
+        <span class="workspace-crumb">Workspace <span aria-hidden="true">/</span></span>
+        <span class="current-location">Order Operations</span>
       </div>
       <div class="actions" data-order-content>
-        <label>Viewing as <select id="role"><option value="manager">Order Manager</option><option value="specialist">Order Ops Specialist</option><option value="service">Customer Service</option></select></label>
-        <label>Sample feed <select id="feed"><option value="normal">Up to date</option><option value="stale">Delayed Marketplace feed</option></select></label>
+        <label class="filter-control">Viewing as <select id="role"><option value="manager">Order Manager</option><option value="specialist">Order Ops Specialist</option><option value="service">Customer Service</option></select></label>
+        <label class="filter-control">Sample feed <select id="feed"><option value="normal">Up to date</option><option value="stale">Delayed Marketplace feed</option></select></label>
       </div>
     </header>
+    <div class="overview-heading"><div><h1>Order Operations</h1><p class="overview-context" data-order-content>3 December 2026, 11:00 IST <span class="context-dot" aria-hidden="true"></span> Sample data</p></div></div>
     <section class="workspace" aria-label="Order workspace" data-order-content>
+      <nav class="work-tabs" id="workTabs" aria-label="Order workspaces"></nav>
       <h2 id="orderViewTitle" tabindex="-1" class="order-view-title">Needs attention</h2>
       <div id="shiftPanel" class="panel" style="margin:12px 18px" hidden>
         <div class="spread"><h3>Customer promise outlook</h3><label>Look ahead
@@ -270,6 +190,7 @@ for (const service of erpServices) {
 if (emptyService) {
   const title = document.querySelector('h1');
   title.textContent = emptyService.label;
+  document.querySelector('.current-location').textContent = emptyService.label;
   document.title = emptyService.label + ' · OmniCommerce ERP';
   document.querySelectorAll('[data-order-content]').forEach(element => { element.hidden = true; });
 }
@@ -389,7 +310,7 @@ function setServiceSubsections(items, activeId, onSelect) {
       if (queue === 'mine' && order.owner !== 'A. Shah') return false;
       if (queue === 'unassigned' && order.owner) return false;
       if (queue === 'overdue' && !overdue(order)) return false;
-      const refs = [order.id, order.external, order.po, ...order.items.flatMap(item => [item.sku, item.tracking])];
+      const refs = [order.id, order.external, isService() ? null : order.po, ...order.items.flatMap(item => [item.sku, item.tracking])];
       return !search || refs.some(ref => ref && ref.toLowerCase().includes(search));
     }).sort((a,b) => view === 'attention'
       ? dateStamp(a.promise) - dateStamp(b.promise) || dateStamp(a.placed) - dateStamp(b.placed)
@@ -406,6 +327,8 @@ function setServiceSubsections(items, activeId, onSelect) {
   }
 
   function renderOrders() {
+    el('workTabs').innerHTML = accessibleViews().map(item =>
+      '<button type="button" data-view="' + item.id + '"' + (item.id === view ? ' aria-current="page"' : '') + '>' + item.label + '</button>').join('');
     const results = getOrders();
     const columns = view === 'attention' ? ['Order','Issue','Promise','Owner','Next step']
       : view === 'returns' ? ['Order','Case','Status','Owner','Next step']
@@ -426,6 +349,10 @@ function setServiceSubsections(items, activeId, onSelect) {
       const unknown = results.filter(delayed).length;
       el('riskSummary').textContent = late + ' overdue · ' + (atRisk.length - late) + ' approaching deadline · ' +
         results.filter(order => !order.owner).length + ' unassigned' + (unknown ? ' · ' + unknown + ' with uncertain source data' : '');
+      if (atRisk.length) {
+        const first = atRisk[0];
+        el('riskSummary').textContent = first.issues[0] + ' on ' + first.id + '. ' + el('riskSummary').textContent;
+      }
       el('riskOrders').innerHTML = atRisk.map(order => '<button class="order-link text-button" data-order="' + order.id + '">' + order.id + '</button>').join('');
     }
     if (view === 'handoffs' || view === 'events') {
@@ -433,7 +360,7 @@ function setServiceSubsections(items, activeId, onSelect) {
       const rows = results.flatMap(order => {
         const entries = events
           ? [order.verified, ...(order.activity || []), ...(order.notes || []).map(note => 'Internal note · ' + note)]
-          : (order.requests || []).map(request => request.label + ' · ' + request.team + ' · ' + (request.accepted ? 'Accepted' : 'Requested') + ' · Follow up ' + time(request.followUp));
+          : (order.requests || []).map(request => request.label + ' · ' + request.team + ' · ' + (request.outcome || (request.accepted ? 'Accepted' : 'Requested')) + ' · Follow up ' + time(request.followUp));
         return entries.map(entry => '<tr><td><button class="order-link text-button" data-order="' + order.id + '">' + order.id +
           '</button></td><td>' + safe(entry) + '</td></tr>');
       });
@@ -453,11 +380,11 @@ function setServiceSubsections(items, activeId, onSelect) {
     const rows = results.map(order => {
       const identity = '<button class="order-link text-button" data-order="' + order.id + '">' + order.id + '</button><small>' + order.channel + ' · ' + order.external + '</small>';
       const owner = safe(order.owner || 'Unassigned');
-      const latestRequest = order.requests?.at(-1);
+      const latestRequest = order.requests?.filter(request => !request.outcome).at(-1);
       const next = safe(latestRequest ? 'Awaiting ' + latestRequest.team : order.next);
       const issue = safe(order.issues[0] || '') + (order.issues.length > 1 ? '<small>+' + (order.issues.length - 1) + ' related issue</small>' : '');
       const cells = view === 'attention' ? [identity, issue, promiseCell(order), owner, isSnoozed(order) ? 'Wakes ' + time(order.wakeAt) : next]
-        : view === 'returns' ? [identity, safe(order.caseType), safe(order.caseState), safe(order.caseOwner), next]
+        : view === 'returns' ? [identity, safe(order.caseType), safe(order.caseState), isService() ? 'Service desk' : safe(order.caseOwner), isService() ? 'View case' : next]
         : [identity, '<span class="pill">' + safe(order.progress) + '</span>', safe(order.payment), safe(order.verified) + (delayed(order) ? '<small>Source delayed</small>' : '')];
       return '<tr>' + cells.map((cell,index) => '<td data-label="' + columns[index] + '">' + cell + '</td>').join('') + '</tr>';
     }).join('');
@@ -478,8 +405,10 @@ function setServiceSubsections(items, activeId, onSelect) {
     const service = isService();
     el('detailTitle').textContent = order.id;
     el('detailSource').textContent = order.channel + ' · ' + order.external + ' · Placed ' + time(order.placed);
-    const items = order.items.map(item => '<li><strong>' + item.sku + '</strong> · ' + item.ordered + ' ordered · ' + item.shipped +
-      ' shipped · ' + (item.ordered - item.shipped) + ' unshipped' + (item.tracking ? ' · ' + item.tracking : '') + '</li>').join('');
+    const items = '<table class="line-ledger"><thead><tr><th>Item</th><th>Ordered</th><th>Shipped</th><th>Cancelled</th><th>Open</th></tr></thead><tbody>' +
+      order.items.map(item => '<tr><th scope="row">' + safe(item.sku) + (item.tracking ? '<small>' + safe(item.tracking) + '</small>' : '') +
+        '</th><td>' + item.ordered + '</td><td>' + item.shipped + '</td><td>' + (item.cancelled || 0) + '</td><td>' +
+        (item.ordered - item.shipped - (item.cancelled || 0)) + '</td></tr>').join('') + '</tbody></table>';
     const actions = allowedActions(order).map((key,index) => '<button type="button" data-action="' + key + '" class="' +
       (index === 0 ? 'primary' : '') + '">' + actionDefinitions[key].label + '</button>').join('');
     const activity = service ? [] : (order.activity || []);
@@ -491,14 +420,16 @@ function setServiceSubsections(items, activeId, onSelect) {
       !service && order.issues.length ? '<section class="panel"><h3>Order issues</h3><ul>' + order.issues.map(issue => '<li>' + safe(issue) + '</li>').join('') +
       '</ul><p>Owner · ' + safe(order.owner || 'Unassigned') + '</p></section>' : '',
       actions ? '<div class="actions" aria-label="Order actions">' + actions + '</div>' : '',
-      '<section class="panel"><h3>Items and shipments</h3><ul>' + items + '</ul>' + (order.pickup ? '<p>Pickup location · ' + safe(order.pickup) + '</p>' : '') +
+      '<section class="panel"><h3>Items and shipments</h3>' + items + '' + (order.pickup ? '<p>Pickup location · ' + safe(order.pickup) + '</p>' : '') +
       (order.po && !service ? '<p>Purchase order · ' + order.po + ' · Payment due ' + order.due + '</p>' : '') + '</section>',
       order.caseType ? '<section class="panel"><h3>' + safe(order.caseType) + '</h3><p>' + safe(order.caseState) +
       (service ? '' : ' · ' + safe(order.caseOwner)) + '</p></section>' : '',
       requests.length && !service ? '<section class="panel"><h3>Sample handoffs</h3>' + requests.map((request,index) =>
         '<p><strong>' + safe(request.label) + '</strong> · ' + safe(request.team) + '</p><p class="muted">' + (request.accepted ? 'Accepted' : 'Requested · Awaiting acceptance') +
         ' · Follow up ' + time(request.followUp) + '</p>' + (!request.accepted && el('role').value === 'manager' ?
-          '<button type="button" data-accept="' + index + '">Simulate team acceptance</button>' : '')).join('') + '</section>' : '',
+          '<button type="button" data-accept="' + index + '">Simulate team acceptance</button>' :
+          request.key === 'cancel' && request.accepted && !request.outcome && !delayed(order) && el('role').value === 'manager' ?
+          '<div class="actions"><button data-stop="confirmed">Simulate warehouse stop</button><button data-stop="dispatched">Simulate dispatch before stop</button></div>' : '')).join('') + '</section>' : '',
       '<section class="panel"><h3>' + (service ? 'Customer timeline' : 'Activity') + '</h3><ul class="timeline"><li>' + safe(order.verified) +
       '</li>' + activity.map(event => '<li>' + safe(event) + '</li>').join('') + '</ul></section>',
       !service ? '<section class="panel"><h3>Internal notes</h3>' +
@@ -570,7 +501,7 @@ function setServiceSubsections(items, activeId, onSelect) {
       (order.requests ||= []).push({label:definition.label,team:order.caseOwner,followUp:sampleNow + 60 * 60000});
     } else {
       const teams = {handoff:'Inventory & Replenishment',finance:'Finance & Reconciliation',cancel:'Warehouse & Fulfillment',carrier:'Warehouse & Fulfillment',refund:'Finance & Reconciliation'};
-      (order.requests ||= []).push({label:definition.label,team:teams[key],followUp:sampleNow + 60 * 60000});
+      (order.requests ||= []).push({label:definition.label,key,team:teams[key],followUp:sampleNow + 60 * 60000});
       if (key === 'cancel') order.caseState = 'Warehouse stop requested';
       if (key === 'refund') order.caseState = 'Refund review requested';
       if (key === 'carrier') order.caseState = 'Carrier follow-up requested';
@@ -589,6 +520,31 @@ function setServiceSubsections(items, activeId, onSelect) {
     if (button) openDetail(button);
   });
   el('detailBody').addEventListener('click', event => {
+    const stop = event.target.closest('[data-stop]');
+    if (stop && selected && !delayed(selected) && el('role').value === 'manager') {
+      const request = selected.requests?.find(entry => entry.key === 'cancel' && entry.accepted && !entry.outcome);
+      if (!request) return;
+      const stopped = stop.dataset.stop === 'confirmed';
+      for (const item of selected.items) {
+        const open = item.ordered - item.shipped - (item.cancelled || 0);
+        if (stopped) item.cancelled = (item.cancelled || 0) + open;
+        else item.shipped += open;
+      }
+      request.outcome = stopped ? 'Warehouse confirmed stop' : 'Warehouse confirmed dispatch before stop';
+      selected.verified = '11:00 IST ? ' + request.outcome;
+      selected.caseState = stopped ? 'Awaiting financial review' : 'Stop declined ? shipped';
+      selected.caseOwner = stopped ? 'Finance & Reconciliation' : 'Order Operations';
+      selected.progress = stopped ? 'Partially shipped ? remainder cancelled' : 'Dispatched';
+      selected.issues = [stopped ? 'Cancellation adjustment pending' : 'Customer update required'];
+      selected.next = stopped ? 'Await financial review' : 'Explain return eligibility';
+      selected.actions = ['snooze'];
+      if (stopped) selected.requests.push({label:'Review cancelled units',team:selected.caseOwner,followUp:sampleNow + 3600000});
+      (selected.activity ||= []).push(selected.verified);
+      renderOrders();
+      renderDetail();
+      el('detailTitle').focus();
+      return;
+    }
     const accept = event.target.closest('[data-accept]');
     if (accept && selected && el('role').value === 'manager') {
       const request = selected.requests?.[Number(accept.dataset.accept)];
@@ -694,7 +650,7 @@ function setServiceSubsections(items, activeId, onSelect) {
     if (!el('moduleBackdrop').hidden) setModulesOpen(false);
   });
   function accessibleViews() {
-    return isService() ? orderViews.filter(item => !['handoffs','events'].includes(item.id)) : orderViews;
+    return isService() ? orderViews.filter(item => ['all','returns'].includes(item.id)) : orderViews;
   }
   function setupOrderNavigation() {
     selectOrderSubsection = setServiceSubsections(accessibleViews(), view, id => {
@@ -706,6 +662,13 @@ function setServiceSubsections(items, activeId, onSelect) {
       }
     });
   }
+  el('workTabs').addEventListener('click', event => {
+    const id = event.target.closest('[data-view]')?.dataset.view;
+    if (!accessibleViews().some(item => item.id === id)) return;
+    view = id;
+    renderOrders();
+    el('orderViewTitle').focus();
+  });
   el('riskWindow').addEventListener('change', renderOrders);
   el('claimQueue').addEventListener('click', () => {
     if (isService() || view !== 'attention') return;
