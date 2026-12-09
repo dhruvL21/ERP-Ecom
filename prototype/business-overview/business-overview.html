@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>OmniCommerce ERP - Business Overview Dashboard</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235143bd'/%3E%3Cpath d='m7 12 9-5 9 5-9 5-9-5Zm0 5 9 5 9-5M7 22l9 5 9-5' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -29,6 +30,7 @@
     <div class="erp-brand">
       <span class="erp-brand-mark"><i data-lucide="layers-3" class="ui-icon" aria-hidden="true"></i></span>
       <span>OmniCommerce<small>ERP workspace</small></span>
+      <button id="sidebarClose" type="button" class="icon-button" aria-label="Close navigation"><i data-lucide="x" class="ui-icon" aria-hidden="true"></i></button>
     </div>
     <nav aria-label="ERP services" class="erp-module-links" data-erp-navigation="overview"></nav>
   </aside>
@@ -94,7 +96,10 @@
           <h2 id="summaryHeading">Key metrics</h2>
           <div class="section-actions">
             <button id="downloadKpis" type="button" class="text-action"><i data-lucide="download" class="ui-icon" aria-hidden="true"></i><span>Export CSV</span></button>
-            <button type="button" class="text-action accent-action" data-open-report="sec-kpi">All metrics <i data-lucide="arrow-up-right" class="ui-icon" aria-hidden="true"></i></button>
+            <button type="button" class="button report-action" data-open-report="sec-kpi" aria-haspopup="dialog" aria-controls="reportDialog">
+              <span class="report-action-icon" aria-hidden="true"><i data-lucide="chart-column" class="ui-icon"></i></span>
+              <span>View all metrics</span>
+            </button>
           </div>
         </div>
         <div id="executiveKpiGrid" class="metrics-grid"></div>
@@ -108,7 +113,10 @@
               <h2 id="performanceTitle">Revenue by channel</h2>
               <p id="performanceContext"></p>
             </div>
-            <button type="button" class="text-action accent-action" data-open-report="sec-commerce"><span id="performanceReportLabel">Channel report</span> <i data-lucide="arrow-up-right" class="ui-icon" aria-hidden="true"></i></button>
+            <button type="button" class="button report-action" data-open-report="sec-commerce" aria-haspopup="dialog" aria-controls="reportDialog">
+              <span class="report-action-icon" aria-hidden="true"><i data-lucide="table-2" class="ui-icon"></i></span>
+              <span id="performanceReportLabel">View channel breakdown</span>
+            </button>
           </div>
           <div id="channelBars" class="channel-bars"></div>
         </section>
@@ -119,7 +127,10 @@
               <h2 id="attentionHeading">Needs attention <span id="alertCount" class="count-badge"></span></h2>
               <p id="alertPreviewScope">Business-wide · Latest sample</p>
             </div>
-            <button type="button" class="text-action accent-action" data-open-report="sec-attention">Alert report <i data-lucide="arrow-up-right" class="ui-icon" aria-hidden="true"></i></button>
+            <button type="button" class="button report-action" data-open-report="sec-attention" aria-haspopup="dialog" aria-controls="reportDialog">
+              <span class="report-action-icon" aria-hidden="true"><i data-lucide="bell" class="ui-icon"></i></span>
+              <span>View all alerts</span>
+            </button>
           </div>
           <div id="priorityAlerts" class="priority-alerts"></div>
         </section>
@@ -132,7 +143,10 @@
               <h2 id="healthHeading">Business health &amp; targets</h2>
               <p id="healthPreviewStatus"></p>
             </div>
-            <button type="button" class="text-action accent-action" data-open-report="sec-health">Target details <i data-lucide="arrow-up-right" class="ui-icon" aria-hidden="true"></i></button>
+            <button type="button" class="button report-action" data-open-report="sec-health" aria-haspopup="dialog" aria-controls="reportDialog">
+              <span class="report-action-icon" aria-hidden="true"><i data-lucide="target" class="ui-icon"></i></span>
+              <span>View targets</span>
+            </button>
           </div>
           <dl class="snapshot-metrics">
             <div id="revenueTargetPreview"><dt>Revenue target</dt><dd id="revenueTargetProgress"></dd></div>
@@ -148,12 +162,16 @@
               <h2 id="operationsHeading">Operations &amp; stock</h2>
               <p>Business-wide · Latest sample</p>
             </div>
-            <button type="button" class="text-action accent-action" data-open-report="sec-ops">Operations report <i data-lucide="arrow-up-right" class="ui-icon" aria-hidden="true"></i></button>
+            <button type="button" class="button report-action" data-open-report="sec-ops" aria-haspopup="dialog" aria-controls="reportDialog">
+              <span class="report-action-icon" aria-hidden="true"><i data-lucide="truck" class="ui-icon"></i></span>
+              <span>View operations report</span>
+            </button>
           </div>
           <dl class="snapshot-metrics">
             <div><dt>On-time dispatch</dt><dd id="dispatchPreview"></dd></div>
             <div><dt>Orders awaiting picking</dt><dd id="pickingPreview"></dd></div>
             <div><dt>Purchase orders</dt><dd id="purchaseOrderPreview"></dd></div>
+            <div id="supplyGapRow" hidden><dt>Longest forecast stock gap</dt><dd id="supplyGapPreview"></dd></div>
             <div id="inventoryLockupPreview"><dt>Tied up in unsold stock</dt><dd id="lockupPreview"></dd></div>
           </dl>
         </section>
@@ -164,7 +182,10 @@
               <h2 id="financialHeading">Financial performance</h2>
               <p id="financialPreviewScope"></p>
             </div>
-            <button type="button" class="text-action accent-action" data-open-report="sec-financial">Finance report <i data-lucide="arrow-up-right" class="ui-icon" aria-hidden="true"></i></button>
+            <button type="button" class="button report-action" data-open-report="sec-financial" aria-haspopup="dialog" aria-controls="reportDialog">
+              <span class="report-action-icon" aria-hidden="true"><i data-lucide="wallet" class="ui-icon"></i></span>
+              <span>View finance report</span>
+            </button>
           </div>
           <dl class="snapshot-metrics">
             <div><dt>Estimated contribution</dt><dd id="contributionPreview"></dd></div>
@@ -179,7 +200,10 @@
               <h2 id="systemHeading">System health</h2>
               <p>Business-wide · Integration snapshot</p>
             </div>
-            <button type="button" class="text-action accent-action" data-open-report="sec-admin-health">System report <i data-lucide="arrow-up-right" class="ui-icon" aria-hidden="true"></i></button>
+            <button type="button" class="button report-action" data-open-report="sec-admin-health" aria-haspopup="dialog" aria-controls="reportDialog">
+              <span class="report-action-icon" aria-hidden="true"><i data-lucide="activity" class="ui-icon"></i></span>
+              <span>View system health</span>
+            </button>
           </div>
           <dl class="snapshot-metrics">
             <div><dt>Connected integrations</dt><dd id="connectedPreview"></dd></div>
@@ -213,7 +237,7 @@
       </section>
       <section id="sec-health" class="report-content" hidden>
           <div class="space-y-5">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+            <div data-health-score class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-4">
               <div class="flex items-center gap-4">
                 <div class="health-score px-4 py-3 text-white rounded-xl text-center flex-shrink-0 min-w-[88px]">
                   <div class="text-2xl font-bold tabular-nums leading-none"><span id="healthScoreVal">—</span><span id="healthScoreScale" class="text-xs font-medium text-slate-400">/100</span></div>
@@ -228,7 +252,7 @@
             </div>
 
             <!-- Health Component Bars -->
-            <div id="healthComponents" class="health-components grid gap-3 text-xs"></div>
+            <div data-health-score id="healthComponents" class="health-components grid gap-3 text-xs"></div>
 
             <!-- Explain the Score + Performance Targets -->
             <div class="health-details grid gap-3 pt-1 text-xs">
@@ -242,7 +266,7 @@
                 </div>
               </div>
             </div>
-            <p class="text-xs text-slate-600">The overall score is the weighted average of the four component scores. Revenue, orders and margin earn up to 100 points based on target attainment. Returns earn 100 at 5% or lower, losing 10 points per percentage point above 5%, down to zero at 15%. Healthy 80–100 · Watch 70–79 · At risk 0–69.</p>
+            <p data-health-score class="text-xs text-slate-600">The overall score is the weighted average of the four component scores. Revenue, orders and margin earn up to 100 points based on target attainment. Returns earn 100 at 5% or lower, losing 10 points per percentage point above 5%, down to zero at 15%. Healthy 80–100 · Watch 70–79 · At risk 0–69.</p>
           </div>
       </section>
       <section id="sec-commerce" class="report-content" hidden>
@@ -255,8 +279,8 @@
                 <tr>
                   <th id="performanceColumnLabel" class="py-2 px-3">Sales channel</th>
                   <th class="py-2 px-3 text-right">Orders</th>
-                  <th class="py-2 px-3 text-right">Revenue</th>
-                  <th class="py-2 px-3 text-right">Growth</th>
+                  <th data-channel-financial class="py-2 px-3 text-right">Revenue</th>
+                  <th data-channel-financial class="py-2 px-3 text-right">Growth</th>
                 </tr>
               </thead>
               <tbody id="channelSalesBody" class="divide-y divide-slate-100">
@@ -276,7 +300,10 @@
                 <span class="px-1.5 py-0.5 rounded bg-slate-900 text-white text-[10px] font-mono">Alert</span>
               </div>
               <p id="bottleneckSummary" class="text-[11px] text-slate-600"><strong>100</strong> awaiting processing &bull; <strong>35</strong> pending &gt;24h &bull; <strong>15</strong> delayed.</p>
-              <a href="../order-operations/order-operations.html" class="inline-block text-[11px] font-semibold text-slate-900 underline">Investigate in Order Operations &rarr;</a>
+              <a href="../order-operations/order-operations.html" class="button report-action">
+                <span class="report-action-icon" aria-hidden="true"><i data-lucide="clipboard-list" class="ui-icon"></i></span>
+                <span>Open Order Operations</span>
+              </a>
             </div>
 
             <div class="p-3 bg-slate-50 border border-slate-200 rounded space-y-1">
@@ -397,17 +424,17 @@
           </div>
 
           <!-- What-If Simulator -->
-          <div class="p-4 bg-slate-50 border border-slate-200 rounded space-y-3">
+          <div class="simulation-panel p-4 bg-slate-50 border border-slate-200 rounded space-y-3">
             <div class="flex items-center justify-between">
               <span class="font-bold text-slate-900">What-If Business Simulation</span>
               
             </div>
             <select id="simScenario" aria-label="Simulation scenario" onchange="runSimulation(this.value)" class="w-full bg-white border border-slate-300 rounded px-2.5 py-1.5 text-xs">
-              <option value="price10">Scenario: Increase prices by +10% on Champions</option>
-              <option value="disc15">Scenario: Offer 15% discount on Slow-Moving Stock</option>
-              <option value="stock">Scenario: Replenish +300 units for top stockout SKUs</option>
+              <option value="price10">Raise champion prices 10%</option>
+              <option value="disc15">Discount slow stock 15%</option>
+              <option value="stock">Add 300 units to stockouts</option>
             </select>
-            <div id="simOutput" class="grid grid-cols-3 gap-2 text-center bg-white p-2.5 rounded border border-slate-200 font-mono">
+            <div id="simOutput" class="grid gap-2 text-center bg-white p-2.5 rounded border border-slate-200 font-mono">
               <div><div class="text-[10px] text-slate-500 font-sans">Est. Revenue</div><div class="font-bold text-slate-900">+₹1,12,000</div></div>
               <div><div class="text-[10px] text-slate-500 font-sans">Est. Margin</div><div class="font-bold text-emerald-700">+3.1%</div></div>
               <div><div class="text-[10px] text-slate-500 font-sans">Break-Even</div><div class="font-bold text-slate-900">680 units</div></div>
@@ -457,10 +484,10 @@
         </form>
 
         <div class="flex flex-wrap gap-2 text-[11px]">
-          <span class="text-slate-400 py-0.5">Try:</span>
-          <button onclick="askPreset('Which products are generating the highest profit?')" class="px-2.5 py-0.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded text-slate-700">“Highest profit products?”</button>
-          <button onclick="askPreset('How much capital is tied up in dead stock?')" class="px-2.5 py-0.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded text-slate-700">“Capital tied up in dead stock?”</button>
-          <button onclick="askPreset('Which warehouse has the highest fulfillment backlog?')" class="px-2.5 py-0.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded text-slate-700">“Highest warehouse backlog?”</button>
+          <button data-assistant-report="sec-admin-health" onclick="askPreset('Are there integration warnings?')" class="px-2.5 py-0.5 bg-slate-50 border border-slate-200 rounded">Integration warnings?</button>
+          <button data-assistant-report="sec-financial" onclick="askPreset('Which products are generating the highest profit?')" class="px-2.5 py-0.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded text-slate-700">“Highest profit products?”</button>
+          <button data-assistant-report="sec-ops" onclick="askPreset('How much capital is tied up in dead stock?')" class="px-2.5 py-0.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded text-slate-700">“Capital tied up in dead stock?”</button>
+          <button data-assistant-report="sec-ops" onclick="askPreset('Which warehouse has the highest fulfillment backlog?')" class="px-2.5 py-0.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded text-slate-700">“Highest warehouse backlog?”</button>
         </div>
 
         <div id="aiAnswerBox" aria-live="polite" class="hidden p-4 bg-slate-50 border border-slate-300 rounded space-y-1.5 text-xs">
@@ -482,7 +509,7 @@
     </div>
     <div class="dialog-content">
       <div class="settings-fields">
-        <label>Viewing as
+        <label>Preview role (sample data)
           <select id="roleSelect" onchange="switchRole(this.value)">
             <option value="owner">Business Owner</option>
             <option value="manager">E-commerce Manager</option>
@@ -500,7 +527,8 @@
         </label>
       </div>
       <p id="roleContextText" class="report-caption"></p>
-      <button type="button" class="button" onclick="openVisibilityModal()"><i data-lucide="sliders-horizontal" class="ui-icon" aria-hidden="true"></i> Edit role visibility</button>
+      <button type="button" id="editVisibility" class="button" onclick="openVisibilityModal()"><i data-lucide="sliders-horizontal" class="ui-icon" aria-hidden="true"></i> Edit role visibility</button>
+      <p id="settingsStatus" class="settings-status" role="status"></p>
     </div>
   </dialog>
 
@@ -529,32 +557,27 @@
       </div>
 
       <!-- Role Tabs -->
-      <div class="grid grid-cols-4 gap-1.5 bg-slate-100 p-1 rounded-lg">
+      <div class="visibility-tabs grid gap-1.5 bg-slate-100 p-1 rounded-lg">
         <button onclick="selectVisibilityRole('owner')" id="visTab-owner" class="vis-tab py-1.5 px-2 rounded font-semibold bg-white text-slate-900 shadow-xs">Owner</button>
         <button onclick="selectVisibilityRole('manager')" id="visTab-manager" class="vis-tab py-1.5 px-2 rounded font-medium text-slate-600 hover:text-slate-900">E-com Mgr</button>
         <button onclick="selectVisibilityRole('admin')" id="visTab-admin" class="vis-tab py-1.5 px-2 rounded font-medium text-slate-600 hover:text-slate-900">Admin</button>
         <button onclick="selectVisibilityRole('viewer')" id="visTab-viewer" class="vis-tab py-1.5 px-2 rounded font-medium text-slate-600 hover:text-slate-900">Viewer</button>
       </div>
 
-      <div id="visibilityTogglesBody" class="space-y-4 max-h-80 overflow-y-auto pr-1">
+      <div id="visibilityTogglesBody" class="space-y-4 overflow-y-auto pr-1">
         <!-- Populated by JS -->
       </div>
 
-      <div class="pt-3 border-t border-slate-200 flex items-center justify-between">
+      <div class="visibility-actions pt-3 border-t border-slate-200">
         <button onclick="resetVisibilityDefaults()" class="px-3 py-1.5 border border-slate-300 hover:bg-slate-50 rounded text-slate-700 font-medium">Reset Spec Defaults</button>
         <div class="flex gap-2">
           <button onclick="closeVisibilityModal()" class="px-3 py-1.5 border border-slate-300 hover:bg-slate-50 rounded text-slate-700">Cancel</button>
           <button onclick="saveVisibilitySettings()" class="px-3.5 py-1.5 bg-slate-900 hover:bg-slate-800 text-white rounded font-medium">Apply &amp; Save</button>
         </div>
       </div>
+      <p id="visibilityStatus" class="settings-status" role="status"></p>
     </div>
   </dialog>
-
-  <!-- IN-APP TOAST -->
-  <div id="toastBanner" role="status" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white px-4 py-2.5 rounded-lg shadow-lg text-xs flex items-center gap-2 border border-slate-700">
-    <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
-    <span id="toastMsg"></span>
-  </div>
 
   <!-- ========================================================= -->
   <!-- JAVASCRIPT: ROLE ENGINE, KPI MATRIX & SIMULATOR -->
@@ -615,11 +638,15 @@ for (const service of erpServices) {
       document.getElementById('procurementSummary').textContent =
         openOrders.length + ' open POs · ' + unitsOutstanding + ' units outstanding · ' + overdueCount + ' overdue · ' + atRiskCount + ' at risk of stockout';
       document.getElementById('purchaseOrderPreview').textContent = openOrders.length + ' open · ' + overdueCount + ' overdue';
+      const gapDays = order => order.stockout ? Math.max(0, (Date.parse(order.expected) - Date.parse(order.stockout)) / 86400000) : 0;
+      const longestGap = openOrders.filter(order => gapDays(order) > 0).sort((a, b) => gapDays(b) - gapDays(a))[0];
+      document.getElementById('supplyGapRow').hidden = !longestGap;
+      document.getElementById('supplyGapPreview').textContent = longestGap ? longestGap.sku + ' · ' + gapDays(longestGap) + ' days' : '';
       document.getElementById('procurementRows').innerHTML = openOrders.map(order => {
         const followUp = order.expected < snapshotDate
           ? 'Overdue · confirm remaining shipment'
           : order.stockout && order.expected >= order.stockout
-            ? 'Stockout forecast ' + formatDate(order.stockout) + ' · request earlier delivery'
+            ? 'Stockout forecast ' + formatDate(order.stockout) + ' · ' + (gapDays(order) ? gapDays(order) + ' days before receipt' : 'receipt due the same day') + ' · confirm an earlier delivery or stock transfer'
             : 'On schedule';
         return `<tr><th class="px-3 font-semibold" scope="row">${order.id}</th><td class="px-3">${order.supplier} · ${order.sku}</td>
           <td class="px-3 tabular-nums">${order.ordered - order.received}<span class="block text-slate-500">${order.received} of ${order.ordered} received</span></td>
@@ -667,7 +694,7 @@ for (const service of erpServices) {
       },
       admin: {
         roleLabel: 'Commerce Admin',
-        context: 'Viewing as <strong>Commerce Admin</strong>: Integration health, sync latency, and cross-channel data consistency. Financial profit restricted.',
+        context: 'Viewing as <strong>Commerce Admin</strong>: Integration health, sync latency, and cross-channel data consistency.',
         policy: 'RBAC: SYSTEM ADMIN (PROFIT MASKED)',
         showFinancial: false,
         showGrowth: false,
@@ -677,7 +704,7 @@ for (const service of erpServices) {
       },
       viewer: {
         roleLabel: 'Commerce Viewer',
-        context: 'Viewing as <strong>Commerce Viewer</strong>: Read-only monitoring of authorized operational metrics. Revenue, profit &amp; simulations restricted.',
+        context: 'Viewing as <strong>Commerce Viewer</strong>: Read-only monitoring of authorized operational metrics.',
         policy: 'RBAC: READ-ONLY VIEWER',
         showFinancial: false,
         showGrowth: false,
@@ -693,14 +720,6 @@ for (const service of erpServices) {
       { priority: 'HIGH', module: 'Finance & Reconciliation', summary: 'Settlement discrepancy · ₹50,000 pending', title: 'Settlement discrepancy & ₹50,000 pending collections', impact: 'Working capital delay', status: 'ACKNOWLEDGED', link: '#sec-financial' },
       { priority: 'MEDIUM', module: 'Warehouse & Fulfillment', summary: 'Picking backlog at Warehouse A', title: 'Warehouse A picking backlog increasing (100 awaiting pick)', impact: 'Dispatch cutoff pressure', status: 'DETECTED', link: '#sec-ops' }
     ];
-
-    function showToast(msg) {
-      const t = document.getElementById('toastBanner');
-      document.getElementById('toastMsg').innerText = msg;
-      t.classList.remove('hidden');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => t.classList.add('hidden'), 3000);
-    }
 
     const reports = {
       'sec-kpi': { title: 'All metrics' },
@@ -719,10 +738,10 @@ for (const service of erpServices) {
     const briefModal = document.getElementById('briefModal');
     let visibleReports = {};
     let activeReport;
-    let toastTimer;
-
     function openSettings() {
-      if (!settingsDialog.open) settingsDialog.showModal();
+      if (settingsDialog.open) return;
+      document.getElementById('settingsStatus').textContent = '';
+      settingsDialog.showModal();
     }
 
     function openReport(id) {
@@ -748,15 +767,17 @@ for (const service of erpServices) {
       document.getElementById('reportLibrary').hidden = !ids.length;
       document.getElementById('reportShortcuts').innerHTML = ids.map(id => {
         const report = reports[id];
-        return '<button type="button" class="report-shortcut" data-open-report="' + id + '">' +
-          '<span class="shortcut-icon"><i data-lucide="' + report.icon + '" class="ui-icon" aria-hidden="true"></i></span>' +
-          '<span class="shortcut-copy"><strong>' + report.title + '</strong><small>' + report.summary + '</small></span>' +
-          '<i data-lucide="arrow-up-right" class="shortcut-arrow" aria-hidden="true"></i></button>';
+        return `<button type="button" class="button report-action report-shortcut" data-open-report="${id}" aria-haspopup="dialog" aria-controls="reportDialog">
+          <span class="report-action-icon" aria-hidden="true"><i data-lucide="${report.icon}" class="ui-icon"></i></span>
+          <span class="shortcut-copy"><strong>${report.title}</strong><small>${report.summary}</small></span>
+        </button>`;
       }).join('');
     }
 
     function switchRole(role) {
       currentRole = role;
+      document.getElementById('editVisibility').hidden = role !== 'owner';
+      document.querySelector('#sec-commerce a').hidden = role === 'viewer';
       const profile = roleProfiles[role];
       document.getElementById('viewingRole').textContent = profile.roleLabel;
       document.getElementById('roleContextText').innerHTML = profile.context;
@@ -788,6 +809,18 @@ for (const service of erpServices) {
       }
       snapshots.hidden = !snapshots.querySelector(':scope > :not([hidden])');
 
+      const systemPanel = snapshots.querySelector('[data-report-preview="sec-admin-health"]');
+      if (role === 'admin') snapshots.prepend(systemPanel);
+      else snapshots.append(systemPanel);
+      if (role === 'admin' && visibleReports['sec-admin-health']) {
+        document.getElementById('executiveSummary').before(snapshots);
+      } else {
+        decisionGrid.after(snapshots);
+      }
+      document.getElementById('downloadKpis').hidden = !profile.canExport;
+      document.querySelectorAll('[data-assistant-report]').forEach(button => {
+        button.hidden = !visibleReports[button.dataset.assistantReport];
+      });
       renderReportShortcuts();
       applyDashboardFilters(true);
     }
@@ -796,10 +829,10 @@ for (const service of erpServices) {
     // ROLE VISIBILITY SETTINGS CONTROLLER
     // =========================================================
     const defaultVisibilitySnapshot = JSON.parse(JSON.stringify({
-      owner: { canSeeRevenue: true, canSeeProfit: true, showHealth: true, showKpi: true, showAttention: true, showCommerce: true, showOps: true, showFinancial: true, showGrowth: true, showAdminHealth: false, showAssistant: true },
-      manager: { canSeeRevenue: true, canSeeProfit: false, showHealth: true, showKpi: true, showAttention: true, showCommerce: true, showOps: true, showFinancial: true, showGrowth: true, showAdminHealth: false, showAssistant: true },
-      admin: { canSeeRevenue: false, canSeeProfit: false, showHealth: true, showKpi: true, showAttention: true, showCommerce: true, showOps: true, showFinancial: false, showGrowth: false, showAdminHealth: true, showAssistant: true },
-      viewer: { canSeeRevenue: false, canSeeProfit: false, showHealth: true, showKpi: true, showAttention: true, showCommerce: true, showOps: true, showFinancial: false, showGrowth: false, showAdminHealth: false, showAssistant: true }
+      owner: { canExport: true, canSeeRevenue: true, canSeeProfit: true, showHealth: true, showKpi: true, showAttention: true, showCommerce: true, showOps: true, showFinancial: true, showGrowth: true, showAdminHealth: false, showAssistant: true },
+      manager: { canExport: true, canSeeRevenue: true, canSeeProfit: false, showHealth: true, showKpi: true, showAttention: true, showCommerce: true, showOps: true, showFinancial: true, showGrowth: true, showAdminHealth: false, showAssistant: true },
+      admin: { canExport: true, canSeeRevenue: false, canSeeProfit: false, showHealth: true, showKpi: true, showAttention: true, showCommerce: true, showOps: true, showFinancial: false, showGrowth: false, showAdminHealth: true, showAssistant: true },
+      viewer: { canExport: true, canSeeRevenue: false, canSeeProfit: false, showHealth: true, showKpi: true, showAttention: true, showCommerce: true, showOps: true, showFinancial: false, showGrowth: false, showAdminHealth: false, showAssistant: true }
     }));
 
     const visibilityFields = [
@@ -809,6 +842,7 @@ for (const service of erpServices) {
       ]},
       { group: 'Dashboard Sections', items: [
         { key: 'showHealth', label: 'Business Health Intelligence (Score & Targets)', desc: 'Composite health score and positive/negative drivers' },
+        { key: 'canExport', label: 'Export visible metrics', desc: 'Download authorized KPI values as CSV' },
         { key: 'showKpi', label: 'Executive Business Summary (KPI Cards)', desc: 'Key metrics and the complete KPI report' },
         { key: 'showAttention', label: 'Business Attention Center', desc: 'Centralized cross-module alert feed' },
         { key: 'showCommerce', label: 'Commerce Performance', desc: 'Sales channel table and order bottleneck snapshot' },
@@ -836,7 +870,9 @@ for (const service of erpServices) {
     }
 
     function openVisibilityModal() {
+      if (currentRole !== 'owner') return;
       editingVisRole = currentRole;
+      document.getElementById('visibilityStatus').textContent = '';
       draftVisibility = {};
       Object.keys(defaultVisibilitySnapshot).forEach(r => {
         draftVisibility[r] = {};
@@ -857,6 +893,7 @@ for (const service of erpServices) {
       editingVisRole = role;
       document.querySelectorAll('.vis-tab').forEach(btn => {
         const active = btn.id === 'visTab-' + role;
+        btn.setAttribute('aria-pressed', String(active));
         btn.className = active
           ? 'vis-tab py-1.5 px-2 rounded font-semibold bg-white text-slate-900 shadow-xs'
           : 'vis-tab py-1.5 px-2 rounded font-medium text-slate-600 hover:text-slate-900';
@@ -885,17 +922,18 @@ for (const service of erpServices) {
     }
 
     function saveVisibilitySettings() {
+      if (currentRole !== 'owner') return;
       Object.keys(draftVisibility).forEach(r => Object.assign(roleProfiles[r], draftVisibility[r]));
       try { localStorage.setItem('omni_bo_visibility_v1', JSON.stringify(draftVisibility)); } catch (e) {}
       closeVisibilityModal();
       switchRole(currentRole);
-      showToast('Role visibility settings updated & saved.');
+      document.getElementById('settingsStatus').textContent = 'Role visibility settings saved.';
     }
 
     function resetVisibilityDefaults() {
       draftVisibility = JSON.parse(JSON.stringify(defaultVisibilitySnapshot));
       renderVisibilityToggles();
-      showToast('Reset to specification defaults (click Apply & Save to confirm).');
+      document.getElementById('visibilityStatus').textContent = 'Defaults restored. Select Apply & Save to keep them.';
     }
 
     const periodPresets = {
@@ -979,6 +1017,7 @@ for (const service of erpServices) {
     }
 
     document.getElementById('downloadKpis').addEventListener('click', () => {
+      if (!roleProfiles[currentRole].canExport || !visibleReports['sec-kpi']) return;
       const file = new Blob(['\uFEFF', reportingCsv], { type: 'text/csv;charset=utf-8' });
       const url = URL.createObjectURL(file);
       const link = document.createElement('a');
@@ -1043,12 +1082,16 @@ for (const service of erpServices) {
       const unavailable = 'Unavailable';
       const restricted = 'Restricted';
       let quality = 'Complete sample · provisional';
-      if (!complete) quality = 'Flipkart feed delayed · last complete sample 10:30 IST · selected totals unavailable';
-      else if (!hasCost) quality = 'Missing COGS · profit and margin unavailable';
+      if (!complete) {
+        const missingChannels = [...new Set(rows.filter(row => row.unavailable).map(row => row.name))];
+        const channelCount = new Set(rows.map(row => row.channel)).size;
+        quality = (channelCount - missingChannels.length) + ' of ' + channelCount + ' selected channels reporting · ' + missingChannels.join(', ') + ' feed delayed · last complete sample 10:30 IST · selected totals unavailable';
+      }
+      else if (!hasCost && profile.canSeeProfit) quality = 'Missing COGS · profit and margin unavailable';
       else if (!orders) quality = 'Complete sample · zero activity in this period';
 
       setText('reportDataStatus', quality);
-      document.getElementById('reportDataStatus').classList.toggle('hidden', complete && hasCost && orders > 0);
+      document.getElementById('reportDataStatus').classList.toggle('hidden', complete && (hasCost || !profile.canSeeProfit) && orders > 0);
       setText('financeSummary', profile.canSeeRevenue && profile.canSeeProfit
         ? complete && hasCost
           ? 'Gross profit ' + formatINR(profit) + ' · Gross margin ' + margin + ' · ' + reportScope
@@ -1073,6 +1116,9 @@ for (const service of erpServices) {
       setText('targetReturnsVal', complete && orders ? returnRate + ' (≤5% goal)' : '—');
 
       const canViewScore = profile.canSeeProfit && profile.canSeeRevenue;
+      document.querySelectorAll('[data-health-score]').forEach(element => { element.hidden = !canViewScore; });
+      document.getElementById('targetRevVal').parentElement.hidden = !profile.canSeeRevenue;
+      document.getElementById('targetMarginVal').parentElement.hidden = !profile.canSeeProfit;
       const scoreAvailable = canViewScore && complete && hasCost && orders > 0 && revenue > 0;
       const clampScore = value => Math.max(0, Math.min(100, value));
       const healthComponents = scoreAvailable ? [
@@ -1136,12 +1182,14 @@ for (const service of erpServices) {
       renderPerformancePreview(performanceRows, profile.canSeeRevenue, isStoreView, reportScope);
       setText('commerceReportScope', period.badge + ' · ' + reportScope);
 
+      document.querySelectorAll('[data-channel-financial]').forEach(header => { header.hidden = !profile.canSeeRevenue; });
       document.getElementById('channelSalesBody').innerHTML = performanceRows.map(row => `
         <tr>
           <td class="py-2 px-3 font-medium">${row.name}${row.unavailable ? ' · Feed delayed' : ''}</td>
           <td class="py-2 px-3 text-right font-mono">${row.unavailable ? '—' : count(row.orders)}</td>
-          <td class="py-2 px-3 text-right font-mono">${profile.canSeeRevenue ? (row.unavailable ? '—' : formatINR(row.revenue)) : restricted}</td>
-          <td class="py-2 px-3 text-right font-mono">${profile.canSeeRevenue ? (row.unavailable ? '—' : growthLabel(row.previousRevenue ? (row.revenue / row.previousRevenue - 1) * 100 : null)) : restricted}</td>
+          ${profile.canSeeRevenue ? `
+            <td class="py-2 px-3 text-right font-mono">${row.unavailable ? '—' : formatINR(row.revenue)}</td>
+            <td class="py-2 px-3 text-right font-mono">${row.unavailable ? '—' : growthLabel(row.previousRevenue ? (row.revenue / row.previousRevenue - 1) * 100 : null)}</td>` : ''}
         </tr>`).join('');
 
       const pending = availableRows.reduce((total, row) => total + row.pending, 0);
@@ -1149,10 +1197,16 @@ for (const service of erpServices) {
       setText('bottleneckSummary', availableRows.length ? `${pending} awaiting processing · ${delayed} delayed · ${complete ? 'Latest snapshot' : 'Partial snapshot'}` : 'Order snapshot unavailable');
       document.getElementById('aiAnswerBox').classList.add('hidden');
       closeBriefModal();
+      const roleSnapshot = role => {
+        if (role === 'admin' && visibleReports['sec-admin-health']) return 'Integration warnings: ' + document.getElementById('warningPreview').textContent + ' ? Stock parity mismatches: ' + document.getElementById('parityPreview').textContent;
+        if (role === 'manager' && visibleReports['sec-ops']) return 'Orders awaiting picking: ' + document.getElementById('pickingPreview').textContent + ' ? Business-wide snapshot';
+        return '';
+      };
       document.getElementById('briefBody').innerHTML = `
         <div>${period.badge} · ${reportScope}</div>
         <div>${quality}</div>
-        ${kpis.filter(([, value]) => value !== restricted).map(([label, value]) => `<div><strong>${label}</strong> · ${value}${label === 'Inventory Value' ? ' · Business-wide' : ''}</div>`).join('')}
+        ${roleSnapshot(currentRole)}
+        ${(visibleReports['sec-kpi'] ? kpis : []).filter(([, value]) => value !== restricted).map(([label, value]) => `<div><strong>${label}</strong> · ${value}${label === 'Inventory Value' ? ' · Business-wide' : ''}</div>`).join('')}
       `;
       renderAlerts({ channel, reportScope, delayed, complete });
       window.lucide?.createIcons();
@@ -1191,7 +1245,7 @@ for (const service of erpServices) {
             ${note ? '<p class="metric-note ' + comparison + '">' + note + '</p>' : ''}
           </article>`;
       }).join('');
-      document.getElementById('reportMetricList').innerHTML = kpis.map(([label, value, definition, note]) => `
+      document.getElementById('reportMetricList').innerHTML = kpis.filter(([, value]) => value !== 'Restricted').map(([label, value, definition, note]) => `
         <details class="metric-definition">
           <summary>${label}<strong>${value}</strong></summary>
           <p>${definition}</p>
@@ -1205,7 +1259,7 @@ for (const service of erpServices) {
       const total = rows.reduce((sum, row) => sum + (row.unavailable ? 0 : row[field]), 0);
       reports['sec-commerce'].title = isStoreView ? 'Store performance' : 'Channel performance';
       document.getElementById('performanceColumnLabel').textContent = isStoreView ? 'Store' : 'Sales channel';
-      document.getElementById('performanceReportLabel').textContent = isStoreView ? 'Store report' : 'Channel report';
+      document.getElementById('performanceReportLabel').textContent = isStoreView ? 'View store breakdown' : 'View channel breakdown';
       document.getElementById('performanceTitle').textContent = (canSeeRevenue ? 'Revenue by ' : 'Orders by ') + (isStoreView ? 'store' : 'channel');
       const performanceNote = complete
         ? (total ? (canSeeRevenue ? 'Share of selected net revenue' : 'Share of selected orders') : 'No activity in the selected period')
@@ -1230,7 +1284,10 @@ for (const service of erpServices) {
       document.getElementById('alertPreviewScope').textContent = scope;
       document.getElementById('alertReportScope').textContent = scope;
       const roleAlerts = businessWide
-        ? alertsData.filter(alert => alert.module !== 'Finance & Reconciliation' || (currentRole === 'owner' && profile.canSeeRevenue))
+        ? alertsData.filter(alert => {
+          if (alert.module === 'Finance & Reconciliation') return currentRole === 'owner' && visibleReports['sec-financial'];
+          return !alert.link.startsWith('#') || visibleReports[alert.link.slice(1)];
+        })
         : [];
       if (!businessWide && delayed > 0) {
         roleAlerts.push({
@@ -1258,22 +1315,27 @@ for (const service of erpServices) {
         if (currentRole === 'viewer' || (report && !visibleReports[report])) {
           return className ? '<div class="' + className + '">' + body + '</div>' : '';
         }
+        const classes = className || 'button report-action';
         return report
-          ? '<button type="button" class="' + (className || 'text-action') + '" data-open-report="' + report + '">' + body + '</button>'
-          : '<a class="' + (className || 'text-action') + '" href="' + alert.link + '">' + body + '</a>';
+          ? `<button type="button" class="${classes}" data-open-report="${report}" aria-haspopup="dialog" aria-controls="reportDialog">${body}</button>`
+          : `<a class="${classes}" href="${alert.link}">${body}</a>`;
       };
       const pill = alert => '<span class="priority-pill ' + alert.priority.toLowerCase() + '">' +
         alert.priority[0] + alert.priority.slice(1).toLowerCase() + '</span>';
       document.getElementById('priorityAlerts').innerHTML = roleAlerts.slice(0, 4).map(alert =>
         action(alert, `<span class="priority-copy"><strong>${alert.summary || alert.title}</strong><small>${alert.module}</small></span>${pill(alert)}`, 'priority-item')
       ).join('') || empty;
-      document.getElementById('attentionAlertsList').innerHTML = roleAlerts.map(alert => `
-        <article class="full-alert">
+      document.getElementById('attentionAlertsList').innerHTML = roleAlerts.map(alert => {
+        const report = alert.link.startsWith('#') ? reports[alert.link.slice(1)] : null;
+        const label = report ? 'View ' + report.title.toLowerCase() : 'Open Order Operations';
+        const button = `<span class="report-action-icon" aria-hidden="true"><i data-lucide="${report ? 'table-2' : 'clipboard-list'}" class="ui-icon"></i></span><span>${label}</span>`;
+        const impact = alert.module === 'Inventory & Replenishment' && !profile.canSeeRevenue ? 'Inventory availability risk' : alert.impact;
+        return `<article class="full-alert">
           <header>${pill(alert)}<span>${alert.module}</span></header>
           <strong>${alert.title}</strong>
-          <footer><span>${alert.module === 'Inventory & Replenishment' && !profile.canSeeRevenue ? 'Inventory availability risk' : alert.impact} · ${alert.status}</span>
-          ${action(alert, alert.link.startsWith('#') ? 'View related report ↗' : 'Open Order Operations ↗')}</footer>
-        </article>`).join('') || empty;
+          <footer><span>${impact} · ${alert.status}</span>${action(alert, button)}</footer>
+        </article>`;
+      }).join('') || empty;
     }
 
     function runSimulation(val) {
@@ -1306,7 +1368,7 @@ for (const service of erpServices) {
     function handleAssistantQuery(e) {
       if (e) e.preventDefault();
       const q = document.getElementById('aiInput').value.trim();
-      if (!q) return;
+      if (!q || !visibleReports['sec-assistant']) return;
 
       const p = roleProfiles[currentRole];
       const box = document.getElementById('aiAnswerBox');
@@ -1316,26 +1378,38 @@ for (const service of erpServices) {
       const ql = q.toLowerCase();
 
       title.innerText = `Q: "${q}"`;
-      if (ql.includes('profit') || ql.includes('margin') || ql.includes('revenue')) {
-        if (!p.canSeeProfit || !p.canSeeRevenue) {
-          text.innerText = `[Access Restricted] Detailed product profitability and financial margins are not permitted for the ${p.roleLabel} role under RBAC policy.`;
-          meta.innerText = 'Sample role policy · financial details restricted';
-        } else if (document.getElementById('financeSampleDetails').classList.contains('hidden') || !p.showFinancial) {
+      if (/integration|sync|parity/.test(ql) && visibleReports['sec-admin-health']) {
+        text.innerText = document.getElementById('connectedPreview').textContent + ' integrations connected. Integration warnings: ' + document.getElementById('warningPreview').textContent + '. Stock parity mismatches: ' + document.getElementById('parityPreview').textContent + '.';
+        meta.innerText = 'Source: System health snapshot';
+      } else if (ql.includes('revenue') && !/profit|margin/.test(ql) && visibleReports['sec-kpi'] && p.canSeeRevenue) {
+        text.innerText = 'Net revenue: ' + document.querySelector('#reportMetricList summary strong').textContent;
+        meta.innerText = document.getElementById('kpiPeriodBadge').textContent;
+      } else if (ql.includes('profit') || ql.includes('margin') || ql.includes('revenue')) {
+        if (!visibleReports['sec-financial']) {
+          text.innerText = 'Try one of the suggested questions.';
+          meta.innerText = '';
+        } else if (!/product|sku/.test(ql) || document.getElementById('financeSampleDetails').classList.contains('hidden')) {
           text.innerText = document.getElementById('financeSummary').textContent;
           meta.innerText = 'Selected sample report';
         } else {
           text.innerText = 'Product A generates the highest gross profit at ₹80,000 (on ₹2,00,000 revenue), followed by Product B (₹65,000) and Product C (₹45,000).';
           meta.innerText = 'Source: Monthly product profitability sample';
         }
+      } else if (!visibleReports['sec-ops'] && /warehouse|backlog|capital|dead stock|inventory/.test(ql)) {
+        text.innerText = 'Try one of the suggested questions.';
+        meta.innerText = '';
       } else if (currentRole === 'admin' && /capital|dead stock|inventory/.test(ql)) {
-        text.innerText = 'Inventory valuation is restricted for this sample role. Three high-demand products are at stockout risk.';
+        text.innerText = 'Three high-demand products are at stockout risk.';
         meta.innerText = 'Source: Inventory & Replenishment sample';
       } else if (ql.includes('capital') || ql.includes('dead stock') || ql.includes('inventory')) {
         text.innerText = '₹3,00,000 is currently tied up in unsold inventory out of ₹10,00,000 total inventory valuation. 3 high-demand products are also at stockout risk (5-day runway vs 12-day lead time).';
         meta.innerText = 'Source: Inventory & Replenishment Summary';
-      } else {
+      } else if (/warehouse|backlog|fulfillment/.test(ql)) {
         text.innerText = 'Warehouse A has the highest fulfillment backlog with 100 orders awaiting picking (compared to 10 in Warehouse B), while Warehouse B has 40 orders awaiting dispatch.';
         meta.innerText = 'Source: Warehouse & Fulfillment Event Stream';
+      } else {
+        text.innerText = 'This sample assistant has no matching report for that question.';
+        meta.innerText = '';
       }
       box.classList.remove('hidden');
     }
@@ -1350,34 +1424,38 @@ for (const service of erpServices) {
 
     const sidebar = document.getElementById('workspaceSidebar');
     const sidebarToggle = document.getElementById('sidebarToggle');
+    const sidebarClose = document.getElementById('sidebarClose');
     const sidebarBackdrop = document.getElementById('sidebarBackdrop');
     const compactNavigation = window.matchMedia('(max-width: 900px)');
+    const workspace = document.querySelector('.workspace');
+    const currentNavLink = sidebar.querySelector('[aria-current="page"]');
+    const lastNavLink = sidebar.querySelector('nav a:last-child');
 
     function setSidebarOpen(open, restoreFocus = false) {
       sidebar.classList.toggle('is-open', open);
       sidebarBackdrop.hidden = !open;
-      document.querySelector('.workspace').inert = open;
+      workspace.inert = open;
       sidebarToggle.setAttribute('aria-expanded', String(open));
-      sidebarToggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
-      if (open) sidebar.querySelector('[aria-current="page"]')?.focus();
+      if (open) sidebarClose.focus();
       if (restoreFocus) sidebarToggle.focus();
     }
 
-    sidebarToggle.addEventListener('click', () => {
-      const open = !sidebar.classList.contains('is-open');
-      setSidebarOpen(open, !open);
-    });
+    sidebarToggle.addEventListener('click', () => setSidebarOpen(true));
+    sidebarClose.addEventListener('click', () => setSidebarOpen(false, true));
     sidebarBackdrop.addEventListener('click', () => setSidebarOpen(false, true));
-    compactNavigation.addEventListener('change', () => setSidebarOpen(false));
+    compactNavigation.addEventListener('change', event => {
+      const focused = document.activeElement;
+      setSidebarOpen(false, event.matches && sidebar.contains(focused));
+      if (!event.matches && (focused === sidebarToggle || focused === sidebarClose)) currentNavLink.focus();
+    });
     document.addEventListener('keydown', event => {
       if (!sidebar.classList.contains('is-open')) return;
       if (event.key === 'Escape') setSidebarOpen(false, true);
       if (event.key === 'Tab') {
-        const links = sidebar.querySelectorAll('nav a');
-        const edge = event.shiftKey ? links[0] : links[links.length - 1];
+        const edge = event.shiftKey ? sidebarClose : lastNavLink;
         if (document.activeElement === edge) {
           event.preventDefault();
-          (event.shiftKey ? links[links.length - 1] : links[0]).focus();
+          (event.shiftKey ? lastNavLink : sidebarClose).focus();
         }
       }
     });

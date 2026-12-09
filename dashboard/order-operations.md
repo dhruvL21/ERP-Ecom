@@ -4,10 +4,10 @@
 **Service:** E-commerce  
 **Module:** Order Operations (Unified Order Management / OMS)  
 **Document Type:** Product, UX, and Functional Specification  
-**Status:** Proposed Design Baseline  
+**Status:** Final design draft for product, engineering, security, and operations review · 9 December 2026  
 **Related Module:** [Business Overview](business-overview.md)
 
-**Frontend scope:** Sections 8–13 define the first prototype. Sections 1–7 describe the broader product.
+Sections 1–7 describe the product intent. Sections 8–14 describe the operator experience and simulated prototype. [Production service contract](#16-production-service-contract) and [release gates](#19-production-release-gates) govern live behavior wherever a prototype shortcut or role label is less restrictive.
 
 ---
 
@@ -357,3 +357,89 @@ Use local sample records and simulated role switching. Label actions as simulate
 | What changed during the shift? | Make verified events, action reasons, assignments and internal notes searchable by order reference and channel. Restrict internal activity to operations roles. | Order activity, order details, saved views and customer-safe timeline |
 
 The sample clock is fixed at 11:00 IST on 3 December 2026. Order changes are session simulations. Production requirements include authenticated store and team scope, durable event history, idempotent import and retry, concurrency checks on order mutations, channel-specific return windows, working-day SLA calendars, carrier updates, and acknowledgments from the owning services. Validate the policy values with operations teams before connecting live data.
+
+## 15. Competitive evidence and product position
+
+Research reviewed 9 December 2026. The comparison samples enterprise ERP, distributed OMS, commerce platforms, and open-source ERP. Each row identifies a documented capability and a decision it informs. Edition, configuration, integration effort, and comparative operator performance require evaluation in a customer environment.
+
+| Product | Documented behavior | Decision for OmniCommerce |
+| --- | --- | --- |
+| SAP S/4HANA | Backorder processing rechecks demand in a configured sequence. [SAP aATP concepts](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/f132c385e0234fe68ae9ff35b2da178c/3ea2a457ef816b10e10000000a441470.html) | Show which line lost its confirmation, its original commitment, and who must contact the customer. |
+| IBM Sterling OMS | Ship-together groups constrain which lines can ship from one node at the same time. [Sterling sourcing constraints](https://www.ibm.com/docs/en/order-management?topic=sourcing-other-constraints) | Carry group constraints into shortage resolution. An operator splitting one line must see the other affected lines. |
+| Dynamics 365 Commerce | Distributed order management evaluates business constraints and fulfillment objectives when choosing a source. [Microsoft DOM](https://learn.microsoft.com/en-us/dynamics365/commerce/dom) | Ask Inventory for eligible alternatives and show promise impact. Record the accepted allocation reference. |
+| Oracle Fusion Cloud Order Management | Orchestration steps can compensate for work already performed when an order changes. [Oracle orchestration steps](https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/25d/faiom/guidelines-for-setting-up-orchestration-process-steps.html) | Track each affected downstream step on an amendment. A failed compensation becomes owned work. |
+| NetSuite | Ship requests support rejected lines and pickup requests support exceptions such as damaged stock. [NetSuite fulfillment exceptions](https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_4817106573.html) | Keep the store's reason and acknowledge the customer's pickup deadline when offering another node. |
+| Salesforce Order Management | Process exceptions appear on the order summary and in a cross-order list. [Salesforce process exceptions](https://help.salesforce.com/s/articleView?id=sf.om_check_for_active_process_exceptions.htm&language=en_US&type=5) | An exception queue is baseline functionality. Evaluate time from discovery to a verified resolution. |
+| Shopify | Routing rules can prioritize fewer split fulfillments. [Shopify order routing](https://help.shopify.com/en/manual/fulfillment/setup/order-routing) | Preserve the channel's routing decision and show when a later shortage changes the parcel plan. |
+| Odoo | After invoicing, reverse transfers and credit notes represent distinct parts of a return. [Odoo returns and refunds](https://www.odoo.com/documentation/17.0/applications/sales/sales/products_prices/returns.html) | Display physical receipt, financial adjustment, and payout as separate milestones. |
+| ERPNext | Short closing a partially delivered order ends the outstanding balance while preserving linked transactions. [ERPNext short close](https://docs.frappe.io/erpnext/close-sales-order) | Allow closure by residual quantity and reason while keeping the shipped units eligible for after-sales service. |
+
+**Proposed difference.** Give the shift operator one case showing the original customer promise, the specific units at risk, the actions this operator can take, and the receiving team's verified outcome. For example, when a store reports one damaged unit on a prepaid pickup order, the agent sees the affected pickup, requests a customer-approved alternative, and follows the same case through store acceptance or Finance confirmation. The customer-safe timeline updates from verified events. The prototype demonstrates parts of this experience with sample data. Reliable cross-service execution is a delivery commitment. The sources establish overlap and do not establish exclusivity.
+
+**How to substantiate the claim.** Run a matched pilot against the merchant's configured incumbent. Give each system the same split order, failed pickup, and partial refund cases, permissions, and feed delays. Counterbalance task order. Record median and p90 time to a correct decision, team transfers, reopened cases, incorrect customer updates, and the share resolved before the original promise. Publish case mix, sample size, and baseline. Claim an advantage only for outcomes the pilot demonstrates.
+
+## 16. Production service contract
+
+OMS owns the accepted order revision, customer promise history, exception cases, policy decisions, and workflow commands. Inventory owns reservations, Warehouse or Store owns physical movement, and Finance owns payment and ledger outcomes. A command receipt proves the request was recorded. Only evidence from the owning service confirms its business outcome. When sources disagree, retain both references, label the discrepancy, and assign reconciliation.
+
+| Record and identity | Required behavior |
+| --- | --- |
+| Order and revision | Assign an immutable tenant-local ERP ID. Deduplicate imports by tenant, connector account, and external order ID. Store external revision and normalized payload fingerprint. Identical redelivery returns the existing result. A conflicting payload at the same revision opens an import case. Keep channel amendments as revisions. |
+| Line and fulfillment group | Give lines stable IDs independent of SKU. Track units of measure, quantity precision, ship-together constraints, node, and parcel or pickup reference. Maintain ordered = open + cancelled + fulfilled for each accepted revision. Reservations and picks are subsets of open units. Returned units retain their original fulfillment link. |
+| Promise | Keep original and revised commitments per line or group, source, time zone, calendar version, reason, and customer acceptance where needed. Store event time and receipt time. Recalculate outlook after a change while retaining the original breach for reporting. |
+| After-sales and tender | Link each return authorization to delivered units. Cap concurrent open claims plus completed returns at eligible delivered quantity. Track exchanged, credited, and refunded amounts separately. Finance validates refundable balance per tender and currency, including pending payouts, discounts, tax, freight, and rounding. |
+| Case and handoff | One order can have several cases with independent deadlines and owners. Deduplicate recurring signals by cause and affected entity. The sending team owns follow-up until acceptance. Rejection, expiry, or a missing completion reopens work with the last accountable owner. |
+
+### Command and event handling
+
+1. A mutation names the tenant-bound order, affected lines and quantities, expected revision, action, reason, and idempotency key. The server derives scope from authenticated identity. Preview returns eligible units, effects, approval need, policy version, expiry, and current revision. Execution rechecks all guards.
+2. Atomically commit the decision, revision, audit entry, and outgoing message. A repeated key with the same payload returns its recorded operation ID. Reuse with different content is a conflict. A stale revision requires a refreshed preview. Concurrent claims on the same remaining unit have one winner.
+3. Each receiver persists a deduplication record and local effect together where supported. Send the stable operation reference to external providers. After an ambiguous timeout, query by reference or reconcile with the owner before resending. A provider without reliable lookup requires manual verification before another irreversible action.
+4. Acknowledge asynchronous work with an operation ID and expose pending, succeeded, rejected, and outcome-unknown states. Use bounded retries with backoff for transient failures. Quarantine invalid messages, preserve the original envelope, and require scoped replay. Compare source sequence per entity, buffer gaps, and fetch a snapshot before applying dependent events. Late corrections append history.
+5. For bulk work, freeze selected IDs at preview, reauthorize each item at execution, and return per-item outcomes. Resume unfinished items by operation ID. After a partial amendment, compensate reversible steps through their owners and assign unresolved effects. Send customer notifications only from confirmed milestones, deduplicated per recipient and milestone.
+
+## 17. Production authorization and approvals
+
+Section 4 defines persona defaults. An effective grant requires permission for the action, membership in the tenant and applicable legal entity, channel, store or warehouse scope, applicable assignment, allowed fields, and an eligible workflow state. Missing grants deny access. A cross-store order may expose only the authorized fulfillment group. Hide sibling details, totals, and counts that would disclose restricted activity. Multi-group mutations require access to every affected group or a handoff to an authorized owner.
+
+| Decision | Initiator | Authority and evidence |
+| --- | --- | --- |
+| Find an order or contact a customer | Scoped service agent or operator | Verify customer identity before disclosure. Mask contact fields by default. Grant time-limited reveal for an active service case and log purpose. Apply the same field policy to search suggestions, exports, notes, attachments, and AI retrieval. |
+| Request a hold, address change, split, or cancellation | Agent requests, delegated Ops may execute eligible low-risk actions | Revalidate channel cutoff, shipment state, address serviceability, reservation, and price impact. Warehouse confirms physical stops. Independent approval is required for policy overrides. Release only the named hold when its owning authority clears it. |
+| Approve credit, refund, or a policy exception | Ops prepares the case | Finance owns credit and refund authority. A manager may approve only under an explicit grant and amount band. A separate authorized actor approves high-risk or above-limit requests. Bind approval to line set, amount, currency, revision, reason, and expiry. Changes invalidate approval. Finance alone executes payouts. |
+| Publish rules, perform bulk changes, export sensitive data | Specifically granted manager or administrator | Preview scope and impact. Require independent approval for changes to approval limits and sensitive bulk overrides. Version rules, record effective time, and retain rollback history. Role administration alone confers no order or payment authority. |
+| Process an integration callback or emergency intervention | Tenant-bound service identity or named responder | Restrict credentials to source, tenant, operation, and expiry. Verify callback authenticity and deduplicate messages. Emergency grants need a reason, expiry, and independent review. Preserve dual control on payouts. |
+
+Enforce policy in APIs, workers, saved views, downloads, notifications, and AI tools. Recheck grants when queued work executes and before serving a generated export. Revocation invalidates active access paths. Audit actor and delegated identity, policy version, decision, before/after references, reason, time, and correlation ID. Limit audit readers and redact credentials and unnecessary personal data. Set retention and deletion policies by record class and jurisdiction, including legal holds.
+
+## 18. Operational exceptions and required outcomes
+
+| Condition | Required outcome and responsible party |
+| --- | --- |
+| Offline POS and marketplace both claim the last unit | Inventory arbitrates reservation atomically. OMS preserves both orders, identifies the unallocated units, and assigns re-promise, alternate sourcing, or cancellation according to channel policy. |
+| Ship-together kit lacks a component, supplier rejects a drop-ship line, or preorder stock slips | Respect group and substitution constraints. Keep unaffected groups moving where permitted. Ops obtains customer consent for material changes and records the revised promise. |
+| Cancellation races with dispatch | Mark the stop pending. Warehouse confirms actual shipped quantity. Cancel only confirmed stoppable units, route dispatched units to return or intercept, and send Finance the corrected eligible amount. |
+| Address or quantity changes after a label or invoice exists | Recheck tax, freight, authorization, invoice correction, and label validity with owners. Retain the accepted revision until affected owners confirm, or show a partially applied change with recovery owner. |
+| Payment authorization expires, partial capture succeeds, or chargeback overlaps refund | Finance reconciles by tender and provider reference. Gate release per payment policy, freeze disputed payout amounts, and route residual balances for decision. COD delivery remains distinct from carrier remittance. |
+| Credit terms expire, revised PO exceeds approval, or buyer requests partial acceptance | Put affected B2B releases on hold, retain PO revision and legal entity, and obtain renewed credit or buyer approval. Preserve fulfilled and invoiced quantities. |
+| Carrier reports delivery before dispatch, loses one parcel, or returns it to origin | Reconcile event sequence per parcel. Retain verified progress on other parcels. Carrier return-to-origin creates a receipt investigation. Finance waits for policy-required evidence. |
+| Pickup customer is absent or only collects some items | Store confirms actual handover. At expiry, release only uncollected units after store acknowledgment. Route applicable payment adjustment to Finance. |
+| Wrong serial, damaged return, empty parcel, repeated return, or replacement out of stock | Warehouse records expected and inspected quantities, condition, and lot or serial where applicable. Quarantine disputed units. Link replacement as a new fulfillment and track any price difference and consent. |
+| Holiday, daylight-saving change, paused hold, or marketplace deadline conflict | Evaluate the versioned business calendar in the promise's named zone. Keep contractual deadlines visible. Pause only clocks whose policy permits it. Escalate conflicting obligations to the channel owner. |
+| Connector outage, archived SKU, unknown unit, or malformed currency | Preserve raw reference under restricted access. Quarantine invalid lines or hold the whole order if release must be atomic. Expose last verified time, assign connector ownership, and reconcile the recovery interval before clearing the incident. |
+
+**Worked quantity check.** A customer orders five identical units. Two ship, one is packed, and two await allocation. A request to cancel all five can immediately target the two unallocated units only if Inventory confirms release eligibility. The packed unit needs a warehouse stop. If it ships during the request, the final line is three fulfilled, two cancelled, zero open. A later return of one shipped unit links to its parcel. Finance evaluates that unit's refundable balance independently of the two cancellations. Replaying the stop or return callback must leave these quantities and payout unchanged.
+
+## 19. Production release gates
+
+| Gate | Required evidence before live traffic |
+| --- | --- |
+| Policy and connector readiness | Channel owner signs off supported operations, deadline source, currencies, return windows, thresholds, and fallback owner per connector. Missing policy blocks the affected action. Contract tests cover acknowledgment, rejection, duplicate, timeout after commit, and recovery. |
+| Authorization | Exercise direct-ID reads, search, cross-store lines, bulk execution, downloaded exports, and queued commands after role revocation. Verify denial of self-approval across combined roles and of replay after approval expiry. Inspect audit records and customer-safe output. |
+| Transaction integrity | Run concurrent cancel/ship, reserve/expire, and refund/chargeback tests. Interrupt the process before and after message publication. Verify quantity and tender invariants, one external effect per accepted operation, and an owned case for every ambiguous effect. |
+| Service levels and capacity | Proposed pilot targets are p95 scoped search under two seconds and p95 command acknowledgment under one second at twice the merchant's measured peak arrival rate. Measure backend completion and source lag separately. Size against actual order lines, parcels, bulk tasks, and tenant skew. Agree availability, backlog-drain time, recovery time, and maximum tolerable data loss with owners before launch. |
+| Reconciliation and recovery | Compare OMS with channel orders, active reservations, shipments, and Finance totals by tenant, currency, and business date. Produce itemized discrepancies and aging. Alert on oldest pending command, event gaps, stale feeds, and unattended high-risk cases. On-call staff must demonstrate scoped replay, backup restore, and recovery without duplicate external effects. |
+| Cutover and rollback | Import open orders and linked history using stable source IDs. Reconcile opening quantities and amounts. Shadow one channel, compare decisions, then enable writes for a limited cohort with one active writer per operation. Rehearse disabling new commands while draining and reconciling in-flight work. |
+| Operational acceptance | Order Ops, Store, Warehouse, Inventory, Finance, and Security each exercise their handoffs. Verify accessible keyboard operation, stale-state messaging, escalation coverage across shifts, and a customer-safe explanation after partial failure. Record named owners for unresolved gaps. |
+
+Product and operations must ratify launch channels, approval bands, role scopes, retention periods, and merchant-specific service targets. The service is ready for a live cohort when those values are configured, the owners have accepted their duties, and the release evidence above is recorded.
